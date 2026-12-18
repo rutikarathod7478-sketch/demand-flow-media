@@ -1,0 +1,28 @@
+.fallbackBox {
+  border: 1px solid var(--df-border-subtle);
+  border-radius: var(--df-radius-md);
+  background-color: var(--df-surface-card);
+  padding: var(--df-space-6);
+  margin-block: var(--df-space-6);
+}
+
+.title {
+  margin: 0 0 var(--df-space-2);
+  font-size: var(--df-text-lg);
+  color: var(--df-status-error);
+}
+
+.message {
+  margin: 0 0 var(--df-space-4);
+  font-size: var(--df-text-sm);
+  color: var(--df-text-muted);
+}
+
+.retryButton {
+  padding: var(--df-space-2) var(--df-space-4);
+  border: 1px solid var(--df-border-subtle);
+  border-radius: var(--df-radius-sm);
+  background-color: var(--df-surface-page);
+  color: var(--df-text-primary);
+  cursor: pointer;
+}

@@ -1,0 +1,63 @@
+.stackRoot {
+  display: flex;
+}
+
+.dirVertical {
+  flex-direction: column;
+}
+
+.dirHorizontal {
+  flex-direction: row;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.gap1 {
+  gap: var(--df-space-1);
+}
+
+.gap2 {
+  gap: var(--df-space-2);
+}
+
+.gap3 {
+  gap: var(--df-space-3);
+}
+
+.gap4 {
+  gap: var(--df-space-4);
+}
+
+.gap6 {
+  gap: var(--df-space-6);
+}
+
+.gap8 {
+  gap: var(--df-space-8);
+}
+
+.alignStart {
+  align-items: flex-start;
+}
+
+.alignCenter {
+  align-items: center;
+}
+
+.alignStretch {
+  align-items: stretch;
+}
+
+.justifyStart {
+  justify-content: flex-start;
+}
+
+.justifyBetween {
+  justify-content: space-between;
+}
+
+.justifyCenter {
+  justify-content: center;
+}

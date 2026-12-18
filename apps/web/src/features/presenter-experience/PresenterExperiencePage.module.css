@@ -1,0 +1,6 @@
+.navLink {
+  font-size: var(--df-text-sm);
+  color: var(--df-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

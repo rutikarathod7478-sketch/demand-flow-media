@@ -1,0 +1,27 @@
+services:
+  migrator:
+    image: demandflow-api:${APP_VERSION:-0.1.0}
+    build:
+      context: .
+      dockerfile: infrastructure/docker/api.Dockerfile
+      target: builder
+    container_name: demandflow-prod-migrator
+    restart: 'no'
+    environment:
+      NODE_ENV: production
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is required}
+      DB_MIGRATOR_USER: ${DB_MIGRATOR_USER:?DB_MIGRATOR_USER is required}
+      DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD:?DB_MIGRATOR_PASSWORD is required}
+      DB_APP_USER: ${DB_APP_USER:?DB_APP_USER is required}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?DB_APP_PASSWORD is required}
+      DB_SSL: ${DB_SSL:-false}
+    command: ['npx', 'tsx', 'apps/api/src/database/migrator.ts', 'up']
+    networks:
+      - demandflow_internal
+
+networks:
+  demandflow_internal:
+    external: true
+    name: demandflow_internal

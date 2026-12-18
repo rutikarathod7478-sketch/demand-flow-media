@@ -1,0 +1,360 @@
+.stageFrame {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  min-height: 400px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  user-select: none;
+}
+
+.sceneWrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.mapStageAnchor {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+  animation: dfIqaCtaStageFloat 6.6s ease-in-out infinite;
+}
+
+.floatingPinWrap {
+  position: relative;
+  z-index: 8;
+  margin-bottom: -36px;
+  filter: drop-shadow(0 16px 24px rgba(29, 78, 216, 0.36));
+  animation: dfIqaCtaPinBob 3.8s ease-in-out infinite;
+}
+
+.pinSvg {
+  display: block;
+  width: 70px;
+  height: 86px;
+}
+
+.mapBoardGlass {
+  position: relative;
+  width: 100%;
+  padding: 28px 22px 20px;
+  border-radius: 24px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(235, 244, 255, 0.72) 55%,
+    rgba(219, 234, 254, 0.62) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 28px 54px -18px rgba(15, 42, 92, 0.24),
+    0 10px 24px -10px rgba(37, 99, 235, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -10px 24px rgba(191, 219, 254, 0.26);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+  transform: rotateX(10deg);
+}
+
+.orbitRingTrack {
+  position: relative;
+  width: 240px;
+  height: 170px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.networkSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.orbitCircle {
+  fill: none;
+  stroke: rgba(147, 197, 253, 0.55);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 5;
+  transform-origin: 120px 85px;
+  animation: dfIqaCtaOrbitSpin 24s linear infinite;
+}
+
+.signalBeamTrack {
+  fill: none;
+  stroke: rgba(191, 219, 254, 0.85);
+  stroke-width: 1.4;
+}
+
+.signalBeamPulse {
+  fill: none;
+  stroke: #2563eb;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 8 18;
+  animation: dfIqaCtaSignalFlow 2.8s linear infinite;
+}
+
+.hubCore {
+  fill: url(#dfIqaCtaHubGrad);
+}
+
+.hubRingPulse {
+  fill: none;
+  stroke: rgba(37, 99, 235, 0.45);
+  stroke-width: 1.8;
+  transform-origin: 120px 85px;
+  animation: dfIqaCtaHubPulse 2.6s ease-out infinite;
+}
+
+.accountNodeDot {
+  fill: #1d4ed8;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.accountNodeSecondary {
+  fill: #0ea5e9;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.mapFooterBar {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(191, 219, 254, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mapStat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0f295c;
+}
+
+.mapStatAccent {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(239, 246, 255, 0.92);
+  border: 1px solid rgba(147, 197, 253, 0.72);
+}
+
+.floatingChipLeft {
+  position: absolute;
+  top: 34px;
+  left: 6px;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 14px 26px -10px rgba(15, 42, 92, 0.24);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #0f295c;
+  animation: dfIqaCtaChipFloatA 5.4s ease-in-out infinite;
+}
+
+.floatingChipRight {
+  position: absolute;
+  bottom: 62px;
+  right: 4px;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 14px 26px -10px rgba(15, 42, 92, 0.24);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #0f295c;
+  animation: dfIqaCtaChipFloatB 6s ease-in-out infinite;
+}
+
+.chipDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
+}
+
+.cobaltSphereLeft {
+  position: absolute;
+  bottom: 72px;
+  left: 16px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 28%, #93c5fd 0%, #2563eb 54%, #0f295c 100%);
+  box-shadow: 0 12px 22px -6px rgba(29, 78, 216, 0.45);
+  animation: dfIqaCtaChipFloatB 6.6s ease-in-out infinite;
+}
+
+.cobaltSphereRight {
+  position: absolute;
+  top: 26px;
+  right: 18px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 28%, #e0f2fe 0%, #3b82f6 58%, #1e3a8a 100%);
+  box-shadow: 0 10px 18px -4px rgba(37, 99, 235, 0.42);
+  animation: dfIqaCtaChipFloatA 5.8s ease-in-out infinite;
+}
+
+.pedestalWrap {
+  position: relative;
+  z-index: 1;
+  width: 330px;
+  height: 44px;
+  margin-top: -8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.pedestalTopRing {
+  width: 200px;
+  height: 24px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(191, 219, 254, 0.65) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.28);
+}
+
+.pedestalBaseRing {
+  width: 300px;
+  height: 28px;
+  margin-top: -12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(239, 246, 255, 0.85) 0%,
+    rgba(191, 219, 254, 0.5) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 32px -10px rgba(37, 99, 235, 0.24);
+}
+
+@keyframes dfIqaCtaStageFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes dfIqaCtaPinBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes dfIqaCtaOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dfIqaCtaSignalFlow {
+  from {
+    stroke-dashoffset: 52;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dfIqaCtaHubPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes dfIqaCtaChipFloatA {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes dfIqaCtaChipFloatB {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sceneWrap {
+    transition: none;
+  }
+
+  .mapStageAnchor,
+  .floatingPinWrap,
+  .orbitCircle,
+  .signalBeamPulse,
+  .hubRingPulse,
+  .floatingChipLeft,
+  .floatingChipRight,
+  .cobaltSphereLeft,
+  .cobaltSphereRight {
+    animation: none;
+  }
+}

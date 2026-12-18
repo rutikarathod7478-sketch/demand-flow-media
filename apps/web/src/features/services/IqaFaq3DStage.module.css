@@ -1,0 +1,172 @@
+.stageRoot {
+  position: relative;
+  width: 100%;
+  min-height: 22rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  perspective: 1150px;
+}
+
+@media (min-width: 960px) {
+  .stageRoot {
+    min-height: 25rem;
+  }
+}
+
+/* Mobile-only soft-feathered 3D visual frame when columns stack vertically */
+.mobileVisualFrame {
+  position: relative;
+  width: min(360px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 22px 44px -18px rgba(14, 72, 178, 0.28);
+  transform: perspective(950px) rotateY(calc(var(--df-faq-stage-p, 0) * -6deg))
+    rotateX(calc(var(--df-faq-stage-p, 0) * 4deg));
+  transition: transform 0.16s ease-out;
+  animation: dfIqaFaqFallbackFloat 5.2s ease-in-out infinite;
+}
+
+.mobileVisualImg {
+  object-fit: cover;
+  object-position: 82% 50%;
+}
+
+@media (min-width: 960px) {
+  .mobileVisualFrame {
+    display: none;
+  }
+}
+
+/* Subtle live ambient crystal aura and drifting glints aligned on desktop right stage */
+.desktopAmbientLayer {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 23rem;
+  pointer-events: none;
+}
+
+@media (min-width: 960px) {
+  .desktopAmbientLayer {
+    display: block;
+  }
+}
+
+.crystalAuraGlow {
+  position: absolute;
+  top: 46%;
+  left: 56%;
+  width: 240px;
+  height: 240px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(96, 165, 250, 0.26) 0%,
+    rgba(191, 219, 254, 0.14) 48%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  mix-blend-mode: screen;
+  animation: dfIqaFaqAuraPulse 4.6s ease-in-out infinite;
+}
+
+.glintMotifA,
+.glintMotifB,
+.glintMotifC {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(147, 197, 253, 0.55) 45%,
+    transparent 75%
+  );
+  mix-blend-mode: screen;
+}
+
+.glintMotifA {
+  width: 10px;
+  height: 10px;
+  top: 22%;
+  right: 26%;
+  animation: dfIqaFaqGlintDriftA 5.4s ease-in-out infinite;
+}
+
+.glintMotifB {
+  width: 8px;
+  height: 8px;
+  bottom: 24%;
+  left: 34%;
+  animation: dfIqaFaqGlintDriftB 6.2s ease-in-out infinite;
+}
+
+.glintMotifC {
+  width: 7px;
+  height: 7px;
+  top: 52%;
+  right: 14%;
+  animation: dfIqaFaqGlintDriftA 4.8s ease-in-out infinite reverse;
+}
+
+@keyframes dfIqaFaqFallbackFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes dfIqaFaqAuraPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes dfIqaFaqGlintDriftA {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(4px, -9px, 0) scale(1.2);
+  }
+}
+
+@keyframes dfIqaFaqGlintDriftB {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(-5px, 8px, 0) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileVisualFrame,
+  .crystalAuraGlow,
+  .glintMotifA,
+  .glintMotifB,
+  .glintMotifC {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}

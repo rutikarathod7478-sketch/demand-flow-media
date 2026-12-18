@@ -1,0 +1,193 @@
+.sceneCard {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  margin: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow:
+    0 24px 52px -18px rgba(6, 19, 38, 0.36),
+    0 8px 20px -8px rgba(14, 165, 233, 0.16);
+  background: #041022;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.82rem 1.1rem;
+  background: linear-gradient(180deg, #0b2444 0%, #071932 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.barLabel,
+.barHint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+}
+
+.barLabel {
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.barHint {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.reefStage {
+  position: relative;
+  padding: 0.95rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  background:
+    radial-gradient(circle at 78% 48%, rgba(45, 212, 191, 0.18), transparent 42%),
+    radial-gradient(circle at 22% 22%, rgba(56, 189, 248, 0.14), transparent 44%),
+    linear-gradient(180deg, #0b2444 0%, #071a34 55%, #041022 100%);
+}
+
+.roleTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.roleTab {
+  padding: 0.38rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.55);
+  color: #cbd5e1;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.roleTab:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #f8fafc;
+}
+
+.roleTabActive {
+  background: rgba(14, 116, 144, 0.42);
+  color: #ffffff;
+}
+
+.mapCanvas {
+  border-radius: 1rem;
+  padding: 0.55rem 0.5rem;
+  background: rgba(5, 17, 36, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+}
+
+.reefSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.litRouteGlow {
+  stroke-dasharray: 8 6;
+  animation: dfAbxPathFlow 1.8s linear infinite;
+}
+
+.fishGlide {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pathInspector {
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.95rem;
+  background: rgba(5, 17, 36, 0.92);
+  border: 1px solid rgba(45, 212, 191, 0.32);
+  animation: dfAbxDrawerFade 0.24s ease-out;
+}
+
+.inspectorHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.inspectorTitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.inspectorClearing {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.52rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.routeStepsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 0.45rem;
+}
+
+.routeStepPill {
+  padding: 0.42rem 0.55rem;
+  border-radius: 0.65rem;
+  background: rgba(15, 34, 62, 0.75);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  font-size: 0.71rem;
+  line-height: 1.35;
+  color: #cbd5e1;
+}
+
+.routeStepActive {
+  border-color: #2dd4bf;
+  color: #f8fafc;
+  background: rgba(13, 62, 86, 0.75);
+}
+
+@keyframes dfAbxPathFlow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dfAbxDrawerFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roleTab,
+  .fishGlide {
+    transition: none;
+  }
+
+  .litRouteGlow,
+  .pathInspector {
+    animation: none;
+  }
+}

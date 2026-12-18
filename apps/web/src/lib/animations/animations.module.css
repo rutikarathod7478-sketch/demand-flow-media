@@ -1,0 +1,90 @@
+.motionBase {
+  contain: layout style;
+  will-change: opacity, transform;
+}
+
+.fadeEnter {
+  animation-name: dfMotionFadeIn;
+  animation-duration: var(--df-local-duration, var(--df-duration-normal));
+  animation-delay: var(--df-local-delay, 0ms);
+  animation-timing-function: var(--df-ease-standard);
+  animation-fill-mode: both;
+}
+
+.slideUp {
+  animation-name: dfMotionSlideUp;
+  animation-duration: var(--df-local-duration, var(--df-duration-normal));
+  animation-delay: var(--df-local-delay, 0ms);
+  animation-timing-function: var(--df-ease-decelerate);
+  animation-fill-mode: both;
+}
+
+.slideDown {
+  animation-name: dfMotionSlideDown;
+  animation-duration: var(--df-local-duration, var(--df-duration-normal));
+  animation-delay: var(--df-local-delay, 0ms);
+  animation-timing-function: var(--df-ease-decelerate);
+  animation-fill-mode: both;
+}
+
+.scaleIn {
+  animation-name: dfMotionScaleIn;
+  animation-duration: var(--df-local-duration, var(--df-duration-normal));
+  animation-delay: var(--df-local-delay, 0ms);
+  animation-timing-function: var(--df-ease-standard);
+  animation-fill-mode: both;
+}
+
+@keyframes dfMotionFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dfMotionSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dfMotionSlideDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dfMotionScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motionBase,
+  .fadeEnter,
+  .slideUp,
+  .slideDown,
+  .scaleIn {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}

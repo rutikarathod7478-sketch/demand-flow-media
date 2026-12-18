@@ -1,0 +1,417 @@
+.howSection {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  overflow-x: clip;
+  height: 360svh;
+  background: #eaf3ff;
+  border-top: 1px solid var(--df-border-subtle);
+  border-bottom: 1px solid var(--df-border-subtle);
+}
+
+.stickyViewport {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  padding-top: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.srHeading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.stageGrid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 4rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .stageGrid {
+    grid-template-columns: minmax(19rem, 22.5rem) minmax(0, 1fr);
+    gap: clamp(3rem, 5.5vw, 6rem);
+  }
+}
+
+.leftColumn {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  order: 2;
+}
+
+@media (min-width: 768px) {
+  .leftColumn {
+    order: 1;
+    align-items: flex-start;
+  }
+}
+
+.cardSlotViewport {
+  position: relative;
+  width: min(88vw, 22.5rem);
+  height: clamp(23.5rem, 62svh, 27.5rem);
+}
+
+.stageCard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(203, 213, 225, 0.92);
+  background-color: #ffffff;
+  box-shadow:
+    0 24px 48px -22px rgba(15, 23, 42, 0.16),
+    0 6px 14px -6px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.cardTop {
+  padding: 1.55rem 1.4rem 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #ffffff;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: 1.18rem;
+  font-weight: var(--df-weight-semibold);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #0b192c;
+}
+
+.cardStepNumber {
+  font-family: var(--df-font-display);
+  font-size: 1.3rem;
+  font-weight: var(--df-weight-semibold);
+  color: #087fe5;
+  margin-top: 0.05rem;
+}
+
+.cardCopy {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: #475569;
+  max-width: 17.5rem;
+}
+
+.cardBottom {
+  flex: 1;
+  padding: 1.1rem 1.25rem 1.2rem;
+  background: linear-gradient(180deg, #f3f5f8 0%, #eaeef4 100%);
+  border-top: 1px solid rgba(226, 232, 240, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.miniMockup {
+  width: 100%;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  background-color: #ffffff;
+  padding: 0.8rem;
+  box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.mockupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mockupLabel {
+  font-family: var(--df-font-display);
+  font-size: 0.72rem;
+  font-weight: var(--df-weight-bold);
+  color: #0b192c;
+}
+
+.mockupTag {
+  font-family: var(--df-font-mono);
+  font-size: 0.62rem;
+  padding: 0.14rem 0.42rem;
+  border-radius: 9999px;
+  background-color: #e8f3ff;
+  color: #087fe5;
+}
+
+.mockupBarMuted {
+  height: 0.42rem;
+  width: 78%;
+  border-radius: 0.2rem;
+  background-color: #e9eef5;
+}
+
+.mockupBarShort {
+  height: 0.42rem;
+  width: 54%;
+  border-radius: 0.2rem;
+  background-color: #f1f5f9;
+}
+
+.mockupPrimaryBtn {
+  margin-top: 0.12rem;
+  padding: 0.38rem 0.65rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(135deg, #2563eb 0%, #087fe5 100%);
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: var(--df-weight-semibold);
+  text-align: center;
+  box-shadow: 0 6px 14px -6px rgba(37, 99, 235, 0.65);
+}
+
+.mockupChecklist {
+  list-style: none;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.mockupCheckRow {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.64rem;
+  color: #475569;
+}
+
+.mockupTick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background-color: #eff6ff;
+  color: #087fe5;
+  flex-shrink: 0;
+}
+
+.stepIndicators {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: min(88vw, 22.5rem);
+  justify-content: center;
+}
+
+.stepPill {
+  border: 1px solid rgba(191, 214, 240, 0.9);
+  background-color: rgba(255, 255, 255, 0.86);
+  color: #475569;
+  font-family: var(--df-font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--df-weight-semibold);
+  padding: 0.3rem 0.65rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition:
+    background-color var(--df-duration-fast) var(--df-ease-standard),
+    color var(--df-duration-fast) var(--df-ease-standard),
+    border-color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.stepPillActive {
+  border-color: #087fe5;
+  background-color: #087fe5;
+  color: #ffffff;
+}
+
+.rightPerspectiveStage {
+  order: 1;
+  position: relative;
+  z-index: 6;
+  min-width: 0;
+  min-height: clamp(15rem, 38svh, 24rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 850px;
+  perspective-origin: 4% 50%;
+  transform-style: preserve-3d;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .rightPerspectiveStage {
+    order: 2;
+    height: clamp(26.5rem, calc(100svh - 6.5rem), 37rem);
+    min-height: clamp(26.5rem, 68svh, 37rem);
+    align-items: flex-start;
+    padding-left: clamp(0.75rem, 2vw, 2rem);
+  }
+}
+
+.titleHeroDock {
+  position: relative;
+  z-index: 8;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 768px) {
+  .titleHeroDock {
+    align-items: flex-start;
+    text-align: left;
+    transform-origin: left center;
+  }
+}
+
+.giantLine {
+  display: inline-flex;
+  align-items: baseline;
+  gap: clamp(0.85rem, 2vw, 2rem);
+  font-family: var(--df-font-display);
+  font-size: clamp(2.4rem, 6.2vw, 5.8rem);
+  font-weight: var(--df-weight-bold);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #0b192c;
+  -webkit-font-smoothing: antialiased;
+}
+
+.giantWord {
+  display: inline-block;
+}
+
+.stepZoomDeck {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 850px;
+  perspective-origin: 4% 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .stepZoomDeck {
+    top: 5.5rem;
+    justify-content: flex-start;
+    padding-left: clamp(1rem, 2.5vw, 2.5rem);
+  }
+}
+
+.stepZoomItem {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+  max-width: min(76vw, 24rem);
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 768px) {
+  .stepZoomItem {
+    align-items: flex-start;
+    text-align: left;
+    transform-origin: left center;
+  }
+}
+
+.stepZoomName {
+  display: block;
+  font-family: var(--df-font-display);
+  font-size: clamp(1.95rem, 3.65vw, 3.3rem);
+  font-weight: var(--df-weight-bold);
+  line-height: 1.18;
+  padding-bottom: 0.14em;
+  letter-spacing: -0.025em;
+  color: #0b192c;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  filter: drop-shadow(0 14px 28px rgba(7, 49, 92, calc(0.1 * var(--step-pop, 0.8))));
+}
+
+.stepZoomAccent {
+  display: inline;
+  color: #087fe5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .howSection {
+    height: auto;
+    padding-block: var(--df-space-12);
+  }
+
+  .stickyViewport {
+    position: relative;
+    height: auto;
+    padding-top: 0;
+  }
+
+  .cardSlotViewport {
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: var(--df-space-4);
+  }
+
+  .stageCard {
+    position: relative;
+    opacity: 1;
+    transform: none;
+  }
+
+  .stepIndicators,
+  .stepZoomDeck {
+    display: none;
+  }
+}

@@ -1,0 +1,33 @@
+.fallbackBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-space-3);
+  padding: var(--df-space-4);
+  border-radius: var(--df-radius-md);
+  border: 1px solid var(--df-border-subtle);
+  background-color: var(--df-surface-muted);
+}
+
+.badge {
+  align-self: flex-start;
+  padding: var(--df-space-1) var(--df-space-2);
+  border-radius: var(--df-radius-sm);
+  border: 1px solid var(--df-border-subtle);
+  background-color: var(--df-surface-card);
+  font-family: var(--df-font-mono);
+  font-size: var(--df-text-xs);
+  color: var(--df-text-muted);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--df-text-base);
+  font-weight: var(--df-weight-semibold);
+  color: var(--df-text-primary);
+}
+
+.reason {
+  margin: 0;
+  font-size: var(--df-text-sm);
+  color: var(--df-text-muted);
+}

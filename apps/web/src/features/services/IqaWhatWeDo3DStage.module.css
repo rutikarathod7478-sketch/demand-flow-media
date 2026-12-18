@@ -1,0 +1,210 @@
+.stageRoot {
+  position: relative;
+  width: 100%;
+  min-height: 22rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  perspective: 1150px;
+}
+
+@media (min-width: 960px) {
+  .stageRoot {
+    min-height: 26rem;
+    justify-content: flex-end;
+  }
+}
+
+/* Mobile-only 3D visual frame when columns stack vertically */
+.mobileVisualFrame {
+  position: relative;
+  width: min(380px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 22px 44px -18px rgba(14, 72, 178, 0.28);
+  transform: perspective(950px) rotateY(calc(var(--df-wwd-stage-p, 0) * -6deg))
+    rotateX(calc(var(--df-wwd-stage-p, 0) * 4deg));
+  transition: transform 250ms ease-out;
+  animation: dfIqaWwdFallbackFloat 5.2s ease-in-out infinite;
+}
+
+.mobileVisualImg {
+  object-fit: cover;
+  object-position: 76% 52%;
+}
+
+@media (min-width: 960px) {
+  .mobileVisualFrame {
+    display: none;
+  }
+}
+
+/* Subtle live ambient core pulse and drifting signal motes on desktop */
+.desktopAmbientLayer {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 24rem;
+  pointer-events: none;
+}
+
+@media (min-width: 960px) {
+  .desktopAmbientLayer {
+    display: block;
+  }
+}
+
+.engineCoreGlow {
+  position: absolute;
+  top: 40%;
+  left: 66%;
+  width: 220px;
+  height: 220px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.34) 0%,
+    rgba(37, 99, 235, 0.14) 48%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  mix-blend-mode: screen;
+  animation: dfIqaWwdCorePulse 4.2s ease-in-out infinite;
+}
+
+.glintMotifA,
+.glintMotifB {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(96, 165, 250, 0.6) 45%,
+    transparent 75%
+  );
+  mix-blend-mode: screen;
+}
+
+.glintMotifA {
+  width: 10px;
+  height: 10px;
+  top: 22%;
+  right: 16%;
+  animation: dfIqaWwdGlintA 5.2s ease-in-out infinite;
+}
+
+.glintMotifB {
+  width: 8px;
+  height: 8px;
+  bottom: 28%;
+  left: 48%;
+  animation: dfIqaWwdGlintB 6s ease-in-out infinite;
+}
+
+/* Compact 5-step frosted HUD strip seated cleanly beneath/beside the engine */
+.stepChipStrip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.42rem;
+  width: 100%;
+  margin-top: 0.85rem;
+}
+
+@media (min-width: 960px) {
+  .stepChipStrip {
+    justify-content: flex-end;
+    margin-top: 0.35rem;
+  }
+}
+
+.stepChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 18px -10px rgba(11, 99, 206, 0.25);
+  color: #082348;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.stepChipFinal {
+  background: linear-gradient(135deg, #1692ff 0%, #0b63ce 100%);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.stepChipNum {
+  color: #0b63ce;
+}
+
+.stepChipFinal .stepChipNum {
+  color: #dbeafe;
+}
+
+@keyframes dfIqaWwdFallbackFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes dfIqaWwdCorePulse {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+@keyframes dfIqaWwdGlintA {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate3d(0, 4px, 0) scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(4px, -8px, 0) scale(1.2);
+  }
+}
+
+@keyframes dfIqaWwdGlintB {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translate3d(0, 4px, 0) scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(-4px, 7px, 0) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileVisualFrame,
+  .engineCoreGlow,
+  .glintMotifA,
+  .glintMotifB {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}

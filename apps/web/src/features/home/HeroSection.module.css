@@ -1,0 +1,710 @@
+.heroSection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  contain: layout style;
+  padding-block: var(--df-space-12) var(--df-space-16);
+  background: #eaf3ff;
+}
+
+@media (min-width: 1024px) {
+  .heroSection {
+    padding-block: var(--df-space-16) var(--df-space-20);
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--df-container-max);
+  margin-inline: auto;
+  padding-inline: var(--df-space-4);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--df-space-12);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: var(--df-space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: var(--df-space-10);
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--df-space-5);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--df-brand-blue);
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-bold);
+  letter-spacing: var(--df-tracking-wide);
+  text-transform: uppercase;
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(2.125rem, 4.1vw, var(--df-text-5xl));
+  font-weight: var(--df-weight-bold);
+  line-height: var(--df-leading-tight);
+  letter-spacing: var(--df-tracking-tight);
+  color: var(--df-brand-navy);
+}
+
+.headlineHighlight {
+  background: linear-gradient(120deg, var(--df-brand-blue), var(--df-brand-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subheadline {
+  margin: 0;
+  max-width: 36rem;
+  font-size: var(--df-text-lg);
+  line-height: var(--df-leading-relaxed);
+  color: var(--df-text-secondary);
+}
+
+.ctaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--df-space-4);
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--df-space-2);
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--df-radius-pill);
+  background: linear-gradient(135deg, var(--df-brand-blue), var(--df-brand-cyan));
+  color: var(--df-text-on-interactive);
+  font-weight: var(--df-weight-semibold);
+  font-size: var(--df-text-base);
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(11, 99, 206, 0.24);
+  transition:
+    transform var(--df-duration-fast) var(--df-ease-standard),
+    box-shadow var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.primaryCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(11, 99, 206, 0.3);
+}
+
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--df-space-2);
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--df-radius-pill);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  color: var(--df-brand-navy);
+  font-weight: var(--df-weight-semibold);
+  font-size: var(--df-text-base);
+  text-decoration: none;
+  box-shadow: 0 10px 24px -12px rgba(15, 42, 92, 0.22);
+  transition:
+    transform var(--df-duration-fast) var(--df-ease-standard),
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    background-color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.secondaryCta:hover {
+  transform: translateY(-2px);
+  border-color: rgba(147, 197, 253, 0.95);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.pillarStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--df-space-4);
+  padding-top: var(--df-space-1);
+}
+
+.pillarChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0;
+  font-size: var(--df-text-sm);
+  font-weight: var(--df-weight-semibold);
+  color: var(--df-brand-navy);
+}
+
+.pillarSpark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.typewriterWrap {
+  display: inline-grid;
+  align-items: center;
+}
+
+.typewriterReserve {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  pointer-events: none;
+  padding-right: 0.4rem;
+}
+
+.typewriterLive {
+  grid-area: 1 / 1;
+}
+
+.typewriterCursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  vertical-align: -0.14em;
+  margin-left: 0.25rem;
+  border-radius: 1px;
+  background-color: #0b63ce;
+  animation: dfHeroCursorBlink 0.9s steps(2, start) infinite;
+}
+
+@keyframes dfHeroCursorBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriterCursor {
+    animation: none;
+  }
+}
+
+/* Right Side: Sculptural 3D Crystal Decision-Cycle Lens */
+.visualStage {
+  --df-hero-mx: 0;
+  --df-hero-my: 0;
+  position: relative;
+  min-height: 29rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1300px;
+}
+
+.prismStage {
+  position: relative;
+  width: min(100%, 500px);
+  min-height: 28rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform: perspective(1300px)
+    rotateY(calc(var(--df-hero-mx, 0) * 4.5deg))
+    rotateX(calc(var(--df-hero-my, 0) * -4deg));
+  transition: transform 220ms ease-out;
+}
+
+.ambientFloorGlow {
+  position: absolute;
+  bottom: 3.6rem;
+  left: 50%;
+  width: 260px;
+  height: 54px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(37, 99, 235, 0.24) 0%,
+    rgba(56, 189, 248, 0.14) 55%,
+    transparent 80%
+  );
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.orbitalHaloWrap {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  width: 390px;
+  max-width: 94%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) rotateX(68deg) rotateY(-18deg);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.orbitalHaloRing {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 0 28px rgba(56, 189, 248, 0.3),
+    inset 0 0 18px rgba(147, 197, 253, 0.32);
+  animation: dfHeroHaloSpin 16s linear infinite;
+}
+
+.orbitalSatelliteDot {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%) rotateX(-68deg);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff 0%, #38bdf8 48%, #1d4ed8 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.78);
+}
+
+.crystalLensShell {
+  position: relative;
+  z-index: 4;
+  width: clamp(275px, 64vw, 326px);
+  height: clamp(275px, 64vw, 326px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(232, 243, 255, 0.62) 55%,
+    rgba(196, 219, 252, 0.56) 100%
+  );
+  backdrop-filter: blur(22px) saturate(145%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 32px 60px -18px rgba(24, 52, 102, 0.32),
+    0 14px 28px -10px rgba(37, 99, 235, 0.2),
+    inset 0 4px 10px rgba(255, 255, 255, 0.96),
+    inset 0 -16px 28px -6px rgba(96, 134, 198, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: dfHeroLensFloat 6.4s ease-in-out infinite;
+}
+
+.decisionArcSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.arcTrackMuted {
+  fill: none;
+  stroke: rgba(191, 219, 254, 0.55);
+  stroke-width: 11;
+}
+
+.arcSignalFill {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 515 770;
+  filter: drop-shadow(0 4px 10px rgba(37, 99, 235, 0.35));
+}
+
+.arcPulseSweep {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.8);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 48 600;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.crystalCoreDisc {
+  position: relative;
+  z-index: 2;
+  width: 64%;
+  height: 64%;
+  border-radius: 50%;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(239, 246, 255, 0.86) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 16px 32px -12px rgba(24, 52, 102, 0.22),
+    inset 0 2px 6px rgba(255, 255, 255, 0.96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.75rem;
+  animation: dfHeroCoreBreathe 5.2s ease-in-out infinite;
+}
+
+.coreStatusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(239, 246, 255, 0.95);
+  border: 1px solid rgba(147, 197, 253, 0.75);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #1d4ed8;
+  margin-bottom: 0.35rem;
+}
+
+.pulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: dfHeroPulse 2.4s ease-in-out infinite;
+}
+
+.corePercent {
+  font-family: var(--df-font-display);
+  font-size: clamp(2.15rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #092556 0%, #2563eb 65%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.coreSublabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #334155;
+  margin-top: 0.22rem;
+}
+
+.coreDivider {
+  width: 34px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #2563eb);
+  margin-block: 0.42rem;
+}
+
+.coreFormulaTag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #15803d;
+}
+
+/* Orbiting Interactive Crystal Satellite Nodes */
+.orbitSatButton {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.14rem;
+  padding: 0.58rem 0.92rem;
+  border-radius: 1rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 16px 30px -12px rgba(15, 42, 92, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform var(--df-duration-fast) var(--df-ease-standard),
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    box-shadow var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.orbitSatButton:hover {
+  border-color: #60a5fa;
+  box-shadow: 0 18px 34px -10px rgba(37, 99, 235, 0.34);
+}
+
+.orbitSatButton:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.orbitSatActive {
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  border-color: #2563eb;
+  box-shadow:
+    0 18px 36px -10px rgba(37, 99, 235, 0.4),
+    0 0 0 3px rgba(59, 130, 246, 0.16);
+}
+
+.satTopLeft {
+  top: 0.6rem;
+  left: 0;
+  animation: dfHeroSatBobA 5.4s ease-in-out infinite;
+}
+
+.satTopRight {
+  top: 1.45rem;
+  right: 0;
+  animation: dfHeroSatBobB 5.9s ease-in-out infinite;
+}
+
+.satBottomLeft {
+  bottom: 5.2rem;
+  left: 0.25rem;
+  animation: dfHeroSatBobB 6.2s ease-in-out infinite;
+}
+
+.satDayBadge {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+
+.satTitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #092556;
+  white-space: nowrap;
+}
+
+.lateFormMarker {
+  position: absolute;
+  bottom: 6.25rem;
+  right: 0.1rem;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.46rem 0.78rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(148, 163, 184, 0.75);
+  background: rgba(248, 250, 252, 0.78);
+  backdrop-filter: blur(8px);
+  color: #64748b;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.lateFormDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.insightFloatingStrip {
+  position: relative;
+  z-index: 6;
+  margin-top: 1.25rem;
+  width: min(100%, 420px);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.68rem 0.95rem;
+  border-radius: 1.15rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 28px -12px rgba(15, 42, 92, 0.22);
+}
+
+.insightBadge {
+  flex-shrink: 0;
+  padding: 0.26rem 0.58rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.insightText {
+  font-size: 0.76rem;
+  line-height: 1.38;
+  color: #0f2042;
+  font-weight: 600;
+}
+
+.cobaltPearlA {
+  position: absolute;
+  top: 7.5rem;
+  left: 1.6rem;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #93c5fd 0%, #2563eb 54%, #0f295c 100%);
+  box-shadow: 0 12px 20px -6px rgba(29, 78, 216, 0.45);
+  animation: dfHeroSatBobA 6.4s ease-in-out infinite;
+}
+
+.cobaltPearlB {
+  position: absolute;
+  top: 6.2rem;
+  right: 1.4rem;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, #e0f2fe 0%, #3b82f6 58%, #1e3a8a 100%);
+  box-shadow: 0 10px 18px -4px rgba(37, 99, 235, 0.4);
+  animation: dfHeroSatBobB 5.7s ease-in-out infinite;
+}
+
+@media (max-width: 639px) {
+  .prismStage {
+    min-height: 25rem;
+  }
+
+  .satTopLeft {
+    top: -0.4rem;
+    left: 0;
+  }
+
+  .satTopRight {
+    top: 0.25rem;
+    right: 0;
+  }
+
+  .satBottomLeft {
+    bottom: 5.5rem;
+    left: 0;
+  }
+
+  .lateFormMarker {
+    bottom: 5.6rem;
+    right: 0;
+  }
+}
+
+@keyframes dfHeroLensFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes dfHeroCoreBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.025);
+  }
+}
+
+@keyframes dfHeroHaloSpin {
+  from {
+    transform: rotateZ(0deg);
+  }
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes dfHeroSatBobA {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes dfHeroSatBobB {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes dfHeroPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryCta,
+  .secondaryCta,
+  .orbitSatButton,
+  .prismStage,
+  .arcPulseSweep {
+    transition: none;
+  }
+
+  .prismStage,
+  .orbitalHaloRing,
+  .crystalLensShell,
+  .crystalCoreDisc,
+  .satTopLeft,
+  .satTopRight,
+  .satBottomLeft,
+  .cobaltPearlA,
+  .cobaltPearlB,
+  .pulseDot {
+    animation: none;
+    transform: none;
+  }
+}

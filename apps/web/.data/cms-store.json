@@ -1,0 +1,948 @@
+{
+  "blogs": [
+    {
+      "id": "art-01",
+      "slug": "building-predictable-b2b-demand-engines-for-enterprise-saas",
+      "title": "Moving Beyond Form Fills: How to Identify Intent-Qualified Accounts (IQAs)",
+      "excerpt": "Why buyers who visit pricing pages, compare vendors, and expand technical teams convert faster than static content downloads — and how IQA scoring works.",
+      "categoryId": "cat-2",
+      "categoryName": "Demand Generation",
+      "authorId": "author-1",
+      "authorName": "DemandFlow Editorial Team",
+      "authorRole": "Demand Architecture Desk",
+      "authorPhoto": "/images/brand/demandflow-logo.svg",
+      "status": "published",
+      "publishedAt": "2026-12-08",
+      "publishedLabel": "Dec 8, 2026",
+      "readingTimeMinutes": 7,
+      "featured": true,
+      "isSampleContent": true,
+      "coverImage": "/images/blog/cover-01-iqa-signals.jpg",
+      "coverAlt": "Intent-Qualified Account signal radar converging into B2B pipeline architecture",
+      "tags": [
+        "IQAs",
+        "Intent Signals",
+        "Pipeline Velocity"
+      ],
+      "sections": [
+        {
+          "heading": "Why Traditional MQL Counting Misses Active Buyers",
+          "paragraphs": [
+            "By the time an enterprise buyer fills out a demo form, internal evaluation is frequently half complete. Counting isolated asset downloads as sales-ready leads floods SDR queues while truly in-market accounts go unnoticed.",
+            "Intent-Qualified Accounts (IQAs) invert that model by monitoring buying signals across the whole account — pricing research, competitor comparisons, hiring surges, and technology changes — before reaching out."
+          ]
+        },
+        {
+          "heading": "Combining Signal Fit With ICP and Buying Committees",
+          "paragraphs": [
+            "A single intent spike is noise until it passes Ideal Customer Profile validation. Every IQA must align on company size, vertical, tech stack, and active buying-committee roles before entering sales workflows."
+          ]
+        }
+      ],
+      "updatedAt": "2026-12-08T10:00:00.000Z"
+    },
+    {
+      "id": "art-02",
+      "slug": "account-based-marketing-framework-for-multi-stakeholder-deals",
+      "title": "Buying Group Marketing + Programmatic ABM Across 100 to 1,000 Accounts",
+      "excerpt": "How mapping economic buyers, technical evaluators, champions, and blockers turns account-level lists into full-committee programmatic coverage without adding SDR headcount.",
+      "categoryId": "cat-4",
+      "categoryName": "Account-Based Marketing",
+      "authorId": "author-2",
+      "authorName": "DemandFlow Strategy Desk",
+      "authorRole": "ABM Architecture Team",
+      "authorPhoto": "/images/brand/demandflow-logo.svg",
+      "status": "published",
+      "publishedAt": "2026-12-02",
+      "publishedLabel": "Dec 2, 2026",
+      "readingTimeMinutes": 6,
+      "featured": false,
+      "isSampleContent": true,
+      "coverImage": "/images/blog/cover-02-buying-group-abm.jpg",
+      "coverAlt": "Connected buying group nodes around an enterprise account core",
+      "tags": [
+        "Buying Groups",
+        "Programmatic ABM",
+        "Multi-Stakeholder"
+      ],
+      "sections": [
+        {
+          "heading": "Single-Contact Targeting Stalls Enterprise Deals",
+          "paragraphs": [
+            "Enterprise purchases typically involve six to ten stakeholders spanning finance, security, operations, and end-user leadership. Engaging only one contact on an account list leaves the rest of the committee uninformed.",
+            "Buying Group Marketing ensures each stakeholder sees messaging shaped for their operational risk and ROI priorities."
+          ]
+        },
+        {
+          "heading": "Scaling Role-Specific Reach Programmatically",
+          "paragraphs": [
+            "Pairing role classification with programmatic display, LinkedIn, retargeting, and native channels lets revenue teams warm 100 to 1,000 target accounts in parallel without expanding manual SDR prospecting."
+          ]
+        }
+      ],
+      "updatedAt": "2026-12-02T10:00:00.000Z"
+    },
+    {
+      "id": "art-03",
+      "slug": "quality-gates-for-b2b-lead-generation-and-icp-validation",
+      "title": "Multi-Pass Buying Group Enrichment vs. Rented B2B Contact Lists",
+      "excerpt": "Why first-party verification of direct dials, role classification, and signal context outperforms third-party aggregator data in enterprise sales conversations.",
+      "categoryId": "cat-3",
+      "categoryName": "Lead Generation",
+      "authorId": "author-3",
+      "authorName": "DemandFlow Operations Team",
+      "authorRole": "Data Governance Group",
+      "authorPhoto": "/images/brand/demandflow-logo.svg",
+      "status": "published",
+      "publishedAt": "2026-11-24",
+      "publishedLabel": "Nov 24, 2026",
+      "readingTimeMinutes": 5,
+      "featured": false,
+      "isSampleContent": true,
+      "coverImage": "/images/blog/cover-03-data-enrichment.jpg",
+      "coverAlt": "Multi-pass prospect data verification layers producing verified contacts",
+      "tags": [
+        "First-Party Data",
+        "ICP Validation",
+        "Direct Dial"
+      ],
+      "sections": [
+        {
+          "heading": "The Cost of Unverified Aggregator Lists",
+          "paragraphs": [
+            "Bounced emails, outdated job titles, and misclassified seniority drain SDR capacity and damage domain reputation. Static spreadsheets degrade months before they are retired.",
+            "Multi-pass direct-dial and email verification built on first-party infrastructure ensures every prospect handed to sales has working contact details and an explicit committee role."
+          ]
+        }
+      ],
+      "updatedAt": "2026-11-24T10:00:00.000Z"
+    },
+    {
+      "id": "art-04",
+      "slug": "b2b-email-marketing-sequences-built-for-executive-engagement",
+      "title": "Signal-Based Outbound: Timing Executive Outreach Around Real Triggers",
+      "excerpt": "Replacing generic batch sequences with role-specific email, phone, and LinkedIn outreach triggered by funding, hiring, and tech stack shifts.",
+      "categoryId": "cat-5",
+      "categoryName": "Email Marketing",
+      "authorId": "author-4",
+      "authorName": "DemandFlow Lifecycle Lab",
+      "authorRole": "Outbound Strategy Desk",
+      "authorPhoto": "/images/brand/demandflow-logo.svg",
+      "status": "published",
+      "publishedAt": "2026-11-16",
+      "publishedLabel": "Nov 16, 2026",
+      "readingTimeMinutes": 5,
+      "featured": false,
+      "isSampleContent": true,
+      "coverImage": "/images/blog/cover-04-signal-outbound.jpg",
+      "coverAlt": "Signal-triggered executive outreach waves and notification layers",
+      "tags": [
+        "Signal Outbound",
+        "Executive Meetings",
+        "Role Messaging"
+      ],
+      "sections": [
+        {
+          "heading": "Context Beats Cadence Volume Every Time",
+          "paragraphs": [
+            "A generic 12-step sequence sent to a cold list signals guesswork. When layered signals — such as a new VP hire combined with active competitor research — converge inside an ICP account, outreach starts with relevance.",
+            "Connecting each message directly to the trigger behind the account lifts reply rates and sets productive executive conversations."
+          ]
+        }
+      ],
+      "updatedAt": "2026-11-16T10:00:00.000Z"
+    },
+    {
+      "id": "art-05",
+      "slug": "scaling-content-marketing-and-syndication-for-pipeline-impact",
+      "title": "Capturing Product-Qualified Leads (PQLs) Alongside Intent Data",
+      "excerpt": "Connecting activation milestones, team invites, and premium trial usage with buyer-committee intent so sales focuses on ready-to-expand accounts.",
+      "categoryId": "cat-6",
+      "categoryName": "Content Marketing",
+      "authorId": "author-1",
+      "authorName": "DemandFlow Editorial Team",
+      "authorRole": "Demand Architecture Desk",
+      "authorPhoto": "/images/brand/demandflow-logo.svg",
+      "status": "published",
+      "publishedAt": "2026-11-08",
+      "publishedLabel": "Nov 8, 2026",
+      "readingTimeMinutes": 6,
+      "featured": false,
+      "isSampleContent": true,
+      "coverImage": "/images/blog/cover-05-pql-capture.jpg",
+      "coverAlt": "Product-Qualified Lead telemetry panels rising alongside intent waves",
+      "tags": [
+        "PQL Capture",
+        "Product Usage",
+        "Account Expansion"
+      ],
+      "sections": [
+        {
+          "heading": "Turning Product Usage Into Pipeline Intelligence",
+          "paragraphs": [
+            "For SaaS and product-led organizations, behavioral milestones inside the product — inviting teammates, configuring integrations, or testing enterprise controls — reveal commercial urgency far better than asset downloads alone.",
+            "Routing usage telemetry alongside buying-group context equips account executives with concrete talking points from day one."
+          ]
+        }
+      ],
+      "updatedAt": "2026-11-08T10:00:00.000Z"
+    },
+    {
+      "id": "art-06",
+      "slug": "aligning-b2b-marketing-and-revenue-operations-metrics",
+      "title": "SAL Handoff & Pipeline Velocity: Shared KPIs Between Marketing and Sales",
+      "excerpt": "How agreeing on Sales Accepted Lead (SAL) criteria up front eliminates MQL-to-SQL black holes and focuses both teams on revenue velocity.",
+      "categoryId": "cat-1",
+      "categoryName": "B2B Marketing",
+      "authorId": "author-5",
+      "authorName": "DemandFlow Insights",
+      "authorRole": "RevOps Advisory Desk",
+      "authorPhoto": "/images/brand/demandflow-logo.svg",
+      "status": "published",
+      "publishedAt": "2026-10-28",
+      "publishedLabel": "Oct 28, 2026",
+      "readingTimeMinutes": 6,
+      "featured": false,
+      "isSampleContent": true,
+      "coverImage": "/images/blog/cover-06-sal-velocity.jpg",
+      "coverAlt": "Marketing and sales platforms bridged by luminous kinetic data arcs",
+      "tags": [
+        "SAL Criteria",
+        "RevOps",
+        "Pipeline Velocity"
+      ],
+      "sections": [
+        {
+          "heading": "Replacing Vanity Opens With SAL Acceptance Rates",
+          "paragraphs": [
+            "Debates over lead quality persist whenever marketing reports clicks and MQL counts while sales measures accepted opportunities. Agreeing on explicit SAL criteria before launch creates mutual accountability.",
+            "Every IQA and PQL delivered through native CRM routing arrives with full signal history, eliminating manual spreadsheets and dropped follow-ups."
+          ]
+        }
+      ],
+      "updatedAt": "2026-10-28T10:00:00.000Z"
+    },
+    {
+      "id": "art-07",
+      "slug": "saas-go-to-market-playbooks-for-new-vertical-expansion",
+      "title": "SaaS Vertical Expansion Powered by Tech-Stack and Hiring Signals",
+      "excerpt": "Using live technographic changes and departmental hiring surges across 105+ countries to prioritize high-propensity enterprise markets.",
+      "categoryId": "cat-7",
+      "categoryName": "SaaS & Technology",
+      "authorId": "author-6",
+      "authorName": "DemandFlow GTM Research",
+      "authorRole": "Global Market Intelligence",
+      "authorPhoto": "/images/brand/demandflow-logo.svg",
+      "status": "published",
+      "publishedAt": "2026-10-19",
+      "publishedLabel": "Oct 19, 2026",
+      "readingTimeMinutes": 8,
+      "featured": false,
+      "isSampleContent": true,
+      "coverImage": "/images/blog/cover-07-saas-expansion.jpg",
+      "coverAlt": "Global SaaS vertical expansion across translucent orbital market rings",
+      "tags": [
+        "SaaS GTM",
+        "Technographics",
+        "Global Coverage"
+      ],
+      "sections": [
+        {
+          "heading": "Validating Vertical Demand Before Expanding Headcount",
+          "paragraphs": [
+            "Entering new regions or regulated industries carries high acquisition cost when guided by broad demographic assumptions. Tracking verified buying signals lets SaaS teams focus on accounts actively modernizing adjacent tools."
+          ]
+        }
+      ],
+      "updatedAt": "2026-10-19T10:00:00.000Z"
+    },
+    {
+      "id": "art-08",
+      "slug": "intent-signals-in-b2b-demand-generation-campaigns",
+      "title": "Layered Intent vs. Single-Signal Noise in B2B Demand Programs",
+      "excerpt": "Why a funding round or lone article click is rarely enough — and how recency, velocity, and ICP fit turn raw signals into qualified opportunities.",
+      "categoryId": "cat-2",
+      "categoryName": "Demand Generation",
+      "authorId": "author-7",
+      "authorName": "DemandFlow Data Team",
+      "authorRole": "Signal Science Group",
+      "authorPhoto": "/images/brand/demandflow-logo.svg",
+      "status": "published",
+      "publishedAt": "2026-10-09",
+      "publishedLabel": "Oct 9, 2026",
+      "readingTimeMinutes": 5,
+      "featured": false,
+      "isSampleContent": true,
+      "coverImage": "/images/blog/cover-08-layered-intent.jpg",
+      "coverAlt": "Optical glass lens focusing scattered signals into high-confidence intent",
+      "tags": [
+        "Signal Layering",
+        "IQA Scoring",
+        "ICP Fit"
+      ],
+      "sections": [
+        {
+          "heading": "Scoring Recency, Velocity, and Multi-Role Depth",
+          "paragraphs": [
+            "True buying readiness appears when multiple signals cluster inside the same window across finance, technical, and operational stakeholders. Scoring recency and signal velocity separates active projects from casual browsing."
+          ]
+        }
+      ],
+      "updatedAt": "2026-10-09T10:00:00.000Z"
+    },
+    {
+      "id": "art-09",
+      "slug": "first-party-data-capture-strategies-for-b2b-marketing",
+      "title": "First-Party Data Architecture & Native CRM Delivery Standards",
+      "excerpt": "Structuring compliant, auditable buying-committee data pipelines that sync directly into Salesforce, HubSpot, and enterprise revenue workflows.",
+      "categoryId": "cat-1",
+      "categoryName": "B2B Marketing",
+      "authorId": "author-1",
+      "authorName": "DemandFlow Editorial Team",
+      "authorRole": "Demand Architecture Desk",
+      "authorPhoto": "/images/brand/demandflow-logo.svg",
+      "status": "published",
+      "publishedAt": "2026-09-29",
+      "publishedLabel": "Sep 29, 2026",
+      "readingTimeMinutes": 6,
+      "featured": false,
+      "isSampleContent": true,
+      "coverImage": "/images/blog/cover-09-crm-architecture.jpg",
+      "coverAlt": "First-party data vault streaming structured records into CRM pipelines",
+      "tags": [
+        "CRM Routing",
+        "First-Party Data",
+        "Data Accuracy"
+      ],
+      "sections": [
+        {
+          "heading": "Zero Manual Handoffs Between Data and Sales",
+          "paragraphs": [
+            "Clean CRM taxonomy, field mapping, and opt-in verification ensure sales teams trust every qualified opportunity that enters Salesforce or HubSpot without manual spreadsheet scrubbing."
+          ]
+        }
+      ],
+      "updatedAt": "2026-09-29T10:00:00.000Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "B2B Marketing",
+      "slug": "b2b-marketing",
+      "description": "Enterprise revenue operations, funnel governance, and modern GTM architecture.",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "cat-2",
+      "name": "Demand Generation",
+      "slug": "demand-generation",
+      "description": "Intent-Qualified Accounts (IQAs), buying signal orchestration, and pipeline velocity.",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "cat-3",
+      "name": "Lead Generation",
+      "slug": "lead-generation",
+      "description": "Verified contact acquisition, multi-pass enrichment, and Sales Accepted Lead delivery.",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "cat-4",
+      "name": "Account-Based Marketing",
+      "slug": "account-based-marketing",
+      "description": "Buying group mapping, programmatic ABM coverage, and multi-stakeholder orchestration.",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "cat-5",
+      "name": "Email Marketing",
+      "slug": "email-marketing",
+      "description": "Signal-triggered executive sequences, deliverability hygiene, and reply conversion.",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "cat-6",
+      "name": "Content Marketing",
+      "slug": "content-marketing",
+      "description": "PQL capture frameworks, buyer-stage research assets, and conversion guides.",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "cat-7",
+      "name": "SaaS & Technology",
+      "slug": "saas-technology",
+      "description": "Enterprise cloud expansion, buying committee enablement, and ARR acceleration.",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    }
+  ],
+  "authors": [
+    {
+      "id": "author-1",
+      "name": "DemandFlow Editorial Team",
+      "photo": "/images/brand/demandflow-logo.svg",
+      "email": "demandflow-editorial-team@demandflowmedia.com",
+      "shortBio": "DemandFlow Editorial Team publishes research-backed playbooks on signal-qualified demand generation and enterprise B2B pipeline velocity.",
+      "designation": "Demand Architecture Desk",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "author-2",
+      "name": "DemandFlow Strategy Desk",
+      "photo": "/images/brand/demandflow-logo.svg",
+      "email": "demandflow-strategy-desk@demandflowmedia.com",
+      "shortBio": "DemandFlow Strategy Desk publishes research-backed playbooks on signal-qualified demand generation and enterprise B2B pipeline velocity.",
+      "designation": "ABM Architecture Team",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "author-3",
+      "name": "DemandFlow Operations Team",
+      "photo": "/images/brand/demandflow-logo.svg",
+      "email": "demandflow-operations-team@demandflowmedia.com",
+      "shortBio": "DemandFlow Operations Team publishes research-backed playbooks on signal-qualified demand generation and enterprise B2B pipeline velocity.",
+      "designation": "Data Governance Group",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "author-4",
+      "name": "DemandFlow Lifecycle Lab",
+      "photo": "/images/brand/demandflow-logo.svg",
+      "email": "demandflow-lifecycle-lab@demandflowmedia.com",
+      "shortBio": "DemandFlow Lifecycle Lab publishes research-backed playbooks on signal-qualified demand generation and enterprise B2B pipeline velocity.",
+      "designation": "Outbound Strategy Desk",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "author-5",
+      "name": "DemandFlow Insights",
+      "photo": "/images/brand/demandflow-logo.svg",
+      "email": "demandflow-insights@demandflowmedia.com",
+      "shortBio": "DemandFlow Insights publishes research-backed playbooks on signal-qualified demand generation and enterprise B2B pipeline velocity.",
+      "designation": "RevOps Advisory Desk",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "author-6",
+      "name": "DemandFlow GTM Research",
+      "photo": "/images/brand/demandflow-logo.svg",
+      "email": "demandflow-gtm-research@demandflowmedia.com",
+      "shortBio": "DemandFlow GTM Research publishes research-backed playbooks on signal-qualified demand generation and enterprise B2B pipeline velocity.",
+      "designation": "Global Market Intelligence",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "author-7",
+      "name": "DemandFlow Data Team",
+      "photo": "/images/brand/demandflow-logo.svg",
+      "email": "demandflow-data-team@demandflowmedia.com",
+      "shortBio": "DemandFlow Data Team publishes research-backed playbooks on signal-qualified demand generation and enterprise B2B pipeline velocity.",
+      "designation": "Signal Science Group",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    }
+  ],
+  "media": [
+    {
+      "id": "media-logo-main",
+      "name": "demandflow-logo.svg",
+      "url": "/images/brand/demandflow-logo.svg",
+      "mimeType": "image/svg+xml",
+      "kind": "image",
+      "sizeBytes": 48000,
+      "uploadedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "media-og-main",
+      "name": "demandflow-og.svg",
+      "url": "/images/brand/demandflow-og.svg",
+      "mimeType": "image/svg+xml",
+      "kind": "image",
+      "sizeBytes": 48000,
+      "uploadedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "media-cover-01",
+      "name": "cover-01-iqa-signals.jpg",
+      "url": "/images/blog/cover-01-iqa-signals.jpg",
+      "mimeType": "image/jpeg",
+      "kind": "image",
+      "sizeBytes": 48000,
+      "uploadedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "media-cover-02",
+      "name": "cover-02-buying-group-abm.jpg",
+      "url": "/images/blog/cover-02-buying-group-abm.jpg",
+      "mimeType": "image/jpeg",
+      "kind": "image",
+      "sizeBytes": 48000,
+      "uploadedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "media-cover-03",
+      "name": "cover-03-data-enrichment.jpg",
+      "url": "/images/blog/cover-03-data-enrichment.jpg",
+      "mimeType": "image/jpeg",
+      "kind": "image",
+      "sizeBytes": 48000,
+      "uploadedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "media-cover-04",
+      "name": "cover-04-signal-outbound.jpg",
+      "url": "/images/blog/cover-04-signal-outbound.jpg",
+      "mimeType": "image/jpeg",
+      "kind": "image",
+      "sizeBytes": 48000,
+      "uploadedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "media-cover-05",
+      "name": "cover-05-pql-capture.jpg",
+      "url": "/images/blog/cover-05-pql-capture.jpg",
+      "mimeType": "image/jpeg",
+      "kind": "image",
+      "sizeBytes": 48000,
+      "uploadedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "media-cover-06",
+      "name": "cover-06-sal-velocity.jpg",
+      "url": "/images/blog/cover-06-sal-velocity.jpg",
+      "mimeType": "image/jpeg",
+      "kind": "image",
+      "sizeBytes": 48000,
+      "uploadedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "media-cover-07",
+      "name": "cover-07-saas-expansion.jpg",
+      "url": "/images/blog/cover-07-saas-expansion.jpg",
+      "mimeType": "image/jpeg",
+      "kind": "image",
+      "sizeBytes": 48000,
+      "uploadedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "media-cover-08",
+      "name": "cover-08-layered-intent.jpg",
+      "url": "/images/blog/cover-08-layered-intent.jpg",
+      "mimeType": "image/jpeg",
+      "kind": "image",
+      "sizeBytes": 48000,
+      "uploadedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "media-cover-09",
+      "name": "cover-09-crm-architecture.jpg",
+      "url": "/images/blog/cover-09-crm-architecture.jpg",
+      "mimeType": "image/jpeg",
+      "kind": "image",
+      "sizeBytes": 48000,
+      "uploadedAt": "2026-12-01T09:00:00.000Z"
+    }
+  ],
+  "navbar": {
+    "logo": {
+      "src": "/images/brand/demandflow-logo.svg",
+      "alt": "DemandFlow Media logo",
+      "href": "/",
+      "width": 290,
+      "height": 102
+    },
+    "items": [
+      {
+        "id": "nav-1",
+        "label": "Home",
+        "href": "/",
+        "visible": true
+      },
+      {
+        "id": "nav-2",
+        "label": "Who We Are",
+        "href": "/who-we-are",
+        "visible": true
+      },
+      {
+        "id": "nav-3",
+        "label": "Blog",
+        "href": "/blog",
+        "visible": true
+      },
+      {
+        "id": "nav-4",
+        "label": "Services",
+        "href": "/services",
+        "visible": true
+      },
+      {
+        "id": "nav-5",
+        "label": "Careers",
+        "href": "/careers",
+        "visible": true
+      },
+      {
+        "id": "nav-6",
+        "label": "Contact Us",
+        "href": "/contact-us",
+        "visible": true
+      }
+    ],
+    "servicesDropdownGroups": [
+      {
+        "id": "pipeline",
+        "title": "Pipeline",
+        "items": [
+          {
+            "label": "IQA",
+            "subtitle": "Intent-Qualified Accounts",
+            "href": "/services/iqa"
+          },
+          {
+            "label": "PQL",
+            "subtitle": "Product-Qualified Leads",
+            "href": "/services/pql"
+          },
+          {
+            "label": "SBO",
+            "subtitle": "Signal-Based Outbound",
+            "href": "/services/sbo"
+          },
+          {
+            "label": "SAL",
+            "subtitle": "Sales Accepted Leads",
+            "href": "/services/sal"
+          }
+        ]
+      },
+      {
+        "id": "programs",
+        "title": "Programs",
+        "items": [
+          {
+            "label": "Buying Group Marketing + Programmatic ABM",
+            "subtitle": "Full-committee multi-channel reach",
+            "href": "/services/buying-group-marketing-programmatic-abm"
+          },
+          {
+            "label": "Full-Funnel Signal Program",
+            "subtitle": "Signal capture to CRM conversion",
+            "href": "/services/full-funnel-signal-program"
+          },
+          {
+            "label": "Buying Group Experience – ABX",
+            "subtitle": "Orchestrated account experiences",
+            "href": "/services/buying-group-experience-abx"
+          },
+          {
+            "label": "Signal-Triggered Nurture",
+            "subtitle": "Timed follow-up on buying triggers",
+            "href": "/services/signal-triggered-nurture"
+          }
+        ]
+      },
+      {
+        "id": "channels-data",
+        "title": "Channels & Data",
+        "items": [
+          {
+            "label": "Prospect Data Verification",
+            "subtitle": "Multi-pass direct-dial & email QA",
+            "href": "/services/prospect-data-verification"
+          },
+          {
+            "label": "Signal-Triggered Email Outreach",
+            "subtitle": "Role-specific executive sequences",
+            "href": "/services/signal-triggered-email-outreach"
+          },
+          {
+            "label": "Webinar & Event Attendance",
+            "subtitle": "Verified high-intent buyer engagement",
+            "href": "/services/webinar-event-attendance"
+          },
+          {
+            "label": "CRM Data Health",
+            "subtitle": "Clean taxonomy, routing & sync",
+            "href": "/services/crm-data-health"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "description": "DemandFlow Media is a B2B demand generation and lead generation partner connecting technology and enterprise organizations with qualified buyers.",
+    "socials": [
+      {
+        "id": "soc-linkedin",
+        "platform": "linkedin",
+        "label": "DemandFlow Media on LinkedIn",
+        "href": "https://www.linkedin.com"
+      },
+      {
+        "id": "soc-x",
+        "platform": "x",
+        "label": "DemandFlow Media on X",
+        "href": "https://x.com"
+      }
+    ],
+    "quickLinks": [
+      {
+        "id": "fq-1",
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "id": "fq-2",
+        "label": "Who We Are",
+        "href": "/who-we-are"
+      },
+      {
+        "id": "fq-3",
+        "label": "Blog",
+        "href": "/blog"
+      },
+      {
+        "id": "fq-4",
+        "label": "Services",
+        "href": "/services"
+      },
+      {
+        "id": "fq-5",
+        "label": "Careers",
+        "href": "/careers"
+      },
+      {
+        "id": "fq-6",
+        "label": "Contact Us",
+        "href": "/contact-us"
+      }
+    ],
+    "serviceLinks": [
+      {
+        "id": "fs-1",
+        "label": "Account-Based Marketing (ABM)",
+        "href": "/services#abm"
+      },
+      {
+        "id": "fs-2",
+        "label": "Email Marketing",
+        "href": "/services#email-marketing"
+      },
+      {
+        "id": "fs-3",
+        "label": "Content Syndication",
+        "href": "/services#content-syndication"
+      },
+      {
+        "id": "fs-4",
+        "label": "B2B Lead Generation",
+        "href": "/services#b2b-lead-generation"
+      },
+      {
+        "id": "fs-5",
+        "label": "Demand Generation",
+        "href": "/services#demand-generation"
+      }
+    ],
+    "contactEmail": "hello@demandflowmedia.example",
+    "contactEmailLabel": "Email Placeholder",
+    "contactPhone": "+1 (000) 000-0000",
+    "contactPhoneLabel": "Phone Placeholder",
+    "contactAddress": "Global B2B Operations Hub",
+    "contactAddressLabel": "Address Placeholder",
+    "copyrightText": "DemandFlow Media. All rights reserved.",
+    "legalLinks": [
+      {
+        "id": "fl-1",
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "id": "fl-2",
+        "label": "Terms & Conditions",
+        "href": "/terms"
+      }
+    ]
+  },
+  "inboundLeads": [
+    {
+      "id": "lead-seed-01",
+      "referenceCode": "DF-ENQ-20261215-8A2C1F",
+      "fullName": "Elena Vance",
+      "businessEmail": "elena.vance@cloudscale.example",
+      "phone": "+1 (415) 555-0192",
+      "companyName": "CloudScale Enterprise",
+      "country": "United States",
+      "serviceInterestedIn": "Account-Based Marketing",
+      "monthlyBudget": "$15,000 – $35,000 / month",
+      "referralSource": "LinkedIn",
+      "message": "Looking to target buying committees across 250 enterprise fintech accounts in Q1.",
+      "status": "qualified",
+      "notes": "Discovery call booked with VP Demand Gen.",
+      "submittedAt": "2026-12-15T14:20:00.000Z"
+    },
+    {
+      "id": "lead-seed-02",
+      "referenceCode": "DF-ENQ-20261217-4B9E3D",
+      "fullName": "Marcus Chen",
+      "businessEmail": "m.chen@veritasops.example",
+      "phone": "+44 20 7946 0921",
+      "companyName": "VeritasOps Ltd",
+      "country": "United Kingdom",
+      "serviceInterestedIn": "B2B Lead Generation",
+      "monthlyBudget": "$8,000 – $15,000 / month",
+      "referralSource": "Organic Search",
+      "message": "Need verified EMEA RevOps and CISO decision-maker pipeline with IQA context.",
+      "status": "new",
+      "notes": "",
+      "submittedAt": "2026-12-17T09:45:00.000Z"
+    }
+  ],
+  "careerPositions": [
+    {
+      "id": "job-sample-01",
+      "title": "Full-Stack TypeScript Engineer [Sample Role]",
+      "department": "Software Development",
+      "employmentType": "Full-Time",
+      "location": "Hybrid",
+      "experience": "2–5 years experience",
+      "shortDescription": "Architect scalable Next.js, TypeScript, and PostgreSQL signal-intelligence systems and CRM pipeline routing tools.",
+      "responsibilities": [
+        "Develop modular frontend interfaces with React, Next.js App Router, and CSS Modules.",
+        "Design parameterized SQL queries, REST endpoints, and reliable validation pipelines in Node.js.",
+        "Collaborate closely with marketing and operations teams on platform reliability and observability."
+      ],
+      "qualifications": [
+        "Strong proficiency in TypeScript, React/Next.js, and Express.js or Node.js services.",
+        "Working knowledge of PostgreSQL relational modeling and native SQL.",
+        "Commitment to automated testing, accessibility, and clean code quality."
+      ],
+      "status": "open",
+      "isSampleVacancy": true,
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "job-sample-02",
+      "title": "B2B Demand Generation Specialist [Sample Role]",
+      "department": "Digital Marketing",
+      "employmentType": "Full-Time",
+      "location": "Hybrid",
+      "experience": "2–4 years experience",
+      "shortDescription": "Run multi-channel Buying Group Marketing, programmatic ABM, and signal-triggered outreach for enterprise software clients.",
+      "responsibilities": [
+        "Architect segmented audience targeting plans across target enterprise verticals.",
+        "Monitor pacing, lead-acceptance quality, and campaign conversion metrics.",
+        "Present transparent optimization updates to internal stakeholders and client partners."
+      ],
+      "qualifications": [
+        "Hands-on B2B demand generation or performance marketing experience.",
+        "Strong analytical fluency with funnel metrics, attribution, and ICP criteria."
+      ],
+      "status": "open",
+      "isSampleVacancy": true,
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "job-sample-03",
+      "title": "Enterprise Business Development Executive [Sample Role]",
+      "department": "Sales & Business Development",
+      "employmentType": "Full-Time",
+      "location": "On-Site",
+      "experience": "3–6 years experience",
+      "shortDescription": "Partner with B2B SaaS and enterprise revenue leaders replacing vanity MQLs with Intent-Qualified Account (IQA) pipeline.",
+      "responsibilities": [
+        "Research high-fit B2B accounts and run consultative discovery calls with marketing leaders.",
+        "Align DemandFlow Media capabilities to client lead-volume, region, and ICP goals.",
+        "Maintain clean CRM opportunity hygiene and accurate pipeline forecasts."
+      ],
+      "qualifications": [
+        "Demonstrated B2B consultative sales or agency business development track record.",
+        "Clear executive communication and solution-oriented negotiation skills."
+      ],
+      "status": "open",
+      "isSampleVacancy": true,
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "job-sample-04",
+      "title": "People Operations & Talent Coordinator [Sample Role]",
+      "department": "Human Resources",
+      "employmentType": "Full-Time",
+      "location": "Hybrid",
+      "experience": "1–3 years experience",
+      "shortDescription": "Coordinate candidate screening, interview scheduling, onboarding workflows, and employee engagement programs.",
+      "responsibilities": [
+        "Manage timely candidate communication across all six hiring stages.",
+        "Partner with department leads to structure interview rubrics and onboarding plans.",
+        "Support team learning initiatives and workplace culture activities."
+      ],
+      "qualifications": [
+        "Experience in talent acquisition coordination or people operations.",
+        "High attention to detail, empathy, and organized process follow-through."
+      ],
+      "status": "open",
+      "isSampleVacancy": true,
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "job-sample-05",
+      "title": "Campaign Operations & QA Analyst [Sample Role]",
+      "department": "Operations",
+      "employmentType": "Full-Time",
+      "location": "Remote",
+      "experience": "1–3 years experience",
+      "shortDescription": "Oversee campaign delivery workflows, data hygiene verification, and SLA compliance for B2B lead programs.",
+      "responsibilities": [
+        "Audit lead deliverables against firmographic, role, and consent requirements.",
+        "Maintain delivery schedules and troubleshoot operational bottlenecks early.",
+        "Document repeatable QA checklists across active client engagements."
+      ],
+      "qualifications": [
+        "Strong spreadsheet, data validation, and operational coordination skills.",
+        "Experience with CRM or B2B marketing campaign operations is a plus."
+      ],
+      "status": "open",
+      "isSampleVacancy": true,
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "job-sample-06",
+      "title": "B2B Editorial & Content Strategist [Sample Role]",
+      "department": "Content & Creative",
+      "employmentType": "Contract",
+      "location": "Remote",
+      "experience": "2–5 years experience",
+      "shortDescription": "Craft authoritative whitepapers, email sequences, and B2B buyer guides engineered for executive readability.",
+      "responsibilities": [
+        "Research B2B SaaS, demand generation, and revenue operations topics accurately.",
+        "Produce clear long-form guides, campaign landing copy, and nurture messaging.",
+        "Collaborate with design and marketing teams to maintain consistent brand tone."
+      ],
+      "qualifications": [
+        "Portfolio of clear, research-backed B2B technology or marketing writing.",
+        "Ability to translate complex product capabilities into business value."
+      ],
+      "status": "open",
+      "isSampleVacancy": true,
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    }
+  ],
+  "careerApplications": [
+    {
+      "id": "app-seed-01",
+      "referenceCode": "DF-APP-20261216-9C1A7E",
+      "fullName": "Priya Nair",
+      "email": "priya.nair@example.com",
+      "phone": "+91 98201 44510",
+      "position": "Full-Stack TypeScript Engineer [Sample Role]",
+      "department": "Software Development",
+      "totalExperience": "4 years",
+      "currentLocation": "Hybrid",
+      "linkedinUrl": "https://www.linkedin.com/in/priya-nair-example",
+      "message": "Built multi-tenant Next.js App Router dashboards and PostgreSQL analytics APIs.",
+      "resumeFileName": "priya-nair-resume.pdf",
+      "status": "screening",
+      "submittedAt": "2026-12-16T11:10:00.000Z"
+    }
+  ]
+}

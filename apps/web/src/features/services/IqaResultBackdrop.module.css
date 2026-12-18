@@ -1,0 +1,128 @@
+.backdropRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  contain: layout style paint;
+  perspective: 1300px;
+  background: #e5eefc;
+}
+
+/* Full-bleed seamless icy-blue reflective studio background covering any viewport width */
+.bgWaveLayer {
+  position: absolute;
+  inset: -2%;
+  transform: translate3d(0, calc(var(--df-res-p, 0) * 12px), 0) scale(1.03);
+  transition: transform 250ms ease-out;
+}
+
+.bgWaveImg {
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Desktop centered focal frame keeping the 5 glass bars, pedestal, arrow, and orb 100% uncropped */
+.focalFrameDesktop {
+  display: none;
+  position: relative;
+  width: min(1360px, 100%);
+  height: 100%;
+  margin: 0 auto;
+  padding-right: clamp(0.5rem, 2vw, 1.75rem);
+}
+
+@media (min-width: 960px) {
+  .focalFrameDesktop {
+    display: block;
+  }
+}
+
+.sceneCanvasWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: perspective(1300px)
+    rotateY(calc(var(--df-res-mx, 0) * 2deg))
+    rotateX(calc(var(--df-res-my, 0) * -1.6deg))
+    translate3d(
+      calc(var(--df-res-mx, 0) * -8px),
+      calc(var(--df-res-p, 0) * 10px + var(--df-res-my, 0) * -6px),
+      0
+    );
+  transition: transform 250ms ease-out;
+  animation: dfIqaResSceneBreath 9s ease-in-out infinite;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 24%, #000 96%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 24%, #000 96%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.visualImgDesktop {
+  object-fit: contain;
+  object-position: right center;
+}
+
+/* Soft left-side atmospheric veil keeping Result KPI cards and bullets crisp */
+.leftContrastVeil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(240, 245, 255, 0.52) 0%,
+    rgba(240, 245, 255, 0.22) 45%,
+    transparent 65%
+  );
+}
+
+/* Subtle upward studio light sheen across the glass bars and arrow */
+.studioLightSheen {
+  position: absolute;
+  inset: -12% 0 -12% 46%;
+  background: radial-gradient(
+    ellipse 48% 58% at 66% 50%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(147, 197, 253, 0.12) 45%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  animation: dfIqaResSheenPulse 6.4s ease-in-out infinite;
+}
+
+@keyframes dfIqaResSceneBreath {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: -5px;
+  }
+}
+
+@keyframes dfIqaResSheenPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgWaveLayer,
+  .sceneCanvasWrap,
+  .studioLightSheen {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}

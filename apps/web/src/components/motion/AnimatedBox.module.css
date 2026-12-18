@@ -1,0 +1,4 @@
+.isolatedRoot {
+  isolation: isolate;
+  position: relative;
+}

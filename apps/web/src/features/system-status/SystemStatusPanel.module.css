@@ -1,0 +1,25 @@
+.statusOk {
+  color: var(--df-status-ok);
+}
+
+.statusError {
+  color: var(--df-status-error);
+}
+
+.output {
+  margin: 0;
+  padding: var(--df-space-3);
+  border: 1px solid var(--df-border-subtle);
+  border-radius: var(--df-radius-sm);
+  background-color: var(--df-surface-page);
+  font-family: var(--df-font-mono);
+  font-size: var(--df-text-xs);
+  overflow-x: auto;
+}
+
+.navLink {
+  font-size: var(--df-text-sm);
+  color: var(--df-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

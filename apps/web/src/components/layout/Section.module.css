@@ -1,0 +1,20 @@
+.sectionRoot {
+  width: 100%;
+  position: relative;
+}
+
+.spacingNone {
+  padding-block: var(--df-space-0);
+}
+
+.spacingSm {
+  padding-block: var(--df-space-4);
+}
+
+.spacingMd {
+  padding-block: var(--df-space-8);
+}
+
+.spacingLg {
+  padding-block: var(--df-space-12);
+}

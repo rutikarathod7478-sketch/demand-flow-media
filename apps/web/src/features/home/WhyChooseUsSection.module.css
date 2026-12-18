@@ -1,0 +1,112 @@
+.whySection {
+  border-top: 1px solid var(--df-border-subtle);
+  background: #e3ecfc;
+}
+
+.topHeader {
+  position: relative;
+  z-index: 2;
+  max-width: var(--df-container-max);
+  margin-inline: auto;
+  padding: clamp(4.5rem, 6.5svh, 5.25rem) var(--df-space-4) 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--df-space-2);
+  pointer-events: none;
+}
+
+.kicker {
+  margin: 0;
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+  letter-spacing: var(--df-tracking-wide);
+  text-transform: uppercase;
+  color: var(--df-brand-blue);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(1.35rem, 2.4vw, var(--df-text-3xl));
+  font-weight: var(--df-weight-bold);
+  line-height: var(--df-leading-tight);
+  color: var(--df-brand-navy);
+}
+
+.marqueeText {
+  font-family: var(--df-font-display);
+  font-size: clamp(4.5rem, 13vw, 12.5rem);
+  line-height: 1;
+  font-weight: var(--df-weight-bold);
+  letter-spacing: -0.045em;
+  color: rgba(11, 99, 206, 0.1);
+}
+
+.cardFace {
+  height: 100%;
+  width: 100%;
+  background: var(
+    --step-bg,
+    linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(232, 242, 255, 0.56) 54%,
+      rgba(210, 228, 252, 0.58) 100%
+    )
+  );
+  backdrop-filter: blur(16px) saturate(135%);
+  color: var(--step-ink, #0a2540);
+  border: 1.5px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 12px 26px -14px rgba(20, 68, 165, 0.22),
+    inset 0 1px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -6px 12px -4px rgba(100, 145, 210, 0.14);
+  border-radius: var(--radius, 24px);
+  container-type: size;
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 9cqw 7.5cqw 7.5cqw;
+}
+
+.cardNumber {
+  font-family: var(--df-font-display);
+  font-size: 27cqw;
+  line-height: 0.8;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  color: var(--step-accent, #0b63ce);
+}
+
+.cardTitle {
+  margin-top: auto;
+  font-family: var(--df-font-display);
+  font-size: 8.4cqw;
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.cardDesc {
+  margin-top: 2.8cqw;
+  font-size: 4.75cqw;
+  line-height: 1.38;
+  color: var(--step-mute, #475569);
+}
+
+.progressTrack {
+  margin-top: 6cqw;
+  display: flex;
+  gap: 1.6cqw;
+}
+
+.progressSegment {
+  height: 1.1cqw;
+  flex: 1;
+  border-radius: 9999px;
+}

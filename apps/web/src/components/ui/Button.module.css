@@ -1,0 +1,102 @@
+.buttonBase {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--df-space-2);
+  border-radius: var(--df-radius-sm);
+  font-weight: var(--df-weight-medium);
+  line-height: 1;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--df-duration-fast) var(--df-ease-standard),
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    opacity var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.buttonBase:focus-visible {
+  outline: 2px solid var(--df-focus-ring);
+  outline-offset: 2px;
+}
+
+.buttonBase:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.variantPrimary {
+  background-color: var(--df-surface-interactive);
+  color: var(--df-text-on-interactive);
+  border-color: var(--df-surface-interactive);
+}
+
+.variantPrimary:hover:not(:disabled) {
+  background-color: var(--df-surface-interactive-hover);
+}
+
+.variantSecondary {
+  background-color: var(--df-surface-card);
+  color: var(--df-text-primary);
+  border-color: var(--df-border-strong);
+}
+
+.variantSecondary:hover:not(:disabled) {
+  background-color: var(--df-surface-muted);
+}
+
+.variantGhost {
+  background-color: transparent;
+  color: var(--df-text-primary);
+  border-color: transparent;
+}
+
+.variantGhost:hover:not(:disabled) {
+  background-color: var(--df-surface-muted);
+}
+
+.sizeSm {
+  padding: var(--df-space-1) var(--df-space-3);
+  font-size: var(--df-text-xs);
+  min-height: 2rem;
+}
+
+.sizeMd {
+  padding: var(--df-space-2) var(--df-space-4);
+  font-size: var(--df-text-sm);
+  min-height: 2.375rem;
+}
+
+.sizeLg {
+  padding: var(--df-space-3) var(--df-space-6);
+  font-size: var(--df-text-base);
+  min-height: 2.75rem;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.spinner {
+  width: 0.875em;
+  height: 0.875em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: dfButtonSpin 650ms linear infinite;
+}
+
+@keyframes dfButtonSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buttonBase {
+    transition: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+}

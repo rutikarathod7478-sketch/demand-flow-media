@@ -1,0 +1,186 @@
+.sceneCard {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  margin: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow:
+    0 24px 52px -18px rgba(6, 19, 38, 0.36),
+    0 8px 20px -8px rgba(14, 165, 233, 0.16);
+  background: #041022;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.82rem 1.1rem;
+  background: linear-gradient(180deg, #0b2444 0%, #071932 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.barLabel,
+.barHint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+}
+
+.barLabel {
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.barHint {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.tideStage {
+  position: relative;
+  padding: 0.95rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  background: linear-gradient(180deg, #0a2240 0%, #061830 58%, #040f21 100%);
+}
+
+.tideTank {
+  position: relative;
+  height: 11.25rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #051328;
+  border: 1px solid rgba(125, 211, 252, 0.2);
+}
+
+.waterBody {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.34) 0%,
+    rgba(14, 116, 144, 0.42) 100%
+  );
+  border-top: 2px solid #38bdf8;
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tideSvg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fishNode {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.foodPellet {
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+}
+
+.foodPelletVisible {
+  opacity: 1;
+  animation: dfTideFoodPulse 1.8s ease-in-out infinite;
+}
+
+.sliderBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: 0.85rem;
+  background: rgba(6, 20, 42, 0.85);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+}
+
+.sliderLabelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #e0f2fe;
+}
+
+.sliderValueBadge {
+  color: #5eead4;
+}
+
+.signalSlider {
+  width: 100%;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.inspectorCard {
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.95rem;
+  background: rgba(5, 17, 36, 0.92);
+  border: 1px solid rgba(45, 212, 191, 0.32);
+}
+
+.inspectorHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.inspectorTitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.inspectorTag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #bae6fd;
+}
+
+.inspectorDesc {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: #e2e8f0;
+}
+
+@keyframes dfTideFoodPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waterBody,
+  .fishNode,
+  .foodPellet {
+    transition: none;
+  }
+
+  .foodPelletVisible {
+    animation: none;
+  }
+}

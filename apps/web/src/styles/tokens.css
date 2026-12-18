@@ -1,0 +1,127 @@
+/**
+ * DemandFlow Media - Enterprise Design System Tokens
+ * Light, modern B2B palette: white, soft blue, light cyan, crisp slate ink.
+ */
+
+:root {
+  /* Font stacks (populated via next/font/google CSS variables on <html>) */
+  --df-font-sans: var(
+    --df-next-font-sans,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif
+  );
+  --df-font-display: var(--df-next-font-display, var(--df-font-sans));
+  --df-font-mono: var(
+    --df-next-font-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace
+  );
+
+  /* Type scale */
+  --df-text-xs: 0.75rem;
+  --df-text-sm: 0.875rem;
+  --df-text-base: 1rem;
+  --df-text-lg: 1.125rem;
+  --df-text-xl: 1.25rem;
+  --df-text-2xl: 1.5rem;
+  --df-text-3xl: 2rem;
+  --df-text-4xl: 2.75rem;
+  --df-text-5xl: 3.35rem;
+
+  /* Line heights */
+  --df-leading-tight: 1.15;
+  --df-leading-snug: 1.3;
+  --df-leading-normal: 1.6;
+  --df-leading-relaxed: 1.7;
+
+  /* Letter spacing */
+  --df-tracking-tight: -0.025em;
+  --df-tracking-normal: 0em;
+  --df-tracking-wide: 0.06em;
+
+  /* Font weights */
+  --df-weight-regular: 400;
+  --df-weight-medium: 500;
+  --df-weight-semibold: 600;
+  --df-weight-bold: 700;
+
+  /* Spacing scale */
+  --df-space-0: 0rem;
+  --df-space-1: 0.25rem;
+  --df-space-2: 0.5rem;
+  --df-space-3: 0.75rem;
+  --df-space-4: 1rem;
+  --df-space-5: 1.25rem;
+  --df-space-6: 1.5rem;
+  --df-space-8: 2rem;
+  --df-space-10: 2.5rem;
+  --df-space-12: 3rem;
+  --df-space-16: 4rem;
+  --df-space-20: 5rem;
+
+  /* Layout widths & radii */
+  --df-container-narrow: 48rem;
+  --df-container-max: 75rem;
+  --df-container-wide: 84rem;
+  --df-radius-none: 0rem;
+  --df-radius-sm: 0.375rem;
+  --df-radius-md: 0.75rem;
+  --df-radius-lg: 1.125rem;
+  --df-radius-pill: 9999px;
+
+  /* Z-index layers */
+  --df-z-base: 0;
+  --df-z-elevated: 10;
+  --df-z-sticky: 50;
+  --df-z-overlay: 100;
+  --df-z-modal: 200;
+
+  /* Motion tokens */
+  --df-duration-instant: 0ms;
+  --df-duration-fast: 160ms;
+  --df-duration-normal: 280ms;
+  --df-duration-slow: 450ms;
+  --df-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --df-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --df-ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Light Enterprise B2B Palette (White / Soft Blue / Light Cyan / Airy Pastels) */
+  --df-surface-page: #ffffff;
+  --df-surface-tinted: #f4f9ff;
+  --df-surface-card: #ffffff;
+  --df-surface-muted: #edf5fd;
+  --df-surface-cyan-soft: #e6f9fc;
+  --df-surface-ice: #f1f7ff;
+  --df-surface-aqua: #effcfd;
+  --df-surface-indigo-soft: #f5f6ff;
+  --df-surface-mint-soft: #effdf8;
+  --df-surface-ivory: #fcfbf7;
+  --df-accent-indigo: #4f46e5;
+  --df-accent-teal: #0d9488;
+  --df-surface-interactive: #0b63ce;
+  --df-surface-interactive-hover: #084da3;
+  --df-brand-navy: #0a2540;
+  --df-brand-blue: #0b63ce;
+  --df-brand-cyan: #0891b2;
+  --df-brand-cyan-bright: #06b6d4;
+  --df-text-primary: #0f172a;
+  --df-text-secondary: #334155;
+  --df-text-muted: #475569;
+  --df-text-on-interactive: #ffffff;
+  --df-border-subtle: #e2ecf7;
+  --df-border-strong: #bfd6f0;
+  --df-focus-ring: #0b63ce;
+  --df-status-ok: #15803d;
+  --df-status-error: #b91c1c;
+  --df-shadow-sm: 0 2px 8px rgba(11, 99, 206, 0.05);
+  --df-shadow-md: 0 10px 30px rgba(11, 99, 206, 0.09);
+  --df-shadow-lg: 0 20px 48px rgba(10, 37, 64, 0.12);
+}

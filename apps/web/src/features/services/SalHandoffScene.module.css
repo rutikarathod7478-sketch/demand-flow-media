@@ -1,0 +1,230 @@
+.sceneCard {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  margin: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow:
+    0 24px 52px -18px rgba(6, 19, 38, 0.36),
+    0 8px 20px -8px rgba(14, 165, 233, 0.16);
+  background: #041022;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.82rem 1.1rem;
+  background: linear-gradient(180deg, #0b2444 0%, #071932 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.barLabel,
+.barHint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+}
+
+.barLabel {
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.barHint {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.handoffStage {
+  position: relative;
+  min-height: 22.5rem;
+  padding: 1.1rem 1.1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  background:
+    radial-gradient(circle at 24% 25%, rgba(56, 189, 248, 0.14), transparent 48%),
+    linear-gradient(180deg, #0b2444 0%, #071a34 55%, #051125 100%);
+}
+
+.checksStrip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.checkStamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.55);
+  color: #94a3b8;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.checkStampStamped {
+  border-color: #2dd4bf;
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.dockTransferRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 0.65rem;
+  padding: 0.75rem 0.5rem 0.4rem;
+  border-bottom: 2px solid rgba(125, 211, 252, 0.28);
+}
+
+.boatZone,
+.dockZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.zoneCaption {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #bae6fd;
+}
+
+.crateSlot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.35rem;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.crateTagBtn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.62rem 0.9rem;
+  border-radius: 0.85rem;
+  border: 1.5px solid #38bdf8;
+  background: linear-gradient(135deg, #0b3a6f 0%, #0a2540 100%);
+  color: #f8fafc;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba(4, 16, 34, 0.48);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.crateTagBtn:hover,
+.crateTagBtnOpen {
+  border-color: #2dd4bf;
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(45, 212, 191, 0.35);
+}
+
+.crateTagTitle {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #5eead4;
+}
+
+.crateTagHint {
+  font-size: 0.67rem;
+  color: #cbd5e1;
+}
+
+.crmDrawer {
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.95rem;
+  background: rgba(6, 20, 42, 0.94);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  animation: dfSalDrawerFade 0.25s ease-out;
+}
+
+.crmDrawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.crmDrawerTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.crmDrawerStatus {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #5eead4;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.18);
+}
+
+.crmRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.24rem 0;
+  font-size: 0.73rem;
+  border-top: 1px solid rgba(125, 211, 252, 0.12);
+}
+
+.crmKey {
+  color: #7dd3fc;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.crmVal {
+  color: #e2e8f0;
+  text-align: right;
+}
+
+@keyframes dfSalDrawerFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crateSlot,
+  .crateTagBtn,
+  .checkStamp {
+    transition: none;
+  }
+
+  .crmDrawer {
+    animation: none;
+  }
+}

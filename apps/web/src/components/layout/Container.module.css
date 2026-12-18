@@ -1,0 +1,23 @@
+.containerRoot {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--df-space-4);
+}
+
+.sizeNarrow {
+  max-width: var(--df-container-narrow);
+}
+
+.sizeDefault {
+  max-width: var(--df-container-max);
+}
+
+.sizeWide {
+  max-width: var(--df-container-wide);
+}
+
+@media (min-width: 768px) {
+  .containerRoot {
+    padding-inline: var(--df-space-8);
+  }
+}

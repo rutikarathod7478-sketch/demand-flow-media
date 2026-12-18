@@ -1,0 +1,80 @@
+.backdropRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  contain: layout style paint;
+  perspective: 1300px;
+  background: #e3ecfc;
+}
+
+.bgWaveLayer {
+  position: absolute;
+  inset: -3%;
+  transform: perspective(1300px)
+    rotateY(calc(var(--df-proof-mx, 0) * 1.4deg))
+    rotateX(calc(var(--df-proof-my, 0) * -1.2deg))
+    translate3d(
+      calc(var(--df-proof-mx, 0) * -6px),
+      calc(var(--df-proof-p, 0) * 12px + var(--df-proof-my, 0) * -5px),
+      0
+    )
+    scale(1.04);
+  transition: transform 250ms ease-out;
+}
+
+.bgWaveImg {
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0.92;
+}
+
+/* Soft sculpted rounded foreground dome at bottom-right matching reference atmosphere */
+.foregroundSculptDome {
+  position: absolute;
+  right: -70px;
+  bottom: -115px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 30%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(210, 228, 255, 0.72) 52%,
+    rgba(164, 198, 252, 0.45) 100%
+  );
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 10px 24px rgba(255, 255, 255, 0.9),
+    0 -12px 32px rgba(147, 197, 253, 0.28);
+  filter: blur(2px);
+  transform: translate3d(0, calc(var(--df-proof-p, 0) * -14px), 20px);
+  transition: transform 250ms ease-out;
+}
+
+.softAmbientWash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 52% 58% at 50% 52%,
+      rgba(164, 186, 224, 0.38) 0%,
+      rgba(196, 214, 244, 0.22) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 70% 70% at 24% 24%,
+      rgba(246, 249, 255, 0.45) 0%,
+      transparent 65%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgWaveLayer,
+  .foregroundSculptDome {
+    transform: none;
+    transition: none;
+  }
+}

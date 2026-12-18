@@ -1,0 +1,138 @@
+.backdropRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  contain: layout style paint;
+  perspective: 1300px;
+  background: #e7efff;
+}
+
+/* Seamless full-bleed icy-blue/lavender reflective studio wash matching visual edges */
+.bgStudioWash {
+  position: absolute;
+  inset: -2%;
+  background:
+    radial-gradient(
+      ellipse 56% 64% at 24% 34%,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(236, 243, 255, 0.25) 60%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      #e6eeff 0%,
+      #eef4ff 52%,
+      #f6f9ff 72%,
+      #e2ecfc 76%,
+      #f1f6ff 100%
+    );
+  transform: translate3d(0, calc(var(--df-meas-p, 0) * 12px), 0);
+  transition: transform 250ms ease-out;
+}
+
+/* Desktop centered focal frame keeping the 3D glass tablet, ring, and sphere 100% uncropped */
+.focalFrameDesktop {
+  display: none;
+  position: relative;
+  width: min(1360px, 100%);
+  height: 100%;
+  margin: 0 auto;
+  padding-right: clamp(0.5rem, 2vw, 1.75rem);
+}
+
+@media (min-width: 960px) {
+  .focalFrameDesktop {
+    display: block;
+  }
+}
+
+.sceneCanvasWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: perspective(1300px)
+    rotateY(calc(var(--df-meas-mx, 0) * 2deg))
+    rotateX(calc(var(--df-meas-my, 0) * -1.6deg))
+    translate3d(
+      calc(var(--df-meas-mx, 0) * -8px),
+      calc(var(--df-meas-p, 0) * 10px + var(--df-meas-my, 0) * -6px),
+      0
+    );
+  transition: transform 250ms ease-out;
+  animation: dfIqaMeasSceneBreath 9s ease-in-out infinite;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 24%, #000 96%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 24%, #000 96%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.visualImgDesktop {
+  object-fit: contain;
+  object-position: right center;
+}
+
+/* Soft left-side atmospheric veil keeping Measure copy crisp */
+.leftContrastVeil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(241, 246, 255, 0.5) 0%,
+    rgba(241, 246, 255, 0.2) 45%,
+    transparent 65%
+  );
+}
+
+/* Subtle studio light sheen across the glass tablet */
+.studioLightSheen {
+  position: absolute;
+  inset: -12% 0 -12% 46%;
+  background: radial-gradient(
+    ellipse 48% 58% at 66% 48%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(147, 197, 253, 0.12) 45%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  animation: dfIqaMeasSheenPulse 6.4s ease-in-out infinite;
+}
+
+@keyframes dfIqaMeasSceneBreath {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: -5px;
+  }
+}
+
+@keyframes dfIqaMeasSheenPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgStudioWash,
+  .sceneCanvasWrap,
+  .studioLightSheen {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}

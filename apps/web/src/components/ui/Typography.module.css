@@ -1,0 +1,57 @@
+.headingBase {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-weight: var(--df-weight-semibold);
+  line-height: var(--df-leading-tight);
+  letter-spacing: var(--df-tracking-tight);
+  color: var(--df-text-primary);
+}
+
+.headingSm {
+  font-size: var(--df-text-lg);
+}
+
+.headingMd {
+  font-size: var(--df-text-xl);
+}
+
+.headingLg {
+  font-size: var(--df-text-2xl);
+}
+
+.headingXl {
+  font-size: var(--df-text-3xl);
+}
+
+.heading2xl {
+  font-size: var(--df-text-4xl);
+}
+
+.textBase {
+  margin: 0;
+  font-family: var(--df-font-sans);
+  line-height: var(--df-leading-normal);
+}
+
+.textBody {
+  font-size: var(--df-text-base);
+  color: var(--df-text-primary);
+}
+
+.textMuted {
+  font-size: var(--df-text-sm);
+  color: var(--df-text-muted);
+}
+
+.textCaption {
+  font-size: var(--df-text-xs);
+  letter-spacing: var(--df-tracking-wide);
+  text-transform: uppercase;
+  color: var(--df-text-muted);
+}
+
+.textMono {
+  font-family: var(--df-font-mono);
+  font-size: var(--df-text-sm);
+  color: var(--df-text-secondary);
+}

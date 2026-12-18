@@ -1,0 +1,228 @@
+.sceneCard {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  margin: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow:
+    0 24px 52px -18px rgba(6, 19, 38, 0.36),
+    0 8px 20px -8px rgba(14, 165, 233, 0.16);
+  background: #041022;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.82rem 1.1rem;
+  background: linear-gradient(180deg, #0b2444 0%, #071932 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.barLabel,
+.barHint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+}
+
+.barLabel {
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.barHint {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.schoolStage {
+  position: relative;
+  padding: 1rem 1.1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(251, 191, 36, 0.12), transparent 36%),
+    radial-gradient(circle at 75% 24%, rgba(56, 189, 248, 0.16), transparent 44%),
+    linear-gradient(180deg, #0a2240 0%, #071932 58%, #040f21 100%);
+}
+
+.schoolCanvas {
+  position: relative;
+  border-radius: 1rem;
+  padding: 0.9rem 0.75rem 0.75rem;
+  background: rgba(5, 17, 37, 0.68);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  overflow: hidden;
+}
+
+.schoolFormation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center center;
+}
+
+@media (min-width: 520px) {
+  .schoolFormation {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.schoolFormationTurned {
+  transform: translateX(6px) skewX(-3deg) scaleX(1.015);
+}
+
+.fishButton {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.38rem;
+  padding: 1.55rem 0.45rem 0.55rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.48);
+  color: #cbd5e1;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.fishButton:hover {
+  transform: translateY(-2px);
+}
+
+.fishButtonActive {
+  background: rgba(12, 34, 64, 0.86);
+  color: #f8fafc;
+}
+
+.fishButtonSelected {
+  border-width: 1.5px;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.25);
+}
+
+.lightBeam {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: 68%;
+  height: 72%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0.18;
+  transition: opacity 0.35s ease;
+}
+
+.lightBeamLit {
+  opacity: 0.85;
+  animation: dfAbmBeamPulse 2.4s ease-in-out infinite;
+}
+
+.fishSvg {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 38px;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.schoolFormationTurned .fishSvg {
+  transform: translateX(4px) rotate(-4deg);
+}
+
+.fishRoleLabel {
+  position: relative;
+  z-index: 1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.messageCard {
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.95rem;
+  background: rgba(6, 20, 42, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  animation: dfAbmMessageFade 0.25s ease-out;
+}
+
+.messageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.messageRole {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.messageChannel {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #bae6fd;
+}
+
+.messageText {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+@keyframes dfAbmBeamPulse {
+  0%,
+  100% {
+    opacity: 0.68;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes dfAbmMessageFade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schoolFormation,
+  .fishButton,
+  .lightBeam,
+  .fishSvg {
+    transition: none;
+  }
+
+  .lightBeamLit,
+  .messageCard {
+    animation: none;
+  }
+}

@@ -1,0 +1,121 @@
+.heroSection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  contain: layout style;
+  padding-block: var(--df-space-12) var(--df-space-12);
+  background-color: #eaf3ff;
+  border-bottom: 1px solid var(--df-border-subtle);
+}
+
+@media (min-width: 1024px) {
+  .heroSection {
+    padding-block: var(--df-space-16) var(--df-space-16);
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--df-container-max);
+  margin-inline: auto;
+  padding-inline: var(--df-space-4);
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: var(--df-space-10);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: var(--df-space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--df-space-12);
+  }
+}
+
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-space-5);
+}
+
+.eyebrow {
+  margin: 0;
+  align-self: flex-start;
+  color: var(--df-brand-blue);
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+  letter-spacing: var(--df-tracking-wide);
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(2.05rem, 4.1vw, var(--df-text-5xl));
+  font-weight: var(--df-weight-bold);
+  line-height: var(--df-leading-tight);
+  letter-spacing: var(--df-tracking-tight);
+  color: var(--df-brand-navy);
+}
+
+.intro {
+  margin: 0;
+  max-width: 40rem;
+  font-size: clamp(1rem, 1.35vw, var(--df-text-lg));
+  line-height: var(--df-leading-relaxed);
+  color: var(--df-text-secondary);
+}
+
+.positioningBox {
+  padding: var(--df-space-4) var(--df-space-5);
+  border-left: 3px solid var(--df-brand-blue);
+  border-radius: 0 var(--df-radius-md) var(--df-radius-md) 0;
+  background-color: var(--df-surface-card);
+  box-shadow: var(--df-shadow-sm);
+}
+
+.positioningLabel {
+  display: block;
+  margin-bottom: var(--df-space-1);
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+  letter-spacing: var(--df-tracking-wide);
+  text-transform: uppercase;
+  color: var(--df-brand-blue);
+}
+
+.positioningText {
+  margin: 0;
+  font-size: var(--df-text-sm);
+  line-height: var(--df-leading-normal);
+  color: var(--df-brand-navy);
+  font-weight: var(--df-weight-medium);
+}
+
+.visualCard {
+  border-radius: var(--df-radius-lg);
+  padding: var(--df-space-6);
+  background: linear-gradient(145deg, #ffffff 0%, var(--df-surface-muted) 100%);
+  border: 1px solid var(--df-border-subtle);
+  box-shadow: var(--df-shadow-md);
+}
+
+.visualSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrowDot {
+    animation: none;
+  }
+}

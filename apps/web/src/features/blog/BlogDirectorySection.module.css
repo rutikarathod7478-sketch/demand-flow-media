@@ -1,0 +1,269 @@
+.directorySection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  contain: layout style;
+  padding-block: var(--df-space-10) var(--df-space-16);
+  background: #e3ecfc;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--df-container-max);
+  margin-inline: auto;
+  padding-inline: var(--df-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-space-8);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-space-3);
+  max-width: 44rem;
+}
+
+.sectionKicker {
+  margin: 0;
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+  letter-spacing: var(--df-tracking-wide);
+  text-transform: uppercase;
+  color: var(--df-brand-blue);
+}
+
+.sectionHeading {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(1.75rem, 3vw, var(--df-text-4xl));
+  font-weight: var(--df-weight-bold);
+  line-height: var(--df-leading-tight);
+  letter-spacing: var(--df-tracking-tight);
+  color: var(--df-brand-navy);
+}
+
+.sectionSubtitle {
+  margin: 0;
+  font-size: var(--df-text-base);
+  line-height: var(--df-leading-relaxed);
+  color: var(--df-text-secondary);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: var(--df-space-8);
+  }
+}
+
+.controlsHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-space-5);
+  padding: var(--df-space-6);
+  border-radius: var(--df-radius-lg);
+  background-color: var(--df-surface-card);
+  border: 1px solid var(--df-border-subtle);
+  box-shadow: var(--df-shadow-sm);
+}
+
+.searchBarRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-space-4);
+}
+
+@media (min-width: 768px) {
+  .searchBarRow {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.searchInputWrap {
+  position: relative;
+  flex: 1;
+  max-width: 34rem;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--df-text-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.78rem 2.5rem 0.78rem 2.65rem;
+  border-radius: var(--df-radius-pill);
+  border: 1px solid var(--df-border-strong);
+  background-color: var(--df-surface-tinted);
+  color: var(--df-text-primary);
+  font-size: var(--df-text-sm);
+  transition:
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    background-color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.searchInput:focus {
+  outline: 2px solid var(--df-focus-ring);
+  outline-offset: 2px;
+  background-color: var(--df-surface-card);
+  border-color: var(--df-brand-blue);
+}
+
+.clearButton {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--df-text-muted);
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+
+.clearButton:hover {
+  color: var(--df-brand-navy);
+}
+
+.resultCount {
+  margin: 0;
+  font-size: var(--df-text-sm);
+  color: var(--df-text-muted);
+}
+
+.categoryBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--df-space-2);
+}
+
+.categoryChip {
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--df-radius-pill);
+  border: 1px solid var(--df-border-subtle);
+  background-color: var(--df-surface-tinted);
+  color: var(--df-text-secondary);
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+  cursor: pointer;
+  transition:
+    background-color var(--df-duration-fast) var(--df-ease-standard),
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.categoryChip:hover {
+  border-color: var(--df-brand-blue);
+  color: var(--df-brand-blue);
+}
+
+.categoryChipActive {
+  background: linear-gradient(135deg, var(--df-brand-blue), var(--df-brand-cyan));
+  border-color: transparent;
+  color: var(--df-text-on-interactive);
+}
+
+.categoryChipActive:hover {
+  color: var(--df-text-on-interactive);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--df-space-6);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.loadMoreRow {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--df-space-2);
+}
+
+.loadMoreBtn {
+  padding: 0.78rem 1.75rem;
+  border-radius: var(--df-radius-pill);
+  border: 1px solid var(--df-brand-blue);
+  background-color: var(--df-surface-card);
+  color: var(--df-brand-blue);
+  font-size: var(--df-text-sm);
+  font-weight: var(--df-weight-semibold);
+  cursor: pointer;
+  transition:
+    background-color var(--df-duration-fast) var(--df-ease-standard),
+    color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.loadMoreBtn:hover {
+  background-color: var(--df-brand-blue);
+  color: var(--df-text-on-interactive);
+}
+
+.emptyState {
+  padding: var(--df-space-12) var(--df-space-6);
+  border-radius: var(--df-radius-lg);
+  border: 1px dashed var(--df-border-strong);
+  background-color: var(--df-surface-card);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--df-space-3);
+}
+
+.emptyTitle {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: var(--df-text-xl);
+  font-weight: var(--df-weight-bold);
+  color: var(--df-brand-navy);
+}
+
+.emptyCopy {
+  margin: 0;
+  max-width: 30rem;
+  font-size: var(--df-text-sm);
+  color: var(--df-text-secondary);
+}
+
+.resetButton {
+  margin-top: var(--df-space-2);
+  padding: 0.68rem 1.4rem;
+  border-radius: var(--df-radius-pill);
+  border: none;
+  background-color: var(--df-brand-blue);
+  color: var(--df-text-on-interactive);
+  font-size: var(--df-text-sm);
+  font-weight: var(--df-weight-semibold);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchInput,
+  .categoryChip,
+  .loadMoreBtn {
+    transition: none;
+  }
+}

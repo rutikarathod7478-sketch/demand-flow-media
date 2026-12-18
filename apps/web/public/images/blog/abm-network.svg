@@ -1,0 +1,22 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Account-Based Marketing Buying Committee Network">
+  <rect width="960" height="540" rx="24" fill="#F4F9FF" />
+  <rect x="96" y="72" width="768" height="396" rx="22" fill="#FFFFFF" stroke="#E2ECF7" stroke-width="2" />
+  <line x1="480" y1="270" x2="260" y2="165" stroke="#BFD6F0" stroke-width="3" stroke-dasharray="8 8" />
+  <line x1="480" y1="270" x2="700" y2="165" stroke="#BFD6F0" stroke-width="3" stroke-dasharray="8 8" />
+  <line x1="480" y1="270" x2="275" y2="380" stroke="#99E4F2" stroke-width="3" />
+  <line x1="480" y1="270" x2="685" y2="380" stroke="#99E4F2" stroke-width="3" />
+  <circle cx="480" cy="270" r="64" fill="#E6F9FC" stroke="#0891B2" stroke-width="3" />
+  <circle cx="480" cy="270" r="32" fill="#0B63CE" />
+  <rect x="190" y="128" width="140" height="72" rx="14" fill="#FFFFFF" stroke="#0B63CE" stroke-width="2" />
+  <rect x="214" y="152" width="92" height="10" rx="5" fill="#0A2540" fill-opacity="0.75" />
+  <rect x="214" y="172" width="68" height="8" rx="4" fill="#0B63CE" fill-opacity="0.35" />
+  <rect x="630" y="128" width="140" height="72" rx="14" fill="#FFFFFF" stroke="#0891B2" stroke-width="2" />
+  <rect x="654" y="152" width="92" height="10" rx="5" fill="#0A2540" fill-opacity="0.75" />
+  <rect x="654" y="172" width="76" height="8" rx="4" fill="#0891B2" fill-opacity="0.35" />
+  <rect x="205" y="344" width="140" height="72" rx="14" fill="#F4F9FF" stroke="#BFD6F0" stroke-width="2" />
+  <rect x="229" y="368" width="84" height="10" rx="5" fill="#0A2540" fill-opacity="0.7" />
+  <rect x="229" y="388" width="64" height="8" rx="4" fill="#0B63CE" fill-opacity="0.3" />
+  <rect x="615" y="344" width="140" height="72" rx="14" fill="#F4F9FF" stroke="#BFD6F0" stroke-width="2" />
+  <rect x="639" y="368" width="88" height="10" rx="5" fill="#0A2540" fill-opacity="0.7" />
+  <rect x="639" y="388" width="62" height="8" rx="4" fill="#0891B2" fill-opacity="0.35" />
+</svg>

@@ -1,0 +1,369 @@
+.heroSection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  contain: layout style;
+  padding-block: var(--df-space-12) var(--df-space-12);
+  background-color: #eaf3ff;
+  border-bottom: 1px solid var(--df-border-subtle);
+}
+
+@media (min-width: 1024px) {
+  .heroSection {
+    padding-block: var(--df-space-16) var(--df-space-16);
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--df-container-max);
+  margin-inline: auto;
+  padding-inline: var(--df-space-4);
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: var(--df-space-10);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: var(--df-space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: clamp(2rem, 4.5vw, 4rem);
+  }
+}
+
+.copyColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-space-5);
+}
+
+.eyebrow {
+  margin: 0;
+  align-self: flex-start;
+  color: var(--df-brand-blue);
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+  letter-spacing: var(--df-tracking-wide);
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(2.2rem, 4.3vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--df-brand-navy);
+}
+
+.headingAccent {
+  background: linear-gradient(135deg, #0b63ce 0%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.description {
+  margin: 0;
+  max-width: 38rem;
+  font-size: clamp(1rem, 1.35vw, var(--df-text-lg));
+  line-height: var(--df-leading-relaxed);
+  color: var(--df-text-secondary);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.4rem;
+  border: none;
+  border-radius: var(--df-radius-pill);
+  background: linear-gradient(135deg, #0b63ce 0%, #0ea5e9 100%);
+  color: #ffffff;
+  font-family: var(--df-font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 28px -12px rgba(11, 99, 206, 0.45);
+  transition:
+    transform var(--df-duration-fast) var(--df-ease-standard),
+    box-shadow var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.primaryCta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 34px -12px rgba(11, 99, 206, 0.55);
+}
+
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.35rem;
+  border-radius: var(--df-radius-pill);
+  border: 1px solid rgba(11, 99, 206, 0.3);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  color: var(--df-brand-blue);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--df-duration-fast) var(--df-ease-standard),
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.secondaryCta:hover {
+  background-color: var(--df-brand-blue);
+  border-color: var(--df-brand-blue);
+  color: #ffffff;
+}
+
+.deckColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  align-items: center;
+}
+
+.deckStage {
+  position: relative;
+  width: 100%;
+  max-width: 29rem;
+  height: 24.5rem;
+  perspective: 1100px;
+}
+
+.deckCard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.4rem;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px) saturate(135%);
+  box-shadow:
+    0 24px 48px -20px rgba(11, 99, 206, 0.3),
+    0 8px 18px -10px rgba(6, 28, 79, 0.14);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    filter 0.45s ease;
+}
+
+.deckCardFront {
+  z-index: 3;
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+}
+
+.deckCardMid {
+  z-index: 2;
+  cursor: pointer;
+  transform: translate3d(18px, 12px, -40px) rotate(2.5deg) scale(0.95);
+  opacity: 0.86;
+  filter: saturate(0.92);
+}
+
+.deckCardBack {
+  z-index: 1;
+  cursor: pointer;
+  transform: translate3d(34px, 22px, -80px) rotate(5deg) scale(0.9);
+  opacity: 0.68;
+  filter: saturate(0.85);
+}
+
+.deckMedia {
+  position: relative;
+  width: 100%;
+  height: 11.75rem;
+  overflow: hidden;
+  background: #081b3d;
+}
+
+.deckImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.deckImageScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 24, 62, 0.32) 0%,
+    rgba(6, 24, 62, 0.08) 55%,
+    rgba(6, 24, 62, 0.46) 100%
+  );
+  pointer-events: none;
+}
+
+.deckCategoryPill {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--df-brand-blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.deckTimePill {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(6, 24, 62, 0.62);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(224, 242, 254, 0.35);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.deckBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.1rem 1.25rem 1.15rem;
+}
+
+.deckTitle {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--df-brand-navy);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.deckExcerpt {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--df-text-secondary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  flex: 1;
+}
+
+.deckFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(191, 219, 254, 0.6);
+}
+
+.deckDate {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--df-text-muted);
+}
+
+.deckReadLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--df-brand-blue);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.deckReadLink:hover {
+  color: var(--df-brand-cyan);
+}
+
+.deckControls {
+  width: 100%;
+  max-width: 29rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.5rem;
+}
+
+.deckArrows {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.deckArrowBtn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(147, 197, 253, 0.72);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  color: var(--df-brand-navy);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background-color var(--df-duration-fast) var(--df-ease-standard),
+    color var(--df-duration-fast) var(--df-ease-standard),
+    border-color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.deckArrowBtn:hover {
+  background: var(--df-brand-blue);
+  border-color: var(--df-brand-blue);
+  color: #ffffff;
+}
+
+.deckCounter {
+  font-family: var(--df-font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1e3a6d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrowDot {
+    animation: none;
+  }
+
+  .primaryCta,
+  .secondaryCta,
+  .deckCard,
+  .deckReadLink,
+  .deckArrowBtn {
+    transition: none;
+  }
+}

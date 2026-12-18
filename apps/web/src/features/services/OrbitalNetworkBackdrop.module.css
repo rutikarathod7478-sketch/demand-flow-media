@@ -1,0 +1,88 @@
+.persistentBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  isolation: isolate;
+  contain: layout style paint;
+  background:
+    radial-gradient(circle at 74% 28%, rgba(8, 120, 232, 0.16), transparent 48%),
+    radial-gradient(circle at 18% 72%, rgba(9, 44, 112, 0.08), transparent 52%),
+    linear-gradient(155deg, #ffffff 0%, #edf5ff 48%, #d2e6ff 100%);
+}
+
+.lightRays {
+  position: absolute;
+  inset: -15%;
+  background: conic-gradient(
+    from 200deg at 68% 36%,
+    transparent 0deg,
+    rgba(100, 181, 246, 0.14) 22deg,
+    transparent 48deg,
+    transparent 120deg,
+    rgba(8, 120, 232, 0.08) 145deg,
+    transparent 175deg
+  );
+  animation: dfOrbitalRayDrift 18s ease-in-out infinite alternate;
+}
+
+.canvasMount {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.fallbackOrbitWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: clamp(1rem, 8vw, 7rem);
+  opacity: 0.72;
+}
+
+.fallbackOrbitSvg {
+  width: min(520px, 75vw);
+  height: auto;
+  animation: dfOrbitalSpinSlow 28s linear infinite;
+}
+
+.stageReadabilityVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(237, 245, 255, 0.36) 52%,
+    rgba(237, 245, 255, 0.08) 100%
+  );
+}
+
+@keyframes dfOrbitalRayDrift {
+  0% {
+    transform: rotate(-4deg) scale(1);
+  }
+  100% {
+    transform: rotate(6deg) scale(1.04);
+  }
+}
+
+@keyframes dfOrbitalSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightRays,
+  .fallbackOrbitSvg {
+    animation: none;
+  }
+}

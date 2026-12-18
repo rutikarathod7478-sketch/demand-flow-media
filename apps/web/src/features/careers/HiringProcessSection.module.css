@@ -1,0 +1,129 @@
+.processSection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  contain: layout style;
+  padding-block: var(--df-space-12) var(--df-space-16);
+  background: linear-gradient(
+    180deg,
+    var(--df-surface-page) 0%,
+    var(--df-surface-ivory) 100%
+  );
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--df-container-max);
+  margin-inline: auto;
+  padding-inline: var(--df-space-4);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: var(--df-space-8);
+  }
+}
+
+.header {
+  max-width: 44rem;
+  margin-bottom: var(--df-space-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-space-3);
+}
+
+.kicker {
+  margin: 0;
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+  letter-spacing: var(--df-tracking-wide);
+  text-transform: uppercase;
+  color: var(--df-brand-cyan);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(1.75rem, 3vw, var(--df-text-3xl));
+  font-weight: var(--df-weight-bold);
+  line-height: var(--df-leading-tight);
+  color: var(--df-brand-navy);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--df-text-base);
+  line-height: var(--df-leading-relaxed);
+  color: var(--df-text-secondary);
+}
+
+.timelineGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--df-space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .timelineGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .timelineGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stageCard {
+  padding: var(--df-space-6);
+  border-radius: var(--df-radius-lg);
+  border: 1px solid var(--df-border-subtle);
+  background: linear-gradient(160deg, #ffffff 0%, var(--df-surface-tinted) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-space-3);
+}
+
+.stepRow {
+  display: flex;
+  align-items: center;
+  gap: var(--df-space-3);
+}
+
+.stepBadge {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: var(--df-radius-pill);
+  background: linear-gradient(135deg, var(--df-brand-blue), var(--df-brand-cyan));
+  color: var(--df-text-on-interactive);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-bold);
+}
+
+.stepLine {
+  flex: 1;
+  height: 2px;
+  background-color: var(--df-border-subtle);
+}
+
+.stageTitle {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: var(--df-text-lg);
+  font-weight: var(--df-weight-bold);
+  color: var(--df-brand-navy);
+}
+
+.stageSummary {
+  margin: 0;
+  font-size: var(--df-text-sm);
+  line-height: var(--df-leading-normal);
+  color: var(--df-text-secondary);
+}

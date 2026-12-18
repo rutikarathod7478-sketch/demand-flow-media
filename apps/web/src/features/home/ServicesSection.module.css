@@ -1,0 +1,465 @@
+.servicesSection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  contain: layout style;
+  padding-block: var(--df-space-16);
+  background: #e3ecfc;
+  border-top: 1px solid var(--df-border-subtle);
+}
+
+@media (min-width: 1024px) {
+  .servicesSection {
+    padding-block: var(--df-space-20);
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--df-container-wide);
+  margin-inline: auto;
+  padding-inline: var(--df-space-4);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: var(--df-space-8);
+  }
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--df-space-6);
+  margin-bottom: var(--df-space-10);
+}
+
+.headerText {
+  max-width: 42rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-space-3);
+}
+
+.kicker {
+  margin: 0;
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+  letter-spacing: var(--df-tracking-wide);
+  text-transform: uppercase;
+  color: var(--df-brand-blue);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(1.75rem, 3vw, var(--df-text-4xl));
+  font-weight: var(--df-weight-bold);
+  line-height: var(--df-leading-tight);
+  letter-spacing: var(--df-tracking-tight);
+  color: var(--df-brand-navy);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--df-text-base);
+  line-height: var(--df-leading-normal);
+  color: var(--df-text-muted);
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--df-space-3);
+}
+
+.resetBtn {
+  padding: 0.72rem 1.2rem;
+  border-radius: var(--df-radius-pill);
+  border: 1px dashed var(--df-border-strong);
+  background-color: var(--df-surface-card);
+  color: var(--df-text-secondary);
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+  cursor: pointer;
+  transition:
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.resetBtn:hover {
+  border-color: var(--df-brand-blue);
+  color: var(--df-brand-blue);
+}
+
+.exploreCta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--df-space-2);
+  padding: 0.85rem 1.65rem;
+  border-radius: var(--df-radius-pill);
+  background: linear-gradient(135deg, var(--df-brand-blue), var(--df-brand-cyan));
+  color: var(--df-text-on-interactive);
+  font-size: var(--df-text-sm);
+  font-weight: var(--df-weight-semibold);
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(11, 99, 206, 0.22);
+  transition:
+    transform var(--df-duration-fast) var(--df-ease-standard),
+    box-shadow var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.exploreCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(11, 99, 206, 0.3);
+}
+
+.stickerBoard {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: var(--df-radius-lg);
+  border: 1px dashed rgba(147, 197, 253, 0.75);
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  overflow: hidden;
+  box-shadow:
+    0 22px 46px -18px rgba(24, 52, 102, 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+@media (min-width: 768px) {
+  .stickerBoard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .stickerBoard {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.gridCell {
+  position: relative;
+  min-height: 21rem;
+  padding: var(--df-space-6);
+  border-right: 1px dashed var(--df-border-strong);
+  border-bottom: 1px dashed var(--df-border-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition:
+    background-color var(--df-duration-fast) var(--df-ease-standard),
+    box-shadow var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.gridCell:hover {
+  background-color: rgba(244, 249, 255, 0.48);
+}
+
+.gridCellDropTarget {
+  background-color: rgba(230, 249, 252, 0.92);
+  box-shadow: inset 0 0 0 2px var(--df-brand-cyan);
+}
+
+.unrevealedSplit {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  min-height: 18.5rem;
+  gap: 0;
+}
+
+.dropConnectorWrap {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  min-height: 7rem;
+  margin-block: -2px;
+  pointer-events: none;
+  animation: dfDropConnectorFloat 5.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.dropConnectorSvg {
+  width: 7.25rem;
+  height: 100%;
+  min-height: 7rem;
+  overflow: visible;
+}
+
+.dropConnectorPath {
+  stroke: #334e6e;
+  opacity: 0.62;
+  filter: blur(1.35px);
+  animation: dfDropPathFlow 5.4s linear infinite;
+  transition:
+    stroke var(--df-duration-base) var(--df-ease-standard),
+    opacity var(--df-duration-base) var(--df-ease-standard),
+    filter var(--df-duration-base) var(--df-ease-standard);
+}
+
+.dropConnectorArrow {
+  fill: #243e5c;
+  opacity: 0.68;
+  filter: blur(1.05px);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dfDropArrowPulse 4.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transition:
+    fill var(--df-duration-base) var(--df-ease-standard),
+    opacity var(--df-duration-base) var(--df-ease-standard),
+    filter var(--df-duration-base) var(--df-ease-standard);
+}
+
+.gridCell:hover .dropConnectorPath,
+.dropConnectorActive .dropConnectorPath {
+  stroke: var(--df-brand-blue);
+  opacity: 0.85;
+  filter: blur(0.9px);
+}
+
+.gridCell:hover .dropConnectorArrow,
+.dropConnectorActive .dropConnectorArrow {
+  fill: var(--df-brand-blue);
+  opacity: 0.92;
+  filter: blur(0.65px);
+}
+
+@keyframes dfDropPathFlow {
+  from {
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dfDropConnectorFloat {
+  0%,
+  100% {
+    transform: translateY(-1.5px);
+  }
+  50% {
+    transform: translateY(1.5px);
+  }
+}
+
+@keyframes dfDropArrowPulse {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translateY(2px) scale(1.04);
+    opacity: 0.96;
+  }
+}
+
+.dropZoneBtn {
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--df-radius-md);
+  border: 1.5px dashed rgba(11, 99, 206, 0.28);
+  background-color: rgba(241, 247, 255, 0.65);
+  color: rgba(11, 99, 206, 0.48);
+  font-family: var(--df-font-display);
+  font-size: 0.95rem;
+  font-weight: var(--df-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: rotate(-3deg);
+  transition:
+    transform var(--df-duration-fast) var(--df-ease-standard),
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    background-color var(--df-duration-fast) var(--df-ease-standard),
+    color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.dropZoneBtn:hover,
+.dropZoneBtnArmed {
+  transform: rotate(0deg) scale(1.03);
+  border-color: var(--df-brand-blue);
+  background-color: var(--df-surface-cyan-soft);
+  color: var(--df-brand-blue);
+}
+
+.dropZoneRightTilt {
+  transform: rotate(3.5deg);
+}
+
+.stickerDraggable {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: grab;
+}
+
+.stickerDraggable:active {
+  cursor: grabbing;
+}
+
+.dieCutSticker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--df-space-2);
+  padding: 0.72rem 1.2rem;
+  border-radius: 1rem;
+  background-color: #ffffff;
+  border: 3px solid #ffffff;
+  outline: 1.5px solid var(--df-border-strong);
+  box-shadow:
+    0 12px 24px rgba(10, 37, 64, 0.11),
+    0 3px 6px rgba(11, 99, 206, 0.09);
+  transition:
+    transform var(--df-duration-fast) var(--df-ease-standard),
+    outline-color var(--df-duration-fast) var(--df-ease-standard),
+    box-shadow var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.stickerDraggable:hover .dieCutSticker,
+.stickerSelected .dieCutSticker {
+  transform: rotate(0deg) scale(1.05);
+  outline-color: var(--df-brand-blue);
+  box-shadow:
+    0 16px 30px rgba(11, 99, 206, 0.2),
+    0 4px 10px rgba(6, 182, 212, 0.16);
+}
+
+.tiltNegThree {
+  transform: rotate(-4deg);
+}
+
+.tiltPosTwo {
+  transform: rotate(3deg);
+}
+
+.tiltNegTwo {
+  transform: rotate(-2.5deg);
+}
+
+.tiltPosThree {
+  transform: rotate(3.5deg);
+}
+
+.tiltNegOne {
+  transform: rotate(-2deg);
+}
+
+.stickerIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+  background: linear-gradient(135deg, var(--df-surface-cyan-soft), var(--df-surface-ice));
+  color: var(--df-brand-blue);
+  flex-shrink: 0;
+}
+
+.stickerStamp {
+  font-family: var(--df-font-display);
+  font-size: 0.8rem;
+  font-weight: var(--df-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--df-brand-navy);
+  white-space: nowrap;
+}
+
+.revealedCard {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.revealedCard:active {
+  cursor: grabbing;
+}
+
+.revealedMotionInner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 17.5rem;
+  gap: var(--df-space-4);
+}
+
+.revealedBadgeRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.cardTitle {
+  margin: 0 0 var(--df-space-2);
+  font-family: var(--df-font-display);
+  font-size: var(--df-text-xl);
+  font-weight: var(--df-weight-bold);
+  color: var(--df-brand-navy);
+}
+
+.cardDesc {
+  margin: 0;
+  font-size: var(--df-text-sm);
+  line-height: var(--df-leading-relaxed);
+  color: var(--df-text-secondary);
+}
+
+.cardLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--df-space-2);
+  font-size: var(--df-text-sm);
+  font-weight: var(--df-weight-semibold);
+  color: var(--df-brand-blue);
+  text-decoration: none;
+  transition:
+    color var(--df-duration-fast) var(--df-ease-standard),
+    gap var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.cardLink:hover {
+  color: var(--df-brand-cyan);
+  gap: 0.75rem;
+}
+
+.emptySlotInteractive {
+  width: 100%;
+  height: 100%;
+  min-height: 17.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exploreCta,
+  .dieCutSticker,
+  .dropZoneBtn,
+  .cardLink {
+    transition: none;
+  }
+
+  .dropConnectorWrap,
+  .dropConnectorPath,
+  .dropConnectorArrow {
+    animation: none;
+  }
+}

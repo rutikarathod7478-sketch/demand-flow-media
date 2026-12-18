@@ -1,0 +1,213 @@
+.reefCard {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  margin: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(20, 184, 166, 0.3);
+  box-shadow:
+    0 24px 52px -18px rgba(6, 19, 38, 0.36),
+    0 8px 20px -8px rgba(14, 165, 233, 0.16);
+  background: #041225;
+}
+
+.reefHeaderBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 1.15rem;
+  background: linear-gradient(180deg, #0b2342 0%, #071932 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.reefTitlePill,
+.reefGlowBadge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+}
+
+.reefTitlePill {
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.reefGlowBadge {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.reefArena {
+  position: relative;
+  min-height: 24rem;
+  padding: 1.1rem 1rem 7.25rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 35%, rgba(20, 184, 166, 0.14), transparent 44%),
+    radial-gradient(circle at 78% 42%, rgba(56, 189, 248, 0.16), transparent 46%),
+    linear-gradient(180deg, #071b36 0%, #051226 62%, #030b18 100%);
+}
+
+.reefPathSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 15.5rem;
+  pointer-events: none;
+}
+
+.coralGlowZone {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 7.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(45, 212, 191, 0.34) 0%,
+    rgba(14, 165, 233, 0.12) 48%,
+    transparent 74%
+  );
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.milestoneBtn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  background: rgba(7, 26, 52, 0.86);
+  color: #e2e8f0;
+  cursor: pointer;
+  z-index: 3;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.milestoneBtn:hover,
+.milestoneBtnActive {
+  border-color: #2dd4bf;
+  background: rgba(10, 38, 72, 0.96);
+  transform: translate(-50%, -52%) scale(1.06);
+  box-shadow: 0 0 22px rgba(45, 212, 191, 0.38);
+}
+
+.milestoneDot {
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+}
+
+.milestoneBtnVisited .milestoneDot {
+  background: #2dd4bf;
+  box-shadow: 0 0 14px rgba(45, 212, 191, 0.95);
+}
+
+.milestoneBtnActive .milestoneDot {
+  animation: dfPqlCoralPulse 1.8s ease-in-out infinite;
+}
+
+.milestoneLabel {
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.reefFishWrap {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  pointer-events: none;
+  transition:
+    left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s ease;
+}
+
+.inspectorCard {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.85rem;
+  z-index: 5;
+  padding: 0.82rem 0.95rem;
+  border-radius: 0.95rem;
+  background: rgba(6, 20, 42, 0.92);
+  border: 1px solid rgba(45, 212, 191, 0.32);
+  backdrop-filter: blur(8px);
+}
+
+.inspectorTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.inspectorHeading {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.inspectorBrightness {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #5eead4;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.16);
+}
+
+.inspectorRow {
+  margin: 0.18rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: #cbd5e1;
+}
+
+.inspectorKey {
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+@keyframes dfPqlCoralPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.85);
+  }
+  50% {
+    transform: scale(1.26);
+    box-shadow: 0 0 20px rgba(94, 234, 212, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .milestoneBtnActive .milestoneDot {
+    animation: none;
+  }
+
+  .reefFishWrap,
+  .coralGlowZone,
+  .milestoneBtn {
+    transition: none;
+  }
+}

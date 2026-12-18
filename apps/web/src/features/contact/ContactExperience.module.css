@@ -1,0 +1,323 @@
+.contactSection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  contain: layout style;
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  background: #eaf3ff;
+  min-height: calc(100svh - 6rem);
+  display: flex;
+  align-items: center;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--df-space-4);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 5vw, 4.25rem);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: var(--df-space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: 0.94fr 1.06fr;
+    align-items: center;
+  }
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.headingBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--df-brand-blue);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--df-brand-navy);
+}
+
+.headingAccent {
+  background: linear-gradient(135deg, #0b63ce 0%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--df-text-secondary);
+}
+
+.leadStrong {
+  color: var(--df-brand-navy);
+  font-weight: 700;
+}
+
+.directCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: 1rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px) saturate(130%);
+  box-shadow:
+    0 18px 40px -20px rgba(11, 99, 206, 0.24),
+    0 6px 16px -10px rgba(6, 28, 79, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.directRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.directPrompt {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--df-brand-navy);
+  font-weight: 500;
+}
+
+.directLink {
+  align-self: flex-start;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--df-brand-blue);
+  text-decoration: none;
+  transition: color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.directLink:hover {
+  color: var(--df-brand-cyan);
+  text-decoration: underline;
+}
+
+.mapContainer {
+  margin-top: 0.25rem;
+  width: 100%;
+  max-width: 31rem;
+}
+
+.worldMapSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.continentShape {
+  fill: rgba(186, 210, 240, 0.72);
+  stroke: rgba(140, 174, 218, 0.75);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.formCard {
+  width: 100%;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 1.5rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px) saturate(135%);
+  box-shadow:
+    0 26px 56px -20px rgba(11, 99, 206, 0.26),
+    0 8px 20px -12px rgba(6, 28, 79, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.twoColRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.95rem;
+}
+
+@media (min-width: 560px) {
+  .twoColRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.78rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(191, 219, 254, 0.9);
+  background-color: rgba(248, 251, 255, 0.94);
+  color: var(--df-brand-navy);
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition:
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    box-shadow var(--df-duration-fast) var(--df-ease-standard),
+    background-color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--df-text-muted);
+}
+
+.selectPlaceholder {
+  color: var(--df-brand-navy);
+  font-weight: 500;
+}
+
+.textarea {
+  min-height: 6.75rem;
+  resize: vertical;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--df-brand-blue);
+  box-shadow: 0 0 0 3px rgba(11, 99, 206, 0.16);
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--df-text-secondary);
+  cursor: pointer;
+}
+
+.checkbox {
+  margin-top: 0.18rem;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--df-brand-blue);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.privacyLink {
+  color: var(--df-brand-blue);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.fieldError {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.errorBanner {
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(185, 28, 28, 0.35);
+  background-color: #fef2f2;
+  color: #991b1b;
+  font-size: 0.85rem;
+}
+
+.successBanner {
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(14, 165, 233, 0.42);
+  background-color: #ecfeff;
+  color: var(--df-brand-navy);
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.submitBtn {
+  margin-top: 0.25rem;
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  border: none;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, #0b63ce 0%, #0ea5e9 100%);
+  color: #ffffff;
+  font-family: var(--df-font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 28px -12px rgba(11, 99, 206, 0.45);
+  transition:
+    transform var(--df-duration-fast) var(--df-ease-standard),
+    box-shadow var(--df-duration-fast) var(--df-ease-standard),
+    opacity var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.submitBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 32px -12px rgba(11, 99, 206, 0.52);
+}
+
+.submitBtn:focus-visible {
+  outline: 3px solid var(--df-brand-blue);
+  outline-offset: 2px;
+}
+
+.submitBtn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .directLink,
+  .input,
+  .select,
+  .textarea,
+  .submitBtn {
+    transition: none;
+  }
+}

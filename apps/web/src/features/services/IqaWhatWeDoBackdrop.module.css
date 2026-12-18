@@ -1,0 +1,138 @@
+.backdropRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  contain: layout style paint;
+  perspective: 1300px;
+  background: #e1ebfc;
+}
+
+/* Seamless full-bleed icy-blue studio wash matching the 3D engine backdrop */
+.bgStudioWash {
+  position: absolute;
+  inset: -2%;
+  background:
+    radial-gradient(
+      ellipse 56% 64% at 24% 36%,
+      rgba(244, 248, 255, 0.84) 0%,
+      rgba(227, 237, 254, 0.34) 58%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      #dee8fb 0%,
+      #eaf1fe 52%,
+      #f5f8ff 72%,
+      #dde8fb 78%,
+      #eef4ff 100%
+    );
+  transform: translate3d(0, calc(var(--df-wwd-p, 0) * 12px), 0);
+  transition: transform 250ms ease-out;
+}
+
+/* Desktop centered focal frame keeping the 3D Qualification Engine sculpture uncropped */
+.focalFrameDesktop {
+  display: none;
+  position: relative;
+  width: min(1360px, 100%);
+  height: 100%;
+  margin: 0 auto;
+  padding-right: clamp(0.5rem, 2vw, 1.75rem);
+}
+
+@media (min-width: 960px) {
+  .focalFrameDesktop {
+    display: block;
+  }
+}
+
+.sceneCanvasWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: perspective(1300px)
+    rotateY(calc(var(--df-wwd-mx, 0) * 2deg))
+    rotateX(calc(var(--df-wwd-my, 0) * -1.6deg))
+    translate3d(
+      calc(var(--df-wwd-mx, 0) * -8px),
+      calc(var(--df-wwd-p, 0) * 10px + var(--df-wwd-my, 0) * -6px),
+      0
+    );
+  transition: transform 250ms ease-out;
+  animation: dfIqaWwdSceneBreath 9s ease-in-out infinite;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 24%, #000 96%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 24%, #000 96%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.visualImgDesktop {
+  object-fit: contain;
+  object-position: right center;
+}
+
+/* Soft left-side atmospheric veil keeping What We Do steps crisp */
+.leftContrastVeil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(241, 246, 255, 0.5) 0%,
+    rgba(241, 246, 255, 0.18) 46%,
+    transparent 65%
+  );
+}
+
+/* Subtle diagonal crystal sheen across the Qualification Engine sculpture */
+.studioLightSheen {
+  position: absolute;
+  inset: -12% 0 -12% 46%;
+  background: radial-gradient(
+    ellipse 48% 58% at 66% 48%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(147, 197, 253, 0.12) 45%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  animation: dfIqaWwdSheenPulse 6.4s ease-in-out infinite;
+}
+
+@keyframes dfIqaWwdSceneBreath {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: -5px;
+  }
+}
+
+@keyframes dfIqaWwdSheenPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgStudioWash,
+  .sceneCanvasWrap,
+  .studioLightSheen {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}

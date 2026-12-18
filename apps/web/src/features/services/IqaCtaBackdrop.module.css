@@ -1,0 +1,97 @@
+.backdropRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  contain: layout style paint;
+  perspective: 1300px;
+  background: #e3ecfc;
+}
+
+/* Uses the exact sculpted icy-blue wave background of adjacent Sections 7 & 9 */
+.bgWaveLayer {
+  position: absolute;
+  inset: -3%;
+  transform: perspective(1300px)
+    rotateY(calc(var(--df-cta-mx, 0) * 1.4deg))
+    rotateX(calc(var(--df-cta-my, 0) * -1.2deg))
+    translate3d(
+      calc(var(--df-cta-mx, 0) * -6px),
+      calc(var(--df-cta-p, 0) * 12px + var(--df-cta-my, 0) * -5px),
+      0
+    )
+    scale(1.04);
+  transition: transform 250ms ease-out;
+}
+
+.bgWaveImg {
+  object-fit: cover;
+  object-position: center center;
+  transform: scaleX(-1);
+  opacity: 0.94;
+}
+
+.leftContrastVeil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 62% 74% at 24% 48%,
+    rgba(244, 248, 255, 0.56) 0%,
+    rgba(232, 241, 255, 0.18) 58%,
+    transparent 100%
+  );
+}
+
+/* Soft depth bokeh orbs harmonizing with Section 7 and Section 9 */
+.bokehOrbTop,
+.bokehOrbLower {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(204, 226, 255, 0.68) 50%,
+    rgba(116, 168, 248, 0.28) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.bokehOrbTop {
+  width: 72px;
+  height: 72px;
+  top: 10%;
+  right: 26%;
+  opacity: 0.64;
+  filter: blur(4px);
+  animation: dfIqaCtaBgOrbFloat 7.8s ease-in-out infinite;
+}
+
+.bokehOrbLower {
+  width: 48px;
+  height: 48px;
+  bottom: 14%;
+  right: 36%;
+  opacity: 0.52;
+  filter: blur(5px);
+}
+
+@keyframes dfIqaCtaBgOrbFloat {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgWaveLayer,
+  .bokehOrbTop {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
