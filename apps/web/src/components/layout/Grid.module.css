@@ -1,0 +1,38 @@
+.gridRoot {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.gap2 {
+  gap: var(--df-space-2);
+}
+
+.gap4 {
+  gap: var(--df-space-4);
+}
+
+.gap6 {
+  gap: var(--df-space-6);
+}
+
+.gap8 {
+  gap: var(--df-space-8);
+}
+
+@media (min-width: 640px) {
+  .cols2,
+  .cols3,
+  .cols4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .cols3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cols4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

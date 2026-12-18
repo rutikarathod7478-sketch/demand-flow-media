@@ -1,0 +1,56 @@
+.wrapper {
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  padding-block: var(--df-space-16);
+  background: linear-gradient(180deg, var(--df-surface-tinted) 0%, #ffffff 100%);
+}
+
+.card {
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--df-space-8);
+  border-radius: var(--df-radius-lg);
+  border: 1px solid var(--df-border-subtle);
+  background-color: var(--df-surface-card);
+  box-shadow: var(--df-shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-space-4);
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--df-radius-pill);
+  background-color: var(--df-surface-cyan-soft);
+  color: var(--df-brand-blue);
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: var(--df-text-3xl);
+  color: var(--df-brand-navy);
+}
+
+.copy {
+  margin: 0;
+  font-size: var(--df-text-base);
+  line-height: var(--df-leading-relaxed);
+  color: var(--df-text-muted);
+}
+
+.backLink {
+  align-self: flex-start;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--df-radius-pill);
+  background-color: var(--df-brand-blue);
+  color: var(--df-text-on-interactive);
+  font-size: var(--df-text-sm);
+  font-weight: var(--df-weight-semibold);
+  text-decoration: none;
+}

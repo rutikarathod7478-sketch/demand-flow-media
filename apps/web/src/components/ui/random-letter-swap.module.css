@@ -1,0 +1,52 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.35;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rootInteractive {
+  pointer-events: auto;
+}
+
+.letterClip {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.35em;
+  line-height: 1.35em;
+  vertical-align: top;
+  pointer-events: none;
+}
+
+.letterTrack {
+  position: relative;
+  display: inline-block;
+  height: 1.35em;
+  line-height: 1.35em;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.letterTrack::after {
+  content: attr(data-letter);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: 100%;
+  line-height: 1.35em;
+  color: inherit;
+  pointer-events: none;
+}
+
+.letterTrackReverse::after {
+  top: -100%;
+}
+
+.spaceChar {
+  display: inline-block;
+  white-space: pre;
+  pointer-events: none;
+}

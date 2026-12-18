@@ -1,0 +1,220 @@
+.sceneCard {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  margin: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow:
+    0 24px 52px -18px rgba(6, 19, 38, 0.36),
+    0 8px 20px -8px rgba(14, 165, 233, 0.16);
+  background: #041022;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.82rem 1.1rem;
+  background: linear-gradient(180deg, #0b2444 0%, #071932 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.barLabel,
+.barHint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+}
+
+.barLabel {
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.barHint {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.seaCrossSection {
+  position: relative;
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: linear-gradient(180deg, #0d3660 0%, #082342 52%, #041226 100%);
+}
+
+.depthBand {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.72rem 0.85rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  background: rgba(6, 23, 46, 0.55);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    transform 0.22s ease;
+}
+
+.depthBand:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  transform: translateY(-1px);
+}
+
+.depthBandActive {
+  border-color: #38bdf8;
+  background: rgba(11, 46, 86, 0.78);
+  color: #f8fafc;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
+}
+
+.depthMeter {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  white-space: nowrap;
+}
+
+.depthCopy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.depthTitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.depthDesc {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #bae6fd;
+}
+
+.depthVisual {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 68px;
+}
+
+.surfaceFeedDots {
+  display: inline-flex;
+  gap: 0.28rem;
+  animation: dfFunnelFeedDrift 2.8s ease-in-out infinite;
+}
+
+.feedDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7dd3fc;
+  box-shadow: 0 0 8px rgba(125, 211, 252, 0.7);
+}
+
+.inspectorPanel {
+  margin-top: 0.35rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.95rem;
+  background: rgba(5, 17, 36, 0.92);
+  border: 1px solid rgba(45, 212, 191, 0.32);
+  animation: dfFunnelPanelFade 0.24s ease-out;
+}
+
+.inspectorHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.inspectorTitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.inspectorStageTag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.inspectorRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.28rem 0;
+  font-size: 0.74rem;
+  border-top: 1px solid rgba(125, 211, 252, 0.12);
+}
+
+.inspectorKey {
+  color: #7dd3fc;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.inspectorVal {
+  color: #e2e8f0;
+  text-align: right;
+}
+
+@keyframes dfFunnelFeedDrift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes dfFunnelPanelFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depthBand {
+    transition: none;
+  }
+
+  .surfaceFeedDots,
+  .inspectorPanel {
+    animation: none;
+  }
+}

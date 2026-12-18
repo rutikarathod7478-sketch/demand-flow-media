@@ -1,0 +1,146 @@
+.storySection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  contain: layout style;
+  padding-block: var(--df-space-12) var(--df-space-16);
+  background: #e3ecfc;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--df-container-max);
+  margin-inline: auto;
+  padding-inline: var(--df-space-4);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--df-space-10);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: var(--df-space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--df-space-12);
+    align-items: start;
+  }
+}
+
+.editorialCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-space-4);
+}
+
+.kicker {
+  margin: 0;
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+  letter-spacing: var(--df-tracking-wide);
+  text-transform: uppercase;
+  color: var(--df-brand-blue);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(1.75rem, 3vw, var(--df-text-3xl));
+  font-weight: var(--df-weight-bold);
+  line-height: var(--df-leading-tight);
+  color: var(--df-brand-navy);
+}
+
+.paragraph {
+  margin: 0;
+  font-size: var(--df-text-base);
+  line-height: var(--df-leading-relaxed);
+  color: var(--df-text-secondary);
+}
+
+.placeholderNotice {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: var(--df-space-2);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--df-radius-pill);
+  border: 1px dashed var(--df-border-strong);
+  background-color: var(--df-surface-tinted);
+  font-size: var(--df-text-xs);
+  color: var(--df-text-muted);
+}
+
+.timelineCol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--df-space-5);
+  padding-left: var(--df-space-6);
+  border-left: 2px solid var(--df-border-strong);
+}
+
+.milestoneItem {
+  position: relative;
+  padding: var(--df-space-5);
+  border-radius: var(--df-radius-lg);
+  background-color: var(--df-surface-tinted);
+  border: 1px solid var(--df-border-subtle);
+}
+
+.milestoneDot {
+  position: absolute;
+  left: calc(-1 * var(--df-space-6) - 7px);
+  top: 1.55rem;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--df-radius-pill);
+  background-color: var(--df-brand-blue);
+  border: 2px solid var(--df-surface-page);
+}
+
+.milestoneTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--df-space-2);
+  margin-bottom: var(--df-space-2);
+}
+
+.phaseLabel {
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+  letter-spacing: var(--df-tracking-wide);
+  text-transform: uppercase;
+  color: var(--df-brand-blue);
+}
+
+.periodTag {
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--df-radius-pill);
+  background-color: var(--df-surface-cyan-soft);
+  color: var(--df-brand-navy);
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-medium);
+}
+
+.milestoneTitle {
+  margin: 0 0 var(--df-space-2);
+  font-family: var(--df-font-display);
+  font-size: var(--df-text-lg);
+  font-weight: var(--df-weight-bold);
+  color: var(--df-brand-navy);
+}
+
+.milestoneCopy {
+  margin: 0;
+  font-size: var(--df-text-sm);
+  line-height: var(--df-leading-normal);
+  color: var(--df-text-secondary);
+}

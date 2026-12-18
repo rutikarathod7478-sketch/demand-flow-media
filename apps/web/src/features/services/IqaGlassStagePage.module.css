@@ -1,0 +1,1523 @@
+.pageShell {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: #eaf3ff;
+  color: #0b2240;
+}
+
+/* Each section owns an isolated ScrollTrigger progress (--df-p) & backdrop */
+.stageSection {
+  --df-p: 0;
+  position: relative;
+  isolation: isolate;
+  contain: layout style paint;
+  overflow: hidden;
+  padding: clamp(4.25rem, 7.5vw, 6.25rem) 0;
+  border-bottom: 1px solid rgba(8, 120, 232, 0.08);
+  background: transparent;
+}
+
+.stageSectionAlt {
+  background: transparent;
+}
+
+.stageHero {
+  padding-top: clamp(5.25rem, 7.5vw, 6.75rem);
+  padding-bottom: clamp(3.75rem, 6vw, 5.25rem);
+}
+
+.container {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.splitGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .splitGrid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+
+/* Left editorial column sitting directly over the bright frosted sky background */
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.05rem;
+}
+
+.heroVisualWrapper {
+  position: relative;
+  width: 100%;
+  min-height: 27rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heroHourglassStage {
+  position: relative;
+  width: min(500px, 100%);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1150px;
+  transform-style: preserve-3d;
+  transform: perspective(1150px) rotateY(calc(var(--df-p, 0) * -9deg))
+    rotateX(calc(var(--df-p, 0) * 5deg)) translate3d(0, calc(var(--df-p, 0) * -14px), 0);
+  transition: transform 0.16s ease-out;
+  animation: dfIqaStageFloat 5.2s ease-in-out infinite;
+}
+
+.heroHourglassImg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 36px rgba(8, 120, 232, 0.22));
+}
+
+/* Soft glowing energy aura beneath silver/glass pedestal */
+.heroPedestalAura {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  width: 68%;
+  height: 14%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(56, 189, 248, 0.42) 0%,
+    rgba(8, 120, 232, 0.18) 52%,
+    transparent 80%
+  );
+  filter: blur(12px);
+  z-index: 1;
+  pointer-events: none;
+  animation: dfIqaCorePulse 3.6s ease-in-out infinite;
+}
+
+/* Soft radial energy pulse inside pinched crystal neck */
+.heroNeckGlow {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 24%;
+  height: 24%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.5) 0%,
+    rgba(8, 120, 232, 0.2) 50%,
+    transparent 76%
+  );
+  filter: blur(10px);
+  z-index: 3;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: dfIqaNeckPulse 3s ease-in-out infinite;
+}
+
+/* Tilted 3D orbital trajectories circling the transparent glass waist */
+.heroOrbitRingFront,
+.heroOrbitRingBack {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.heroOrbitRingFront {
+  width: 82%;
+  height: 82%;
+  z-index: 3;
+  border: 1.5px solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+  transform: translate(-50%, -47%) rotateX(75deg) rotateY(-15deg);
+  animation: dfIqaHeroOrbitSpinA 12s linear infinite;
+}
+
+.heroOrbitRingBack {
+  width: 74%;
+  height: 74%;
+  z-index: 1;
+  border: 1px solid rgba(147, 197, 253, 0.38);
+  transform: translate(-50%, -42%) rotateX(72deg) rotateY(19deg);
+  animation: dfIqaHeroOrbitSpinB 15s linear infinite;
+}
+
+.heroOrbitNodeA,
+.heroOrbitNodeB {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #ffffff 0%,
+    #60a5fa 38%,
+    #0878e8 82%,
+    #092c70 100%
+  );
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.72);
+}
+
+.heroOrbitNodeA {
+  width: 13px;
+  height: 13px;
+  top: -6.5px;
+  left: 50%;
+  transform: translateX(-50%) rotateX(-75deg);
+}
+
+.heroOrbitNodeB {
+  width: 11px;
+  height: 11px;
+  bottom: -5.5px;
+  left: 50%;
+  transform: translateX(-50%) rotateX(-72deg);
+}
+
+/* Flowing blue liquid energy droplets falling down central channel */
+.heroCenterFlow {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 16px;
+  height: 29%;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.heroDropBeadA,
+.heroDropBeadB,
+.heroDropBeadC {
+  position: absolute;
+  left: 50%;
+  width: 7px;
+  height: 10px;
+  margin-left: -3.5px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 35% 30%, #e0f2fe 0%, #38bdf8 45%, #0878e8 100%);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+  opacity: 0;
+  animation: dfIqaDropFall 2.4s cubic-bezier(0.45, 0, 0.75, 0.9) infinite;
+}
+
+.heroDropBeadB {
+  animation-delay: 0.8s;
+}
+
+.heroDropBeadC {
+  animation-delay: 1.6s;
+}
+
+.heroSchoolsOverlay {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.6rem;
+}
+
+.heroSchoolsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.45rem;
+}
+
+.iqaSchoolChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(11, 99, 206, 0.28);
+  color: #082348;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -10px rgba(11, 99, 206, 0.34);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.iqaSchoolChip:hover,
+.iqaSchoolChipActive {
+  background: #0b63ce;
+  color: #ffffff;
+  border-color: #0b63ce;
+  transform: translateY(-1px);
+}
+
+.stagePill {
+  display: block;
+  margin: 0;
+  color: #0b63ce;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heroPill {
+  display: block;
+  margin: 0;
+  color: #0b63ce;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heroHeading {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(2.25rem, 4.4vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #092c70;
+}
+
+.heroHighlight {
+  background: linear-gradient(125deg, #0878e8 0%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+  color: #082348;
+}
+
+.bodyLead {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.32vw, 1.08rem);
+  line-height: 1.56;
+  color: #243f69;
+  max-width: 50ch;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.primaryGlassBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.84rem 1.55rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1692ff 0%, #0878e8 100%);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow:
+    0 16px 32px -10px rgba(8, 120, 232, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.primaryGlassBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -10px rgba(8, 120, 232, 0.65);
+}
+
+.secondaryGlassBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.66rem 1.35rem 0.66rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  color: #092c70;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -12px rgba(8, 120, 232, 0.26);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.secondaryGlassBtn:hover {
+  background: #ffffff;
+  border-color: rgba(8, 120, 232, 0.4);
+  transform: translateY(-1px);
+}
+
+.secondaryPlayBadge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(9, 44, 112, 0.28);
+  background: rgba(235, 244, 255, 0.9);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Proof Strip under Hero */
+.heroProofGrid {
+  margin: 0.65rem 0 0;
+  padding: 0.95rem 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(11, 99, 206, 0.16);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 1.25rem;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .heroProofGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.proofPointCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.proofPointVal {
+  font-family: var(--df-font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0b63ce;
+}
+
+.proofPointLabel {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #365276;
+}
+
+/* Bullet lists (red X for problem, blue check for steps/results/deliverables) */
+.iconBulletList {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+  width: 100%;
+}
+
+.iconBulletRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #1f3c63;
+}
+
+.crossBadge {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 0.18rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px -4px rgba(239, 68, 68, 0.45);
+}
+
+.checkBadge {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 0.18rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0b63ce 100%);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px -4px rgba(11, 99, 206, 0.45);
+}
+
+.stepTitleInline {
+  color: #082348;
+  font-weight: 700;
+}
+
+/* Result KPI frosted tiles & isolated Section 5 */
+.stageResultSection {
+  isolation: isolate;
+  contain: layout style paint;
+  overflow: hidden;
+  min-height: clamp(34rem, 48vw, 41.5rem);
+  display: flex;
+  align-items: center;
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
+}
+
+.resultCopyCol {
+  gap: 1.2rem;
+}
+
+.resultStagePill {
+  display: block;
+  margin: 0;
+  color: #0b63ce;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.resultKpiRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  width: 100%;
+}
+
+.resultKpiCard {
+  padding: 1rem 0.75rem;
+  border-radius: 1.15rem;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 28px -14px rgba(11, 99, 206, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+}
+
+.resultKpiIcon {
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.1rem;
+}
+
+.resultKpiVal {
+  font-family: var(--df-font-display);
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+  font-weight: 700;
+  color: #061c4f;
+}
+
+.resultKpiLabel {
+  font-size: 0.73rem;
+  line-height: 1.32;
+  color: #365276;
+}
+
+/* Right 3D Glass Visual Stage (driven strictly by --df-p per section) */
+.visualCol {
+  position: relative;
+  perspective: 1150px;
+}
+
+.stage3DCard {
+  position: relative;
+  min-height: 25rem;
+  padding: 1.25rem;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  overflow: visible;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--df-p, 0) * -7deg)) rotateX(calc(var(--df-p, 0) * 4.5deg))
+    translate3d(0, calc(var(--df-p, 0) * -14px), 0);
+  transition: transform 0.14s ease-out;
+}
+
+/* Floating specular glass orbs synced inversely to scroll */
+.glassSphere {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(191, 225, 255, 0.82) 48%,
+    rgba(96, 165, 250, 0.42) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 24px -10px rgba(11, 99, 206, 0.35);
+}
+
+.sphereTopLeft {
+  width: 34px;
+  height: 34px;
+  top: 14%;
+  left: 10%;
+  transform: translate3d(0, calc(var(--df-p, 0) * 18px), 24px);
+}
+
+.sphereTopRight {
+  width: 24px;
+  height: 24px;
+  top: 18%;
+  right: 11%;
+  transform: translate3d(0, calc(var(--df-p, 0) * -16px), 18px);
+}
+
+.sphereBottomLeft {
+  width: 20px;
+  height: 20px;
+  bottom: 16%;
+  left: 13%;
+  transform: translate3d(0, calc(var(--df-p, 0) * -14px), 20px);
+}
+
+/* Circular illuminated glass pedestal shared across visual panels */
+.pedestalPlatform {
+  width: min(260px, 82%);
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(147, 197, 253, 0.58) 58%,
+    rgba(56, 189, 248, 0.25) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 18px 34px -12px rgba(11, 99, 206, 0.38),
+    inset 0 2px 10px rgba(255, 255, 255, 0.9);
+}
+
+/* Hero Glass Sonar / Hourglass Visual + Hoverable Buying-Group Schools */
+.heroCenterWrap {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.heroHourglassAura {
+  position: relative;
+  width: 240px;
+  height: 215px;
+  display: grid;
+  place-items: center;
+}
+
+.orbitHalo {
+  position: absolute;
+  width: 226px;
+  height: 66px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+  transform: rotate(-14deg);
+  pointer-events: none;
+  animation: dfIqaStageOrbit 7s ease-in-out infinite;
+}
+
+.sonarSchoolNode {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.32rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(11, 99, 206, 0.28);
+  color: #082348;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -10px rgba(11, 99, 206, 0.36);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.sonarSchoolNode:hover,
+.sonarSchoolNodeActive {
+  background: #0b63ce;
+  color: #ffffff;
+  border-color: #0b63ce;
+  transform: scale(1.06);
+}
+
+.schoolPos0 {
+  top: 10px;
+  left: -14px;
+}
+
+.schoolPos1 {
+  top: 26px;
+  right: -18px;
+}
+
+.schoolPos2 {
+  bottom: 42px;
+  left: -18px;
+}
+
+.schoolPos3 {
+  bottom: 24px;
+  right: -14px;
+}
+
+.schoolInspectorGlass {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 28px -16px rgba(11, 99, 206, 0.28);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: #1f3c63;
+}
+
+.inspectorTopLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.22rem;
+  color: #082348;
+  font-weight: 700;
+}
+
+/* Panel 2: Glass Sphere with Lead Cluster + Red Exclamation */
+.problemSphereWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.problemGlassSphere {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(205, 230, 255, 0.72) 55%,
+    rgba(130, 184, 248, 0.46) 100%
+  );
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 24px 48px -18px rgba(11, 99, 206, 0.34),
+    inset 0 10px 24px rgba(255, 255, 255, 0.85);
+  display: grid;
+  place-items: center;
+  animation: dfIqaStageFloat 4.6s ease-in-out infinite;
+}
+
+.alertOrb {
+  position: absolute;
+  top: 16px;
+  right: 6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fb7185 0%, #ef4444 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 20px -6px rgba(239, 68, 68, 0.6);
+}
+
+/* Panel 2 Isolated Problem Section & Coral Cross Badges */
+.stageProblemSection {
+  isolation: isolate;
+  contain: layout style paint;
+  overflow: hidden;
+  min-height: clamp(34rem, 48vw, 41.5rem);
+  display: flex;
+  align-items: center;
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
+}
+
+.problemCopyCol {
+  gap: 1.25rem;
+}
+
+.problemStagePill {
+  display: block;
+  margin: 0;
+  color: #0b63ce;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.problemCrossBadge {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 0.14rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fb7185 0%, #ef4444 100%);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px -4px rgba(239, 68, 68, 0.45);
+}
+
+/* Panel 3: Isolated What We Do Section & 3D Engine Stage */
+.stageWhatWeDoSection {
+  isolation: isolate;
+  contain: layout style paint;
+  overflow: hidden;
+  min-height: clamp(35rem, 50vw, 43rem);
+  display: flex;
+  align-items: center;
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
+}
+
+.whatWeDoCopyCol {
+  gap: 1.2rem;
+}
+
+.whatWeDoStagePill {
+  display: block;
+  margin: 0;
+  color: #0b63ce;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Panel 3: 2x2 Frosted Tile Grid + Bottom Cobalt Capsule */
+.engineStack {
+  width: min(320px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.engineGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.engineTile {
+  padding: 0.85rem 0.65rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 28px -16px rgba(11, 99, 206, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #082348;
+}
+
+.engineTileIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.65rem;
+  background: rgba(11, 99, 206, 0.1);
+  color: #0b63ce;
+  display: grid;
+  place-items: center;
+}
+
+.engineCapsule {
+  width: 100%;
+  padding: 0.72rem 1rem;
+  border-radius: 0.95rem;
+  background: linear-gradient(135deg, #0b63ce 0%, #2593ff 100%);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 14px 28px -10px rgba(11, 99, 206, 0.5);
+}
+
+/* Panel 4: Isolated What You Get Section & 3D Brief Stage */
+.stageWhatYouGetSection {
+  isolation: isolate;
+  contain: layout style paint;
+  overflow: hidden;
+  min-height: clamp(34rem, 48vw, 42rem);
+  display: flex;
+  align-items: center;
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
+}
+
+.whatYouGetCopyCol {
+  gap: 1.15rem;
+}
+
+.whatYouGetStagePill {
+  display: block;
+  margin: 0;
+  color: #0b63ce;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Panel 4: Floating Glass Package Card + 3 Glossy Action Badges */
+.packageStage {
+  position: relative;
+  width: min(320px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.tiltedBriefCard {
+  position: relative;
+  width: 100%;
+  padding: 1.1rem;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 22px 44px -18px rgba(11, 99, 206, 0.28);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.avatarTile {
+  width: 60px;
+  height: 60px;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%);
+  color: #082348;
+  display: grid;
+  place-items: center;
+}
+
+.briefBars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.briefBarPrimary {
+  height: 10px;
+  width: 78%;
+  border-radius: 999px;
+  background: #0b63ce;
+}
+
+.briefBarMuted {
+  height: 8px;
+  width: 92%;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.26);
+}
+
+.floatingIconsRow {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.glossyCircleBadge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%);
+  border: 1.5px solid #ffffff;
+  color: #0b63ce;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 22px -10px rgba(11, 99, 206, 0.35);
+}
+
+.glossyCircleBadgeBlue {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0b63ce 100%);
+  color: #ffffff;
+}
+
+/* Panel 5: Rising Glass Columns & Growth Arrow */
+.barsVisualWrap {
+  width: min(320px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* Panel 6: Isolated How We Measure Section */
+.stageMeasureSection {
+  isolation: isolate;
+  contain: layout style paint;
+  overflow: hidden;
+  min-height: clamp(34rem, 48vw, 41.5rem);
+  display: flex;
+  align-items: center;
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
+}
+
+.measureCopyCol {
+  gap: 1.25rem;
+}
+
+.measureStagePill {
+  display: block;
+  margin: 0;
+  color: #0b63ce;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Panel 6: Glass Tablet Screen */
+.tabletFrame {
+  width: min(340px, 100%);
+  padding: 1.1rem;
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 48px -18px rgba(11, 99, 206, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tabletMetricRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.donutRing {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #0b63ce 0deg 345deg,
+    rgba(191, 219, 254, 0.65) 345deg 360deg
+  );
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.donutInner {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #f4f9ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donutValue {
+  font-family: var(--df-font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #082348;
+}
+
+.donutSub {
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: #3a5a82;
+}
+
+/* Panel 7: Isolated Proof Section & Single Unified 3D Crystal-Glass Testimonial Card */
+.stageProofSection {
+  isolation: isolate;
+  contain: layout style paint;
+  overflow: hidden;
+  min-height: clamp(32rem, 46vw, 39rem);
+  display: flex;
+  align-items: center;
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
+}
+
+.proofSingleLayout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+  width: min(46rem, 100%);
+  margin: 0 auto;
+}
+
+.proofStagePill {
+  display: block;
+  margin: 0;
+  color: #0b63ce;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.proofCardWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.proofGlass3DStage {
+  position: relative;
+  width: 100%;
+  perspective: 1250px;
+  transform-style: preserve-3d;
+  transform: perspective(1250px)
+    rotateY(calc(var(--df-proof-mx, 0) * 2.5deg))
+    rotateX(calc(var(--df-proof-my, 0) * -2deg))
+    translate3d(0, calc(var(--df-p, 0) * -8px), 0);
+  transition: transform 240ms ease-out;
+}
+
+.quoteGlassCard {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  width: 100%;
+  padding: 2.35rem 2.5rem;
+  border-radius: 2rem;
+  background: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(232, 240, 252, 0.28) 52%,
+    rgba(198, 215, 240, 0.34) 100%
+  );
+  backdrop-filter: blur(22px) saturate(140%);
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 28px 50px -14px rgba(34, 56, 94, 0.32),
+    0 12px 24px -10px rgba(45, 70, 112, 0.18),
+    inset 0 2px 3px rgba(255, 255, 255, 0.94),
+    inset 0 12px 22px -6px rgba(255, 255, 255, 0.65),
+    inset 0 -12px 20px -4px rgba(84, 112, 158, 0.28),
+    inset 0 0 18px 2px rgba(108, 136, 178, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.quoteGlassCard::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 1.62rem;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    inset 0 1px 6px rgba(96, 124, 168, 0.16),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.52);
+}
+
+.quoteMark {
+  position: relative;
+  z-index: 1;
+  font-family: var(--df-font-display);
+  font-size: 2.6rem;
+  line-height: 0.65;
+  color: #1668e3;
+}
+
+.quoteBody {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(1.06rem, 1.32vw, 1.18rem);
+  line-height: 1.64;
+  color: #0f2042;
+  font-weight: 500;
+}
+
+.quoteAuthorRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+.quoteAvatarBadge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb 0%, #09317a 100%);
+  color: #ffffff;
+  font-family: var(--df-font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px -6px rgba(9, 49, 122, 0.45);
+}
+
+.quoteAuthor {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #092556;
+}
+
+.quoteDots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.dotActive {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1668e3;
+}
+
+.dotMuted {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(22, 104, 227, 0.24);
+}
+
+/* Panel 8: Isolated CTA Section & Account Mapping Beacon Stage */
+.stageCtaSection {
+  isolation: isolate;
+  contain: layout style paint;
+  overflow: hidden;
+  min-height: clamp(34rem, 48vw, 41.5rem);
+  display: flex;
+  align-items: center;
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
+}
+
+.ctaCopyCol {
+  gap: 1.2rem;
+}
+
+.ctaStagePill {
+  display: block;
+  margin: 0;
+  color: #0b63ce;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Panel 8: Rocket Launch */
+.rocketFloat {
+  animation: dfIqaStageRocket 3.4s ease-in-out infinite;
+}
+
+/* Panel 9: Isolated FAQ Section, Pill Cards & 3D Question Mark Stage */
+.stageFaqSection {
+  isolation: isolate;
+  contain: layout style paint;
+  overflow: hidden;
+  border-bottom: none;
+  min-height: clamp(34rem, 48vw, 41.5rem);
+  display: flex;
+  align-items: center;
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
+}
+
+.faqCopyCol {
+  gap: 0;
+}
+
+.faqStagePill {
+  display: block;
+  margin: 0 0 clamp(1.25rem, 2.5vw, 1.85rem);
+  color: #0b63ce;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.faqHeading {
+  margin: 0 0 1.05rem;
+  font-family: var(--df-font-display);
+  font-size: clamp(1.85rem, 3.1vw, 2.48rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #061c4f;
+}
+
+.faqStack {
+  width: 100%;
+  max-width: 31.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.faqPillCard {
+  border-radius: 1.65rem;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 8px 22px -12px rgba(20, 68, 165, 0.24);
+  overflow: hidden;
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    border-radius 0.2s ease;
+}
+
+.faqPillCardOpen {
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.faqPillCard:hover {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(147, 197, 253, 0.85);
+  box-shadow: 0 14px 28px -14px rgba(20, 68, 165, 0.3);
+}
+
+.faqTrigger {
+  width: 100%;
+  padding: 0.92rem 1.35rem 0.92rem 1.5rem;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  text-align: left;
+  color: #061c4f;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faqPlusIcon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  color: #092869;
+}
+
+.faqAnswerPanel {
+  padding: 0 1.5rem 1rem;
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: #264370;
+}
+
+.faqQuestionGlyph {
+  font-family: var(--df-font-display);
+  font-size: 9.5rem;
+  line-height: 1;
+  font-weight: 700;
+  background: linear-gradient(155deg, #38bdf8 0%, #0b63ce 55%, #1e40af 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 18px 28px rgba(11, 99, 206, 0.34));
+  animation: dfIqaStageFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes dfIqaStageFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes dfIqaStageOrbit {
+  0%,
+  100% {
+    transform: rotate(-14deg) scale(1);
+  }
+  50% {
+    transform: rotate(-10deg) scale(1.03);
+  }
+}
+
+@keyframes dfIqaStageRocket {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-4deg);
+  }
+}
+
+@keyframes dfIqaHeroOrbitSpinA {
+  from {
+    transform: translate(-50%, -47%) rotateX(75deg) rotateY(-15deg) rotateZ(0deg);
+  }
+  to {
+    transform: translate(-50%, -47%) rotateX(75deg) rotateY(-15deg) rotateZ(360deg);
+  }
+}
+
+@keyframes dfIqaHeroOrbitSpinB {
+  from {
+    transform: translate(-50%, -42%) rotateX(72deg) rotateY(19deg) rotateZ(360deg);
+  }
+  to {
+    transform: translate(-50%, -42%) rotateX(72deg) rotateY(19deg) rotateZ(0deg);
+  }
+}
+
+@keyframes dfIqaCorePulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translateX(-50%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+@keyframes dfIqaNeckPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes dfIqaDropFall {
+  0% {
+    top: 4%;
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  18% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  82% {
+    opacity: 0.95;
+    transform: scale(0.95);
+  }
+  100% {
+    top: 96%;
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage3DCard,
+  .proofGlass3DStage,
+  .heroHourglassStage,
+  .glassSphere,
+  .primaryGlassBtn,
+  .secondaryGlassBtn,
+  .sonarSchoolNode {
+    transform: none;
+    transition: none;
+  }
+
+  .heroHourglassStage,
+  .heroPedestalAura,
+  .heroNeckGlow,
+  .heroOrbitRingFront,
+  .heroOrbitRingBack,
+  .heroDropBeadA,
+  .heroDropBeadB,
+  .heroDropBeadC,
+  .orbitHalo,
+  .problemGlassSphere,
+  .rocketFloat,
+  .faqQuestionGlyph {
+    animation: none;
+  }
+}

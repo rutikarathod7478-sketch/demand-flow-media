@@ -1,0 +1,126 @@
+.introShowcase {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  overflow-y: visible;
+  width: 100%;
+  min-height: clamp(290px, 44svh, 430px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #e6f0ff;
+}
+
+.ambientBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+@keyframes dfIntroAmbientFloat {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-14px) translateX(8px);
+    opacity: 0.75;
+  }
+}
+
+.ambientNode {
+  animation: dfIntroAmbientFloat 7s ease-in-out infinite;
+}
+
+.cornerBrand {
+  position: absolute;
+  top: clamp(0.85rem, 2.2vw, 1.75rem);
+  left: clamp(0.85rem, 2.2vw, 2rem);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+  user-select: none;
+  will-change: opacity;
+}
+
+.brandTop {
+  font-family: var(--df-font-display);
+  font-size: clamp(1.35rem, 2.8vw, 2.4rem);
+  font-weight: var(--df-weight-semibold);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: #087fe5;
+}
+
+.brandVertical {
+  margin-top: 0.2rem;
+  writing-mode: vertical-rl;
+  font-family: var(--df-font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.95rem);
+  font-weight: var(--df-weight-semibold);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: #087fe5;
+}
+
+.mediaStage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 72rem;
+  padding: clamp(2.25rem, 4vw, 3.25rem) clamp(2.5rem, 7vw, 6.5rem) clamp(1.25rem, 2.5vw, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.mediaAnchor {
+  width: min(100%, 46rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.mediaFrame {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.mediaElement {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 36svh;
+  object-fit: contain;
+}
+
+@media (max-width: 639px) {
+  .mediaStage {
+    padding: 3.5rem 1.25rem 2rem;
+  }
+
+  .brandVertical {
+    font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambientNode {
+    animation: none;
+  }
+}

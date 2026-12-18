@@ -1,0 +1,203 @@
+.sceneCard {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  margin: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow:
+    0 24px 52px -18px rgba(6, 19, 38, 0.36),
+    0 8px 20px -8px rgba(14, 165, 233, 0.16);
+  background: #041022;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.82rem 1.1rem;
+  background: linear-gradient(180deg, #0b2444 0%, #071932 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.barLabel,
+.barHint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+}
+
+.barLabel {
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.barHint {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.aquariumStage {
+  position: relative;
+  padding: 0.95rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  background: linear-gradient(180deg, #0b2444 0%, #061830 58%, #040f21 100%);
+}
+
+.tankFrame {
+  position: relative;
+  height: 11.2rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0c2b4f 0%, #061830 100%);
+  border: 1px solid rgba(125, 211, 252, 0.24);
+}
+
+.panesOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.glassPane {
+  border-right: 1px solid rgba(125, 211, 252, 0.2);
+  background: rgba(148, 163, 184, 0.34);
+  backdrop-filter: blur(2px);
+  transition:
+    opacity 0.4s ease,
+    background-color 0.4s ease;
+}
+
+.glassPane:last-child {
+  border-right: none;
+}
+
+.glassPaneCleared {
+  opacity: 0;
+  background: transparent;
+}
+
+.wipeLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #5eead4;
+  box-shadow: 0 0 14px rgba(94, 234, 212, 0.85);
+  z-index: 3;
+  pointer-events: none;
+  transition: left 0.12s linear;
+}
+
+.tankSvg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.twinFish,
+.staleFish {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+.sliderCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: 0.85rem;
+  background: rgba(6, 20, 42, 0.85);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+}
+
+.sliderLabels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #e0f2fe;
+}
+
+.sliderValue {
+  color: #5eead4;
+}
+
+.wipeSlider {
+  width: 100%;
+  accent-color: #2dd4bf;
+  cursor: pointer;
+}
+
+.auditInspector {
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.95rem;
+  background: rgba(5, 17, 36, 0.92);
+  border: 1px solid rgba(45, 212, 191, 0.32);
+}
+
+.inspectorTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.inspectorHeading {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.inspectorBadge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.auditRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+  font-size: 0.73rem;
+  border-top: 1px solid rgba(125, 211, 252, 0.12);
+}
+
+.auditKey {
+  color: #7dd3fc;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.auditVal {
+  color: #e2e8f0;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glassPane,
+  .wipeLine,
+  .twinFish,
+  .staleFish {
+    transition: none;
+  }
+}

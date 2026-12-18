@@ -1,0 +1,203 @@
+.finalCtaSection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  contain: layout style;
+  padding-block: clamp(5.5rem, 12vw, 9.5rem) var(--df-space-12);
+  background: #e3ecfc;
+  border-top: 1px solid var(--df-border-subtle);
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  padding-inline: var(--df-space-4);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: clamp(2rem, 5vw, 5rem);
+  }
+}
+
+.editorialRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--df-space-8);
+}
+
+@media (min-width: 1024px) {
+  .editorialRow {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: var(--df-space-12);
+  }
+}
+
+.headlineCol {
+  max-width: 52rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--df-space-4);
+}
+
+.heading {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15em;
+  font-family: var(--df-font-display);
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+  font-weight: var(--df-weight-bold);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--df-brand-blue);
+}
+
+.headingLine {
+  display: block;
+}
+
+.headingHighlight {
+  display: inline-block;
+  padding: 0.08em 0.24em 0.12em;
+  background: linear-gradient(135deg, var(--df-brand-blue) 0%, #0759c4 100%);
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: var(--df-weight-regular);
+  letter-spacing: -0.02em;
+}
+
+.supporting {
+  margin: var(--df-space-1) 0 0;
+  max-width: 38rem;
+  font-size: var(--df-text-base);
+  line-height: var(--df-leading-relaxed);
+  color: var(--df-text-secondary);
+}
+
+.ctaCol {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .ctaCol {
+    width: auto;
+    flex-shrink: 0;
+  }
+}
+
+.signalAuditBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem;
+  padding: 1.05rem 1.35rem;
+  border-radius: 0.35rem;
+  border: 2px solid #092869;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  color: #061c4f;
+  text-decoration: none;
+  box-shadow: 6px 6px 0 #0b63ce;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms ease,
+    border-color 220ms ease;
+}
+
+.signalAuditBtn:hover {
+  transform: translate(3px, 3px);
+  color: #ffffff;
+  border-color: #0b63ce;
+  box-shadow: 2px 2px 0 #061c4f;
+}
+
+.signalAuditBtn:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 #061c4f;
+}
+
+.signalAuditBtn:focus-visible {
+  outline: 3px solid #0b63ce;
+  outline-offset: 4px;
+}
+
+.btnCurtainClip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.btnCurtain {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0b63ce 0%, #0ea5e9 100%);
+  transform: translateX(-101%);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.signalAuditBtn:hover .btnCurtain {
+  transform: translateX(0%);
+}
+
+.btnMainLabel {
+  position: relative;
+  z-index: 1;
+  font-family: var(--df-font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.btnDivider {
+  position: relative;
+  z-index: 1;
+  width: 1px;
+  height: 1.35rem;
+  background-color: rgba(9, 40, 105, 0.28);
+  transition: background-color 220ms ease;
+}
+
+.signalAuditBtn:hover .btnDivider {
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.btnArrowBox {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctaArrow {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.signalAuditBtn:hover .ctaArrow {
+  transform: translate3d(3px, -3px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signalAuditBtn,
+  .btnCurtain,
+  .btnDivider,
+  .ctaArrow {
+    transition: none;
+  }
+}

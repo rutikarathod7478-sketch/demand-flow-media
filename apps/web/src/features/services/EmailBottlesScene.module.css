@@ -1,0 +1,252 @@
+.sceneCard {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  margin: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow:
+    0 24px 52px -18px rgba(6, 19, 38, 0.36),
+    0 8px 20px -8px rgba(14, 165, 233, 0.16);
+  background: #041022;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.82rem 1.1rem;
+  background: linear-gradient(180deg, #0b2444 0%, #071932 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.barLabel,
+.barHint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+}
+
+.barLabel {
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.barHint {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.oceanStage {
+  position: relative;
+  padding: 0.95rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  background: linear-gradient(180deg, #0b2444 0%, #071a34 55%, #040f21 100%);
+}
+
+.currentsBox {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0.8rem;
+  border-radius: 1rem;
+  background: rgba(5, 17, 36, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  overflow: hidden;
+}
+
+.streamsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.currentLane {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.8rem;
+  background: rgba(12, 34, 64, 0.6);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.signalOrigin {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.rippleRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid #38bdf8;
+  animation: dfBottleRipple 2.4s ease-out infinite;
+}
+
+.rippleDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5eead4;
+}
+
+.bottleBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.68rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.35), rgba(15, 23, 42, 0.8));
+  color: #e2e8f0;
+  cursor: pointer;
+  text-align: left;
+  animation: dfBottleDrift 3.2s ease-in-out infinite;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.bottleBtnBottom {
+  animation-delay: 0.6s;
+}
+
+.bottleBtnOpen {
+  border-color: #2dd4bf;
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.28);
+  color: #ffffff;
+}
+
+.bottleTitle {
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.bottleCta {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #5eead4;
+  white-space: nowrap;
+}
+
+.boatCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.4rem;
+}
+
+.boatLabel {
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #bae6fd;
+  text-align: center;
+}
+
+.messageCard {
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.95rem;
+  background: rgba(5, 17, 36, 0.92);
+  border: 1px solid rgba(45, 212, 191, 0.34);
+  animation: dfBottleMessageFade 0.24s ease-out;
+}
+
+.messageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.messageSubject {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.messageSignalTag {
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  color: #bae6fd;
+}
+
+.messageBody {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+.messageFooter {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #5eead4;
+}
+
+@keyframes dfBottleRipple {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes dfBottleDrift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes dfBottleMessageFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottleBtn {
+    transition: none;
+    animation: none;
+  }
+
+  .rippleRing,
+  .messageCard {
+    animation: none;
+  }
+}

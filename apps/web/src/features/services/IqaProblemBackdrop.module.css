@@ -1,0 +1,128 @@
+.backdropRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  contain: layout style paint;
+  perspective: 1300px;
+  background: #e4ecfc;
+}
+
+/* Full-bleed seamless icy-blue wave background covering any viewport width */
+.bgWaveLayer {
+  position: absolute;
+  inset: -2%;
+  transform: translate3d(0, calc(var(--df-prob-p, 0) * 12px), 0) scale(1.03);
+  transition: transform 250ms ease-out;
+}
+
+.bgWaveImg {
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Desktop centered focal frame keeping the entire 3D sphere, pedestal, and orbs 100% uncropped */
+.focalFrameDesktop {
+  display: none;
+  position: relative;
+  width: min(1360px, 100%);
+  height: 100%;
+  margin: 0 auto;
+  padding-right: clamp(0.5rem, 2vw, 1.75rem);
+}
+
+@media (min-width: 960px) {
+  .focalFrameDesktop {
+    display: block;
+  }
+}
+
+.sceneCanvasWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: perspective(1300px)
+    rotateY(calc(var(--df-prob-mx, 0) * 2deg))
+    rotateX(calc(var(--df-prob-my, 0) * -1.6deg))
+    translate3d(
+      calc(var(--df-prob-mx, 0) * -8px),
+      calc(var(--df-prob-p, 0) * 10px + var(--df-prob-my, 0) * -6px),
+      0
+    );
+  transition: transform 250ms ease-out;
+  animation: dfIqaProbSceneBreath 9s ease-in-out infinite;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 24%, #000 96%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 24%, #000 96%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.visualImgDesktop {
+  object-fit: contain;
+  object-position: right center;
+}
+
+/* Soft left-side atmospheric veil keeping Problem copy and X badges crisp */
+.leftContrastVeil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(240, 244, 248, 0.56) 0%,
+    rgba(240, 244, 248, 0.24) 44%,
+    transparent 64%
+  );
+}
+
+/* Subtle diagonal studio light shimmer sweeping across the glass sphere */
+.studioLightSheen {
+  position: absolute;
+  inset: -12% 0 -12% 46%;
+  background: radial-gradient(
+    ellipse 48% 58% at 64% 48%,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(147, 197, 253, 0.1) 45%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  animation: dfIqaProbSheenPulse 6.4s ease-in-out infinite;
+}
+
+@keyframes dfIqaProbSceneBreath {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: -5px;
+  }
+}
+
+@keyframes dfIqaProbSheenPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgWaveLayer,
+  .sceneCanvasWrap,
+  .studioLightSheen {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}

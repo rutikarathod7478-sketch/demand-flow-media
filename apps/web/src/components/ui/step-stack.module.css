@@ -1,0 +1,116 @@
+.stepStackSection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.stickyPanel {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.marqueeBandWrap {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  top: 58%;
+  transform: translateY(-50%);
+  overflow: hidden;
+}
+
+.marqueeBand {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marqueeUnit {
+  display: flex;
+  align-items: center;
+}
+
+.marqueeDot {
+  display: inline-block;
+  margin-inline: 0.35em;
+  height: 0.16em;
+  width: 0.16em;
+  border-radius: 9999px;
+  background-color: var(--tint);
+}
+
+.deckRoot {
+  pointer-events: none;
+  position: absolute;
+  top: 63%;
+  left: 50%;
+  height: 0;
+  width: 0;
+  perspective-origin: 0 0;
+}
+
+.stepSlot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  transform-style: preserve-3d;
+  transform-origin: 50% 0%;
+}
+
+.stripsLayer {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.flatFaceLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow:
+    0 28px 56px -24px rgba(10, 37, 64, 0.24),
+    0 8px 20px -8px rgba(11, 99, 206, 0.14);
+}
+
+.stripSegment {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+}
+
+.stripSlice {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.faceLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.faceOverlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.srOnlyList {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

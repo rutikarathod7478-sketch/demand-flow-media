@@ -1,0 +1,262 @@
+.sceneCard {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  margin: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(14, 165, 233, 0.28);
+  box-shadow:
+    0 24px 52px -18px rgba(6, 19, 38, 0.34),
+    0 8px 20px -8px rgba(14, 165, 233, 0.16);
+  background: #040d1e;
+}
+
+.skyLayer {
+  position: relative;
+  height: 5.25rem;
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: linear-gradient(180deg, #dceeff 0%, #bfdcf8 100%);
+}
+
+.horizonTag,
+.subsurfaceTag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+}
+
+.horizonTag {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--df-brand-navy);
+}
+
+.subsurfaceTag {
+  background: rgba(6, 19, 38, 0.08);
+  color: #075985;
+}
+
+.boatWrapper {
+  position: relative;
+  z-index: 4;
+  margin-top: -1.7rem;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  animation: dfIqaBoatBob 4.5s ease-in-out infinite;
+}
+
+.darkWater {
+  position: relative;
+  min-height: 21rem;
+  padding-bottom: 6.4rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.2), transparent 55%),
+    linear-gradient(180deg, #081c38 0%, #051125 60%, #030914 100%);
+}
+
+.waterlineHighlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(125, 211, 252, 0.72) 50%,
+    transparent 100%
+  );
+  z-index: 3;
+}
+
+.sonarRing1,
+.sonarRing2,
+.sonarRing3 {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(56, 189, 248, 0.22);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.sonarRing1 {
+  width: 11rem;
+  height: 11rem;
+}
+
+.sonarRing2 {
+  width: 19rem;
+  height: 19rem;
+}
+
+.sonarRing3 {
+  width: 27rem;
+  height: 27rem;
+}
+
+.sonarBeamPivot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sonarBeamCone {
+  position: absolute;
+  left: -9.5rem;
+  top: 0;
+  width: 19rem;
+  height: 22rem;
+  background: conic-gradient(
+    from 154deg at 50% 0%,
+    transparent 0deg,
+    rgba(56, 189, 248, 0.28) 26deg,
+    rgba(103, 232, 249, 0.4) 50deg,
+    transparent 52deg
+  );
+  filter: blur(2px);
+}
+
+.sonarBeamLine {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  height: 21rem;
+  background: linear-gradient(180deg, rgba(165, 243, 252, 0.9) 0%, transparent 95%);
+}
+
+.schoolButton {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  z-index: 3;
+  transition:
+    opacity 120ms linear,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.schoolButton:hover,
+.schoolButtonActive {
+  border-color: rgba(103, 232, 249, 0.58);
+  background: rgba(8, 47, 73, 0.45);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.schoolButton:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 2px;
+}
+
+.schoolHalo {
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.32), transparent 70%);
+  pointer-events: none;
+}
+
+.schoolFishCluster {
+  position: relative;
+  display: block;
+}
+
+.schoolScorePill {
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(14, 116, 144, 0.92);
+  color: #ecfeff;
+  font-family: var(--df-font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.inspectorPanel {
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 5;
+  padding: 0.78rem 0.95rem;
+  border-radius: 1rem;
+  background: rgba(6, 20, 42, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.inspectorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.inspectorAccount {
+  font-family: var(--df-font-display);
+  font-size: 0.86rem;
+  color: #f0f9ff;
+}
+
+.inspectorScore {
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.24);
+  color: #67e8f9;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.inspectorLine {
+  margin: 0.15rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.42;
+  color: #bae6fd;
+}
+
+.inspectorKey {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+@keyframes dfIqaBoatBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boatWrapper {
+    animation: none;
+  }
+
+  .schoolButton {
+    transition: none;
+  }
+}

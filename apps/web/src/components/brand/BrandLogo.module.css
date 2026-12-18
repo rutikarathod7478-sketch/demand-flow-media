@@ -1,0 +1,22 @@
+.brandRoot {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.mark {
+  display: block;
+  width: auto;
+  height: 4.25rem;
+  max-width: 19rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .mark {
+    height: 5.15rem;
+    max-width: 24rem;
+  }
+}

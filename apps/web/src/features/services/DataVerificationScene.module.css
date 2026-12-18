@@ -1,0 +1,246 @@
+.sceneCard {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  margin: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow:
+    0 24px 52px -18px rgba(6, 19, 38, 0.36),
+    0 8px 20px -8px rgba(14, 165, 233, 0.16);
+  background: #041022;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.82rem 1.1rem;
+  background: linear-gradient(180deg, #0b2444 0%, #071932 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.barLabel,
+.barHint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+}
+
+.barLabel {
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.barHint {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.verificationStage {
+  position: relative;
+  padding: 0.95rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  background: linear-gradient(180deg, #0a2240 0%, #061830 58%, #040f21 100%);
+}
+
+.toggleRow {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 0.4rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+}
+
+.modeBtn {
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.modeBtnActive {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.waterTank {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  padding: 0.8rem 0.75rem;
+  background: linear-gradient(180deg, #0c2b4f 0%, #061830 100%);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+}
+
+.murkyHaze {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 25% 40%, rgba(148, 163, 184, 0.28), transparent 55%),
+    radial-gradient(circle at 72% 65%, rgba(100, 116, 139, 0.26), transparent 52%),
+    rgba(30, 41, 59, 0.45);
+  transition: opacity 0.55s ease;
+}
+
+.murkyHazeCleared {
+  opacity: 0;
+}
+
+.sweepBeam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 36px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(94, 234, 212, 0.28), transparent);
+  animation: dfVerifySweep 2.6s ease-in-out infinite;
+}
+
+.fishGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 0.5rem;
+}
+
+.fishRecordItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.55rem 0.35rem;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  transition:
+    opacity 0.45s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.fishInvalidFaded {
+  opacity: 0.16;
+  transform: scale(0.94);
+}
+
+.fishVerified {
+  border-color: rgba(45, 212, 191, 0.55);
+  background: rgba(8, 47, 73, 0.6);
+}
+
+.identityTag {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 0.14rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.22);
+  color: #5eead4;
+  animation: dfVerifyTagIn 0.25s ease-out;
+}
+
+.unverifiedTag {
+  font-size: 0.64rem;
+  color: #94a3b8;
+}
+
+.compareCard {
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.95rem;
+  background: rgba(5, 17, 36, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.compareHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.compareTitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.compareBadge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.compareRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.26rem 0;
+  font-size: 0.74rem;
+  border-top: 1px solid rgba(125, 211, 252, 0.12);
+}
+
+.compareKey {
+  color: #7dd3fc;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.compareVal {
+  color: #e2e8f0;
+  text-align: right;
+}
+
+@keyframes dfVerifySweep {
+  0% {
+    left: -15%;
+  }
+  100% {
+    left: 110%;
+  }
+}
+
+@keyframes dfVerifyTagIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .murkyHaze,
+  .fishRecordItem,
+  .modeBtn {
+    transition: none;
+  }
+
+  .sweepBeam,
+  .identityTag {
+    animation: none;
+  }
+}

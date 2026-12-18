@@ -1,0 +1,428 @@
+.card {
+  position: relative;
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  contain: layout paint;
+  isolation: isolate;
+  background: linear-gradient(155deg, #ffffff 0%, #edf5ff 100%);
+  font-family: var(--df-font-sans, ui-sans-serif, system-ui, sans-serif);
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  box-shadow:
+    0 20px 44px -18px rgba(11, 99, 206, 0.28),
+    0 8px 20px -12px rgba(6, 28, 79, 0.16),
+    0 0 0 1px rgba(147, 197, 253, 0.55);
+  transition: box-shadow 0.26s ease;
+}
+
+.cardOpen {
+  box-shadow:
+    0 28px 58px -18px rgba(11, 99, 206, 0.38),
+    0 10px 24px -12px rgba(14, 165, 233, 0.24),
+    0 0 0 1.5px rgba(96, 165, 250, 0.78);
+}
+
+.card:focus-visible {
+  box-shadow:
+    0 28px 58px -18px rgba(11, 99, 206, 0.38),
+    0 0 0 3px #0b63ce;
+}
+
+.ghost {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ghostA {
+  padding: 20px;
+  container-type: inline-size;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.headTxt {
+  flex: 1;
+  min-width: 0;
+}
+
+.gStatsA {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.gStatA {
+  padding: 0 8px 0 10px;
+}
+
+.gStatA:first-child {
+  padding-left: 0;
+}
+
+.ghostB {
+  padding: 7px;
+  container-type: inline-size;
+}
+
+.gFrame {
+  flex: 1 1 auto;
+  min-height: 96px;
+}
+
+.body {
+  flex: none;
+  padding: 14px 12px 10px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+
+.gStatsB {
+  display: flex;
+  gap: 14px;
+}
+
+.gStatB {
+  display: block;
+}
+
+.gBtn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ghostA .gBtn {
+  height: 34px;
+  padding: 0 16px;
+}
+
+.ghostB .gBtn {
+  height: 38px;
+  padding: 0 18px;
+  margin-left: auto;
+}
+
+.titleText {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--df-font-display, inherit);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+
+.authorText {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 5px;
+}
+
+.syn {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+  color: #334155;
+  font-weight: 400;
+}
+
+.gs {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.sv {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.sl {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.live {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.ink > span {
+  display: block;
+}
+
+.ink > .inkD {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
+.inkL .titleText,
+.inkL .sv {
+  color: #f8fbff;
+}
+
+.inkD .titleText,
+.inkD .sv {
+  color: #061c4f;
+}
+
+.inkL .authorText {
+  color: rgba(224, 242, 254, 0.92);
+}
+
+.inkD .authorText {
+  color: #0b63ce;
+}
+
+.inkL .sl {
+  color: rgba(219, 234, 254, 0.8);
+}
+
+.inkD .sl {
+  color: #475569;
+}
+
+.divLine {
+  background: rgba(224, 242, 254, 0.36);
+}
+
+.frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  background: #081b3d;
+  z-index: 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 24, 62, 0.76) 0%,
+    rgba(6, 24, 62, 0.16) 40%,
+    rgba(6, 24, 62, 0.16) 56%,
+    rgba(6, 24, 62, 0.86) 100%
+  );
+}
+
+.ctl {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 242, 254, 0.45);
+  background: rgba(6, 28, 79, 0.46);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s;
+}
+
+.arrow:hover {
+  background: rgba(11, 99, 206, 0.75);
+}
+
+.arrow svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.52);
+  transition: background-color 0.3s;
+}
+
+.dot[aria-current='true']::before {
+  background: #ffffff;
+}
+
+.btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: none;
+  text-decoration: none;
+  z-index: 3;
+}
+
+.btnGlass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 0 0 1px rgba(224, 242, 254, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+
+.btnSolid {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #0b63ce 0%, #0ea5e9 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(11, 99, 206, 0.35);
+}
+
+.btnLabelLight,
+.btnLabelDark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+}
+
+.btn:focus-visible,
+.arrow:focus-visible,
+.dot:focus-visible {
+  outline: 2px solid #0b63ce;
+  outline-offset: 2px;
+}
+
+.btnShadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow: 0 10px 22px -8px rgba(11, 99, 206, 0.42);
+  z-index: 2;
+}
+
+@container (max-width: 340px) {
+  .ghostA .gStatsA {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+
+  .ghostA .gStatA {
+    padding: 0 0 0 8px;
+  }
+}
+
+@container (max-width: 360px) {
+  .ghostB .gBtn {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .arrow,
+  .dot::before {
+    transition: none;
+  }
+}

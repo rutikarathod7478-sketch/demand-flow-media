@@ -1,0 +1,662 @@
+.pageWrapper {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: #eaf3ff;
+  padding-bottom: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--df-container-max);
+  margin-inline: auto;
+  padding-inline: var(--df-space-4);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--df-space-8);
+  }
+}
+
+/* Light Header */
+.heroHeader {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  contain: layout style;
+  padding-block: clamp(1.3rem, 2.4vw, 1.85rem) clamp(1rem, 1.8vw, 1.4rem);
+  background: #eaf3ff;
+  border-bottom: 1px solid rgba(14, 165, 233, 0.14);
+}
+
+.journeySection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: #e3ecfc;
+}
+
+.journeyBackdropTrack {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow-x: clip;
+}
+
+.journeyBackdropViewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heroInner {
+  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.brandBadge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--df-brand-blue);
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--df-brand-navy);
+}
+
+.heroSubtitle {
+  margin: 0;
+  font-size: clamp(0.96rem, 1.3vw, 1.08rem);
+  line-height: 1.62;
+  color: var(--df-text-secondary);
+  max-width: 42rem;
+}
+
+.stageJumpNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.stageJumpPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 99, 206, 0.16);
+  background: #ffffff;
+  color: var(--df-brand-navy);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.stageJumpPill:hover {
+  border-color: rgba(14, 165, 233, 0.55);
+}
+
+.stageJumpPillActive {
+  background: linear-gradient(135deg, #0b63ce 0%, #0ea5e9 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(11, 99, 206, 0.22);
+}
+
+.stageJumpNum {
+  font-size: 0.72rem;
+  opacity: 0.86;
+}
+
+/* Main Grid: 5 Vertical Stage Sections + Sticky Unbroken 3D Hourglass */
+.journeyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-top: clamp(0.75rem, 1.6vw, 1.15rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .journeyGrid {
+    grid-template-columns: minmax(0, 0.84fr) minmax(440px, 1.16fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: stretch;
+  }
+}
+
+/* Left Column: Five Distinct Vertical Stage Sections */
+.stagesColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 960px) {
+  .stagesColumn {
+    gap: 1.4rem;
+    padding-block: 0.25rem 2.25rem;
+  }
+}
+
+.stageSection {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  scroll-margin-top: 5.5rem;
+}
+
+@media (min-width: 960px) {
+  .stageSection {
+    min-height: 17rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+.stageCard {
+  position: relative;
+  padding: clamp(1.4rem, 2.5vw, 2.05rem);
+  border-radius: 1.4rem;
+  background: linear-gradient(160deg, #ffffff 0%, #f6faff 62%, #eef6ff 100%);
+  border: 1px solid rgba(14, 165, 233, 0.22);
+  box-shadow:
+    0 20px 44px -16px rgba(15, 45, 92, 0.16),
+    0 8px 20px -8px rgba(11, 99, 206, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  opacity: var(--stage-opacity, 1);
+  transform-style: preserve-3d;
+  transform: perspective(950px) translateX(var(--stage-slide-x, 0px))
+    scale(var(--stage-scale, 1)) rotateY(var(--stage-yaw-y, 0deg))
+    rotateX(var(--stage-tilt-x, 0deg)) translateZ(var(--stage-depth-z, 0px));
+  transition:
+    transform 105ms linear,
+    opacity 120ms linear,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.stageSectionActive .stageCard {
+  border-color: rgba(14, 165, 233, 0.48);
+  box-shadow:
+    0 28px 56px -18px rgba(11, 99, 206, 0.26),
+    0 12px 26px -10px rgba(14, 165, 233, 0.18),
+    0 0 0 1px rgba(56, 189, 248, 0.26),
+    inset 0 1px 0 #ffffff;
+}
+
+.stageCardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.stageNumberPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 0.55rem;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-family: var(--df-font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.stageCodeBadge {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0b63ce 0%, #0ea5e9 100%);
+  color: #ffffff;
+  font-family: var(--df-font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.stageShortLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #0284c7;
+}
+
+.stageTitle {
+  margin: 0 0 0.55rem;
+  font-family: var(--df-font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--df-brand-navy);
+}
+
+.stageSummary {
+  margin: 0 0 0.75rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--df-text-secondary);
+}
+
+.stageFocusNote {
+  margin-bottom: 0.85rem;
+  padding: 0.48rem 0.78rem;
+  border-radius: 0.65rem;
+  background: #eef7ff;
+  border-left: 3px solid #0ea5e9;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #075985;
+}
+
+.servicesPillGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.serviceChip {
+  scroll-margin-top: 6rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  border: 1px solid rgba(11, 99, 206, 0.18);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--df-brand-navy);
+}
+
+.stageDeliverables {
+  margin: 0 0 0.95rem;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: var(--df-text-secondary);
+}
+
+.stageCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stageCtaLink {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--df-brand-blue);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.stageCtaLink:hover {
+  text-decoration: underline;
+}
+
+.stageProgressTrack {
+  flex: 1;
+  max-width: 6.5rem;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.14);
+  overflow: hidden;
+}
+
+.stageProgressFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #0b63ce);
+  transform-origin: left center;
+  transform: scaleX(var(--stage-progress, 0.5));
+  transition: transform 90ms linear;
+}
+
+/* Clean Horizontal Divider Between Sections */
+.sectionDivider {
+  width: 100%;
+  height: 1px;
+  margin-top: clamp(0.9rem, 1.6vw, 1.25rem);
+  background: linear-gradient(
+    90deg,
+    rgba(14, 165, 233, 0.08) 0%,
+    rgba(14, 165, 233, 0.3) 35%,
+    rgba(56, 189, 248, 0.32) 70%,
+    rgba(14, 165, 233, 0.06) 100%
+  );
+}
+
+/* Right Column: Sticky Continuous 3D Scroll-Driven Hourglass */
+.hourglassColumn {
+  order: -1;
+  position: sticky;
+  top: 4.5rem;
+  z-index: 4;
+  background: linear-gradient(180deg, rgba(243, 249, 255, 0.96) 78%, transparent 100%);
+  padding-bottom: 0.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 960px) {
+  .hourglassColumn {
+    order: 0;
+    position: relative;
+    top: 0;
+    z-index: 1;
+    background: none;
+    padding-bottom: 0;
+  }
+}
+
+.hourglassColumnInner {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  perspective: 1100px;
+}
+
+@media (min-width: 960px) {
+  .hourglassColumnInner {
+    position: sticky;
+    top: 4.35rem;
+    max-width: 760px;
+    align-self: start;
+  }
+}
+
+.hourglassStatusBar {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 0.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.28rem 0.88rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 8px 18px rgba(11, 99, 206, 0.1);
+}
+
+.hourglassStatusCode {
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0b63ce 0%, #0ea5e9 100%);
+  color: #ffffff;
+  font-family: var(--df-font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.hourglassStatusTitle {
+  font-family: var(--df-font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--df-brand-navy);
+}
+
+.hourglassCameraWindow {
+  position: relative;
+  width: min(100%, calc((100vh - 6.2rem) * 864 / 920));
+  width: min(100%, calc((100dvh - 6.2rem) * 864 / 920));
+  aspect-ratio: 864 / 920;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000000 3%,
+    #000000 96%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000000 3%,
+    #000000 96%,
+    transparent 100%
+  );
+}
+
+.hourglass3DStage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 864 / 1152;
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  transform: perspective(1050px) translateY(var(--hg-pan-y, -16.5%))
+    scale(var(--hg-scale, 1.5)) rotateX(var(--hg-tilt-x, 0deg));
+  transition: transform 90ms linear;
+}
+
+.hourglassArtwork {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 20px 36px rgba(11, 99, 206, 0.14));
+}
+
+.hourglassCascadeCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(24px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.chamberHotspotsLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.chamberHotspot {
+  position: absolute;
+  left: 50%;
+  width: 58%;
+  height: 11.5%;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.chamberHotspot:focus-visible {
+  outline: 2px solid var(--df-brand-blue);
+  outline-offset: 2px;
+}
+
+/* Full-Width Editorial Bottom CTA matching Homepage Final CTA */
+.bottomCtaSection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  contain: layout style;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-block: clamp(4.5rem, 9vw, 7.5rem) var(--df-space-12);
+  background: #eaf3ff;
+  border-top: 1px solid var(--df-border-subtle);
+}
+
+.bottomCtaInner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  padding-inline: var(--df-space-4);
+}
+
+@media (min-width: 768px) {
+  .bottomCtaInner {
+    padding-inline: clamp(2rem, 5vw, 5rem);
+  }
+}
+
+.bottomCtaEditorialRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--df-space-8);
+}
+
+@media (min-width: 1024px) {
+  .bottomCtaEditorialRow {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: var(--df-space-12);
+  }
+}
+
+.bottomCtaHeadlineCol {
+  max-width: 54rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--df-space-4);
+}
+
+.bottomCtaTitle {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15em;
+  font-family: var(--df-font-display);
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+  font-weight: var(--df-weight-bold);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--df-brand-blue);
+}
+
+.bottomCtaHeadingLine {
+  display: block;
+}
+
+.bottomCtaHeadingHighlight {
+  display: inline-block;
+  padding: 0.08em 0.24em 0.12em;
+  background: linear-gradient(135deg, var(--df-brand-blue) 0%, #0759c4 100%);
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: var(--df-weight-regular);
+  letter-spacing: -0.02em;
+}
+
+.bottomCtaCopy {
+  margin: var(--df-space-1) 0 0;
+  max-width: 38rem;
+  font-size: var(--df-text-base);
+  line-height: var(--df-leading-relaxed);
+  color: var(--df-text-secondary);
+}
+
+.bottomCtaActionCol {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .bottomCtaActionCol {
+    width: auto;
+    flex-shrink: 0;
+  }
+}
+
+.bottomCtaUnderlineLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  min-width: 15.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1.5px solid var(--df-brand-navy);
+  color: var(--df-brand-navy);
+  font-family: var(--df-font-sans);
+  font-size: var(--df-text-sm);
+  font-weight: var(--df-weight-semibold);
+  text-decoration: none;
+  transition:
+    color var(--df-duration-fast) var(--df-ease-standard),
+    border-color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.bottomCtaArrow {
+  transition: transform var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.bottomCtaUnderlineLink:hover {
+  color: var(--df-brand-blue);
+  border-bottom-color: var(--df-brand-blue);
+}
+
+.bottomCtaUnderlineLink:hover .bottomCtaArrow {
+  transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stageCard,
+  .stageProgressFill,
+  .hourglass3DStage,
+  .stageJumpPill,
+  .bottomCtaUnderlineLink,
+  .bottomCtaArrow {
+    transition: none;
+  }
+
+  .stageCard,
+  .hourglass3DStage {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,203 @@
+.sceneCard {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  margin: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow:
+    0 24px 52px -18px rgba(6, 19, 38, 0.36),
+    0 8px 20px -8px rgba(14, 165, 233, 0.16);
+  background: #030d1d;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.82rem 1.1rem;
+  background: linear-gradient(180deg, #091d38 0%, #051326 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.barLabel,
+.barHint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+}
+
+.barLabel {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fde68a;
+}
+
+.barHint {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.nightStage {
+  position: relative;
+  padding: 0.95rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(251, 191, 36, 0.22), transparent 52%),
+    linear-gradient(180deg, #041022 0%, #030b18 100%);
+}
+
+.countdownBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.countdownBtn {
+  padding: 0.34rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.65);
+  color: #cbd5e1;
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.countdownBtnActive {
+  border-color: #fbbf24;
+  background: rgba(217, 119, 6, 0.26);
+  color: #fef3c7;
+}
+
+.lanternDeck {
+  position: relative;
+  border-radius: 1rem;
+  padding: 0.95rem 0.85rem;
+  background: rgba(4, 14, 30, 0.78);
+  border: 1px solid rgba(251, 191, 36, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lanternAura {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.36), rgba(251, 191, 36, 0.04));
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  animation: dfLanternGlow 2.4s ease-in-out infinite;
+}
+
+.seatsRing {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.seatPill {
+  padding: 0.42rem 0.5rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.55);
+  color: #64748b;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.seatPillFilled {
+  border-color: rgba(251, 191, 36, 0.6);
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde68a;
+}
+
+.rolesPanel {
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.95rem;
+  background: rgba(5, 17, 36, 0.92);
+  border: 1px solid rgba(45, 212, 191, 0.32);
+}
+
+.rolesHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.rolesTitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.rolesStatus {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+.roleRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.25rem 0;
+  font-size: 0.73rem;
+  border-top: 1px solid rgba(125, 211, 252, 0.12);
+}
+
+.roleName {
+  color: #fde68a;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.roleAction {
+  color: #e2e8f0;
+  text-align: right;
+}
+
+@keyframes dfLanternGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(251, 191, 36, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdownBtn,
+  .seatPill {
+    transition: none;
+  }
+
+  .lanternAura {
+    animation: none;
+  }
+}

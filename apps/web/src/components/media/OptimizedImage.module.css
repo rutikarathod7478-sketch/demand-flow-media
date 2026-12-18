@@ -1,0 +1,23 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--df-radius-sm);
+  border: 1px solid var(--df-border-subtle);
+  background-color: var(--df-surface-muted);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--df-space-6);
+  font-size: var(--df-text-xs);
+  color: var(--df-text-muted);
+}
