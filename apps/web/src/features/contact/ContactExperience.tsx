@@ -124,6 +124,7 @@ export function ContactExperience() {
         CreateContactEnquiryInput
       >('/contact/enquiries', parsed.data, { timeoutMs: 15_000 });
 
+<<<<<<< HEAD
       if (process.env.NODE_ENV !== 'test') {
         void fetch('/api/cms/inbound-leads', {
           method: 'POST',
@@ -139,6 +140,8 @@ export function ContactExperience() {
         }).catch(() => {});
       }
 
+=======
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
       setReceipt(created);
       setFullName('');
       setBusinessEmail('');
@@ -173,11 +176,15 @@ export function ContactExperience() {
       aria-labelledby="contact-page-heading"
       data-testid="contact-split-section"
     >
+<<<<<<< HEAD
       <HomeIqaSectionBackdrop
         variant="waveA"
         priority
         testId="contact-iqa-backdrop-hero"
       />
+=======
+      <HomeIqaSectionBackdrop variant="waveA" priority testId="contact-iqa-backdrop-hero" />
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 
       <div className={styles.inner}>
         {/* Left Column: Headline + Direct Email Card + World Map Pin */}
@@ -196,7 +203,14 @@ export function ContactExperience() {
           <div className={styles.directCard} data-testid="contact-direct-card">
             <div className={styles.directRow}>
               <p className={styles.directPrompt}>Need help or have other queries?</p>
+<<<<<<< HEAD
               <a href="mailto:sales@demandflowmedia.com" className={styles.directLink}>
+=======
+              <a
+                href="mailto:sales@demandflowmedia.com"
+                className={styles.directLink}
+              >
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
                 sales@demandflowmedia.com
               </a>
             </div>
@@ -204,7 +218,14 @@ export function ContactExperience() {
               <p className={styles.directPrompt}>
                 Direct Signal Audit &amp; strategy desk?
               </p>
+<<<<<<< HEAD
               <a href="mailto:hello@demandflowmedia.com" className={styles.directLink}>
+=======
+              <a
+                href="mailto:hello@demandflowmedia.com"
+                className={styles.directLink}
+              >
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
                 hello@demandflowmedia.com
               </a>
             </div>
@@ -442,7 +463,13 @@ export function ContactExperience() {
                   ))}
                 </select>
                 {fieldErrors.serviceInterestedIn ? (
+<<<<<<< HEAD
                   <p className={styles.fieldError}>{fieldErrors.serviceInterestedIn}</p>
+=======
+                  <p className={styles.fieldError}>
+                    {fieldErrors.serviceInterestedIn}
+                  </p>
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
                 ) : null}
               </div>
             </div>

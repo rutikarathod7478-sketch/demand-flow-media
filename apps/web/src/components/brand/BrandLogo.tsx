@@ -1,12 +1,18 @@
+<<<<<<< HEAD
 'use client';
 
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePublicCms } from '@/lib/cms/usePublicCms';
+=======
+import Image from 'next/image';
+import Link from 'next/link';
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 import styles from './BrandLogo.module.css';
 
 export interface BrandLogoProps {
   href?: string;
+<<<<<<< HEAD
   src?: string;
   alt?: string;
   width?: number;
@@ -38,6 +44,19 @@ export function BrandLogo({ href, src, alt, width, height }: BrandLogoProps) {
         height={resolvedHeight}
         priority
         unoptimized={isCustomUpload}
+=======
+}
+
+export function BrandLogo({ href = '/' }: BrandLogoProps) {
+  return (
+    <Link href={href} className={styles.brandRoot} aria-label="DemandFlow Media Home">
+      <Image
+        src="/images/brand/demandflow-logo.svg"
+        alt="DemandFlow Media logo"
+        width={290}
+        height={102}
+        priority
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
         className={styles.mark}
       />
     </Link>

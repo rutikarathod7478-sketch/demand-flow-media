@@ -5,11 +5,18 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
+<<<<<<< HEAD
 import { usePublicCms } from '@/lib/cms/usePublicCms';
 import { BLOG_ARTICLES } from './blog.data';
 import styles from './BlogHeroSection.module.css';
 
 const DEFAULT_FEATURED_DECK = [BLOG_ARTICLES[0]!, BLOG_ARTICLES[1]!, BLOG_ARTICLES[4]!];
+=======
+import { BLOG_ARTICLES } from './blog.data';
+import styles from './BlogHeroSection.module.css';
+
+const FEATURED_DECK = [BLOG_ARTICLES[0]!, BLOG_ARTICLES[1]!, BLOG_ARTICLES[4]!];
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 
 function scrollToDirectory() {
   if (typeof document === 'undefined') return;
@@ -20,6 +27,7 @@ function scrollToDirectory() {
 }
 
 export function BlogHeroSection() {
+<<<<<<< HEAD
   const cms = usePublicCms();
   const deckArticles = (() => {
     if (!cms?.articles || cms.articles.length === 0) return DEFAULT_FEATURED_DECK;
@@ -29,6 +37,10 @@ export function BlogHeroSection() {
   })();
   const [activeIdx, setActiveIdx] = useState(0);
   const total = deckArticles.length;
+=======
+  const [activeIdx, setActiveIdx] = useState(0);
+  const total = FEATURED_DECK.length;
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 
   const stepDeck = (delta: number) => {
     setActiveIdx((prev) => (prev + delta + total) % total);
@@ -41,11 +53,15 @@ export function BlogHeroSection() {
         aria-labelledby="blog-hero-heading"
         data-testid="blog-hero-section"
       >
+<<<<<<< HEAD
         <HomeIqaSectionBackdrop
           variant="waveA"
           priority
           testId="blog-iqa-backdrop-hero"
         />
+=======
+        <HomeIqaSectionBackdrop variant="waveA" priority testId="blog-iqa-backdrop-hero" />
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 
         <div className={styles.inner}>
           <motion.div
@@ -73,6 +89,7 @@ export function BlogHeroSection() {
                 onClick={scrollToDirectory}
               >
                 <span>Explore Playbooks</span>
+<<<<<<< HEAD
                 <svg
                   width="16"
                   height="16"
@@ -80,6 +97,9 @@ export function BlogHeroSection() {
                   fill="none"
                   aria-hidden="true"
                 >
+=======
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
                   <path
                     d="M12 5V19M6 13L12 19L18 13"
                     stroke="currentColor"
@@ -105,7 +125,11 @@ export function BlogHeroSection() {
             data-testid="blog-hero-cover-deck"
           >
             <div className={styles.deckStage}>
+<<<<<<< HEAD
               {deckArticles.map((article, idx) => {
+=======
+              {FEATURED_DECK.map((article, idx) => {
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
                 const offset = (idx - activeIdx + total) % total;
                 const slotClass =
                   offset === 0
@@ -129,10 +153,13 @@ export function BlogHeroSection() {
                         width={article.image.width}
                         height={article.image.height}
                         priority={idx === 0}
+<<<<<<< HEAD
                         unoptimized={
                           article.image.src.startsWith('/uploads/') ||
                           article.image.src.startsWith('http')
                         }
+=======
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
                         className={styles.deckImage}
                       />
                       <div className={styles.deckImageScrim} aria-hidden="true" />
@@ -184,6 +211,7 @@ export function BlogHeroSection() {
                   onClick={() => stepDeck(-1)}
                   aria-label="Previous featured issue"
                 >
+<<<<<<< HEAD
                   <svg
                     width="15"
                     height="15"
@@ -191,6 +219,9 @@ export function BlogHeroSection() {
                     fill="none"
                     aria-hidden="true"
                   >
+=======
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
                     <path
                       d="M15 6L9 12L15 18"
                       stroke="currentColor"
@@ -206,6 +237,7 @@ export function BlogHeroSection() {
                   onClick={() => stepDeck(1)}
                   aria-label="Next featured issue"
                 >
+<<<<<<< HEAD
                   <svg
                     width="15"
                     height="15"
@@ -213,6 +245,9 @@ export function BlogHeroSection() {
                     fill="none"
                     aria-hidden="true"
                   >
+=======
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
                     <path
                       d="M9 6L15 12L9 18"
                       stroke="currentColor"

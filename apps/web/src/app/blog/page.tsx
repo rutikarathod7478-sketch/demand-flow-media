@@ -7,11 +7,16 @@ import { BLOG_ARTICLES, BLOG_CATEGORIES } from '@/features/blog/blog.data';
 import { BlogDirectorySection } from '@/features/blog/BlogDirectorySection';
 import { BlogFaqSection } from '@/features/blog/BlogFaqSection';
 import { BlogHeroSection } from '@/features/blog/BlogHeroSection';
+<<<<<<< HEAD
 import { getPublishedBlogArticlesFromStore } from '@/lib/cms/cmsStore';
 import { buildPageMetadata, getSiteUrl, SITE_NAME } from '@/lib/seo/metadata';
 
 export const dynamic = 'force-dynamic';
 
+=======
+import { buildPageMetadata, getSiteUrl, SITE_NAME } from '@/lib/seo/metadata';
+
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 export const metadata: Metadata = buildPageMetadata({
   title: 'Blog | Insights That Drive B2B Growth',
   description:
@@ -27,10 +32,13 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function BlogPage() {
   const siteUrl = getSiteUrl();
+<<<<<<< HEAD
   const articles =
     process.env.NODE_ENV === 'test'
       ? BLOG_ARTICLES
       : getPublishedBlogArticlesFromStore().articles;
+=======
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 
   return (
     <>
@@ -48,7 +56,11 @@ export default function BlogPage() {
               url: `${siteUrl}/images/brand/demandflow-logo.svg`,
             },
           },
+<<<<<<< HEAD
           blogPost: articles.slice(0, 6).map((article) => ({
+=======
+          blogPost: BLOG_ARTICLES.slice(0, 6).map((article) => ({
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
             '@type': 'BlogPosting',
             headline: article.title,
             description: article.excerpt,
@@ -61,7 +73,11 @@ export default function BlogPage() {
       <main id="main-content">
         <ErrorBoundary fallbackTitle="Unable to display the blog page.">
           <BlogHeroSection />
+<<<<<<< HEAD
           <BlogDirectorySection articles={articles} />
+=======
+          <BlogDirectorySection articles={BLOG_ARTICLES} />
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
           <BlogFaqSection />
         </ErrorBoundary>
       </main>

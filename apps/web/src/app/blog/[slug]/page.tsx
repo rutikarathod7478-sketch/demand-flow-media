@@ -8,6 +8,7 @@ import { Navbar } from '@/components/navigation/Navbar';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BLOG_ARTICLES, getArticleBySlug } from '@/features/blog/blog.data';
 import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
+<<<<<<< HEAD
 import { getCmsArticleBySlug } from '@/lib/cms/cmsStore';
 import { buildPageMetadata, getSiteUrl, SITE_NAME } from '@/lib/seo/metadata';
 import styles from './ArticleDetail.module.css';
@@ -15,6 +16,11 @@ import styles from './ArticleDetail.module.css';
 export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
 
+=======
+import { buildPageMetadata, getSiteUrl, SITE_NAME } from '@/lib/seo/metadata';
+import styles from './ArticleDetail.module.css';
+
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 interface BlogArticlePageProps {
   params: Promise<{ slug: string }>;
 }
@@ -29,9 +35,13 @@ export async function generateMetadata({
   params,
 }: BlogArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
+<<<<<<< HEAD
   const article =
     (process.env.NODE_ENV !== 'test' ? getCmsArticleBySlug(slug) : undefined) ??
     getArticleBySlug(slug);
+=======
+  const article = getArticleBySlug(slug);
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 
   if (!article) {
     return {
@@ -54,9 +64,13 @@ export async function generateMetadata({
 
 export default async function BlogArticlePage({ params }: BlogArticlePageProps) {
   const { slug } = await params;
+<<<<<<< HEAD
   const article =
     (process.env.NODE_ENV !== 'test' ? getCmsArticleBySlug(slug) : undefined) ??
     getArticleBySlug(slug);
+=======
+  const article = getArticleBySlug(slug);
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 
   if (!article) {
     notFound();
@@ -92,11 +106,15 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
       />
       <Navbar />
       <main id="main-content" className={styles.articlePage}>
+<<<<<<< HEAD
         <HomeIqaSectionBackdrop
           variant="waveA"
           priority
           testId="blog-article-iqa-backdrop"
         />
+=======
+        <HomeIqaSectionBackdrop variant="waveA" priority testId="blog-article-iqa-backdrop" />
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
         <ErrorBoundary fallbackTitle="Unable to display this article.">
           <article className={styles.inner} data-testid="blog-article-detail">
             <Link

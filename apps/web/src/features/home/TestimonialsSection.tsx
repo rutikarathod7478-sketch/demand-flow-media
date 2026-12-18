@@ -1,6 +1,9 @@
 'use client';
 
+<<<<<<< HEAD
 import * as React from 'react';
+=======
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 import { MotionConfig } from 'motion/react';
 import {
   CardTransformed,
@@ -80,6 +83,7 @@ const DUMMY_TESTIMONIALS: readonly DummyTestimonial[] = [
   },
 ];
 
+<<<<<<< HEAD
 function GlossyQuoteMark({ direction }: { direction: 'open' | 'close' }) {
   const uid = React.useId().replace(/:/g, '');
   const gradId = `quote-grad-${direction}-${uid}`;
@@ -270,6 +274,8 @@ function TestimonialCardContent({
   );
 }
 
+=======
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 export function TestimonialsSection() {
   return (
     <MotionConfig reducedMotion="user">
@@ -300,17 +306,54 @@ export function TestimonialsSection() {
                 <CardTransformed
                   key={testimonial.id}
                   arrayLength={DUMMY_TESTIMONIALS.length}
+<<<<<<< HEAD
                   variant="frameless"
+=======
+                  variant="glass"
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
                   index={index + 2}
                   data-testid={`testimonial-card-0${index + 1}`}
                   aria-labelledby={`card-${testimonial.id}-title`}
                   aria-describedby={`card-${testimonial.id}-content`}
                 >
+<<<<<<< HEAD
                   <TestimonialCardContent
                     testimonial={testimonial}
                     titleId={`card-${testimonial.id}-title`}
                     contentId={`card-${testimonial.id}-content`}
                   />
+=======
+                  <div className={styles.cardBodyWrap}>
+                    <span className={styles.quoteMark} aria-hidden="true">
+                      &ldquo;
+                    </span>
+                    <div
+                      id={`card-${testimonial.id}-content`}
+                      className={styles.quoteWrap}
+                    >
+                      <blockquote className={styles.quoteBlock}>
+                        {testimonial.description}
+                      </blockquote>
+                    </div>
+                  </div>
+
+                  <div className={styles.authorRow}>
+                    <span className={styles.avatarCircle} aria-hidden="true">
+                      {testimonial.initials}
+                    </span>
+                    <div>
+                      <span
+                        id={`card-${testimonial.id}-title`}
+                        className={styles.authorName}
+                      >
+                        {testimonial.authorName}
+                      </span>
+                      <span className={styles.authorProfession}>
+                        {testimonial.profession}
+                      </span>
+                    </div>
+                  </div>
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
                 </CardTransformed>
               ))}
             </CardsContainer>
@@ -320,7 +363,29 @@ export function TestimonialsSection() {
         <div className={styles.reducedFallback} aria-hidden="true">
           {DUMMY_TESTIMONIALS.map((testimonial) => (
             <div key={`${testimonial.id}-reduced`} className={styles.reducedCard}>
+<<<<<<< HEAD
               <TestimonialCardContent testimonial={testimonial} />
+=======
+              <div className={styles.cardBodyWrap}>
+                <span className={styles.quoteMark} aria-hidden="true">
+                  &ldquo;
+                </span>
+                <div className={styles.quoteWrap}>
+                  <blockquote className={styles.quoteBlock}>
+                    {testimonial.description}
+                  </blockquote>
+                </div>
+              </div>
+              <div className={styles.authorRow}>
+                <span className={styles.avatarCircle}>{testimonial.initials}</span>
+                <div>
+                  <span className={styles.authorName}>{testimonial.authorName}</span>
+                  <span className={styles.authorProfession}>
+                    {testimonial.profession}
+                  </span>
+                </div>
+              </div>
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
             </div>
           ))}
         </div>

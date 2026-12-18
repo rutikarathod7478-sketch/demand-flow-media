@@ -2,7 +2,10 @@
 
 import { useMemo, useState } from 'react';
 import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
+<<<<<<< HEAD
 import { usePublicCms } from '@/lib/cms/usePublicCms';
+=======
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 import { ApplicationFormSection } from './ApplicationFormSection';
 import {
   CAREER_DEPARTMENTS,
@@ -35,14 +38,21 @@ export function OpenPositionsSection({
   onApplyForPosition,
   onCloseApplication,
 }: OpenPositionsSectionProps) {
+<<<<<<< HEAD
   const cms = usePublicCms();
   const activeJobs = cms?.careerPositions ?? SAMPLE_JOB_OPENINGS;
+=======
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
   const [selectedJobType, setSelectedJobType] = useState<'All' | EmploymentType>('All');
   const [selectedLocation, setSelectedLocation] = useState<'All' | WorkLocation>('All');
   const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
 
   const filteredJobs = useMemo(() => {
+<<<<<<< HEAD
     return activeJobs.filter((job) => {
+=======
+    return SAMPLE_JOB_OPENINGS.filter((job) => {
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
       if (selectedDepartment !== 'All' && job.department !== selectedDepartment) {
         return false;
       }
@@ -54,7 +64,11 @@ export function OpenPositionsSection({
       }
       return true;
     });
+<<<<<<< HEAD
   }, [activeJobs, selectedDepartment, selectedJobType, selectedLocation]);
+=======
+  }, [selectedDepartment, selectedJobType, selectedLocation]);
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 
   const handleResetFilters = () => {
     onDepartmentChange('All');
@@ -69,11 +83,15 @@ export function OpenPositionsSection({
       aria-labelledby="open-positions-heading"
       data-testid="open-positions-section"
     >
+<<<<<<< HEAD
       <HomeIqaSectionBackdrop
         variant="waveB"
         flipX
         testId="careers-iqa-backdrop-positions"
       />
+=======
+      <HomeIqaSectionBackdrop variant="waveB" flipX testId="careers-iqa-backdrop-positions" />
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
       <div className={styles.inner}>
         <div className={styles.headerRow}>
           <div>

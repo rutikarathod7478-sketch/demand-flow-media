@@ -78,6 +78,7 @@
 
 .cardsDeck {
   margin-inline: auto;
+<<<<<<< HEAD
   width: min(92vw, 620px);
   height: clamp(305px, 44svh, 340px);
 }
@@ -365,14 +366,43 @@
     width: 1.2rem;
     height: 1.2rem;
   }
+=======
+  width: min(90vw, 460px);
+  height: clamp(330px, 48svh, 370px);
+}
+
+.cardBodyWrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  text-align: left;
+  width: 100%;
+}
+
+.quoteMark {
+  font-family: var(--df-font-display);
+  font-size: 2.4rem;
+  line-height: 0.65;
+  color: #1668e3;
+  user-select: none;
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 }
 
 .quoteWrap {
   width: 100%;
+<<<<<<< HEAD
   font-size: clamp(0.84rem, 1.15vw, 0.96rem);
   line-height: 1.48;
   color: #0c1e4a;
   font-style: italic;
+=======
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+  line-height: 1.62;
+  color: #0f2042;
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
   font-weight: 500;
 }
 
@@ -380,11 +410,36 @@
   margin: 0;
 }
 
+<<<<<<< HEAD
 .authorBlock {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   margin-top: 0.15rem;
+=======
+.authorRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.avatarCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb 0%, #09317a 100%);
+  box-shadow: 0 8px 18px -6px rgba(9, 49, 122, 0.45);
+  font-family: var(--df-font-display);
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-bold);
+  color: #ffffff;
+  flex-shrink: 0;
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 }
 
 .authorName {
@@ -393,17 +448,26 @@
   font-size: 0.95rem;
   font-weight: var(--df-weight-bold);
   letter-spacing: -0.01em;
+<<<<<<< HEAD
   color: #0a1d48;
+=======
+  color: #092556;
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 }
 
 @media (min-width: 768px) {
   .authorName {
+<<<<<<< HEAD
     font-size: 1.02rem;
+=======
+    font-size: 1rem;
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
   }
 }
 
 .authorProfession {
   display: block;
+<<<<<<< HEAD
   font-size: 0.78rem;
   font-weight: 500;
   color: #4b5c7a;
@@ -420,6 +484,12 @@
 }
 
 /* --- Reduced Motion Fallback --- */
+=======
+  font-size: 0.8rem;
+  color: #334155;
+}
+
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 .reducedFallback {
   position: relative;
   z-index: 1;
@@ -433,13 +503,42 @@
 
   .reducedFallback {
     display: grid;
+<<<<<<< HEAD
     grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
     gap: var(--df-space-8);
+=======
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: var(--df-space-6);
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
     max-width: var(--df-container-max);
     margin: var(--df-space-10) auto 0;
   }
 
   .reducedCard {
+<<<<<<< HEAD
     min-height: 270px;
+=======
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.1rem;
+    padding: 2rem;
+    border-radius: 2rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.86);
+    background: linear-gradient(
+      158deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(235, 243, 255, 0.74) 52%,
+      rgba(208, 224, 248, 0.78) 100%
+    );
+    backdrop-filter: blur(22px) saturate(140%);
+    text-align: left;
+    box-shadow:
+      0 24px 44px -14px rgba(34, 56, 94, 0.24),
+      inset 0 2px 3px rgba(255, 255, 255, 0.94),
+      inset 0 -10px 18px -4px rgba(84, 112, 158, 0.22);
+>>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
   }
 }
