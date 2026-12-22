@@ -3,7 +3,10 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import CareersPage from '@/app/careers/page';
 import {
-  SAMPLE_JOB_OPENINGS,
+  CAREERS_FAQ_ITEMS,
+  HIRING_AREAS,
+  HIRING_PROCESS_STAGES,
+  WHAT_WE_LOOK_FOR,
   WHY_WORK_WITH_US_ITEMS,
 } from '@/features/careers/careers.data';
 
@@ -33,7 +36,7 @@ describe('DemandFlow Media Careers Page', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders Hero -> Open Position -> Photography -> Pillars of Growth -> FAQ -> Footer in sequence', () => {
+  it('renders Hero -> Why work with us -> Where we hire -> Open roles -> Application form -> How we hire -> What we look for -> CTA -> FAQ -> Footer in sequence', () => {
     const { container } = render(<CareersPage />);
 
     const activeNav = screen
@@ -44,9 +47,13 @@ describe('DemandFlow Media Careers Page', () => {
     const mainSections = Array.from(container.querySelectorAll('main > section'));
     expect(mainSections.map((el) => el.getAttribute('data-testid'))).toEqual([
       'careers-hero-section',
-      'open-positions-section',
-      'life-at-demandflow-section',
       'why-work-section',
+      'where-we-hire-section',
+      'open-positions-section',
+      'application-form-section',
+      'hiring-process-section',
+      'what-we-look-for-section',
+      'careers-final-cta-section',
       'careers-faq-section',
     ]);
     expect(screen.getByTestId('site-footer')).toBeTruthy();
@@ -54,78 +61,68 @@ describe('DemandFlow Media Careers Page', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Build Your Future With DemandFlow Media',
+        name: 'Help B2B teams find buyers while they are still deciding',
       }),
     ).toBeTruthy();
     expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'Current Career Opportunities',
-      }),
+      screen.getByRole('heading', { level: 2, name: 'Why work with us' }),
     ).toBeTruthy();
     expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'Photography & Life at DemandFlow Media',
-      }),
+      screen.getByRole('heading', { level: 2, name: 'Where we hire' }),
     ).toBeTruthy();
     expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'Six Pillars of Career Growth at DemandFlow Media',
-      }),
+      screen.getByRole('heading', { level: 2, name: 'Open roles' }),
     ).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'How we hire' }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'What we look for' }),
+    ).toBeTruthy();
+
     for (const pillar of WHY_WORK_WITH_US_ITEMS) {
       expect(screen.getByText(pillar.title)).toBeTruthy();
     }
+    for (const area of HIRING_AREAS) {
+      expect(screen.getByText(area.title)).toBeTruthy();
+    }
+    for (const stage of HIRING_PROCESS_STAGES) {
+      expect(screen.getByText(stage.title)).toBeTruthy();
+    }
+    for (const item of WHAT_WE_LOOK_FOR) {
+      expect(screen.getByText(item.title)).toBeTruthy();
+    }
 
-    const secondFaqButton = screen.getByRole('button', {
-      name: /Do you offer remote, hybrid, or on-site roles\?/i,
-    });
-    expect(secondFaqButton.getAttribute('aria-expanded')).toBe('false');
-    fireEvent.click(secondFaqButton);
-    expect(secondFaqButton.getAttribute('aria-expanded')).toBe('true');
-  });
-
-  it('filters open positions, triggers empty state, and pre-fills inline application form via Apply Now', () => {
-    render(<CareersPage />);
-
-    fireEvent.change(screen.getByTestId('careers-filter-department'), {
-      target: { value: 'Software Development' },
-    });
+    // No confirmed open roles -> spec empty-state message with mailto
+    expect(screen.getByTestId('careers-empty-positions').textContent).toContain(
+      'We have no open roles listed right now',
+    );
     expect(
-      screen.getByTestId('careers-jobs-list').querySelectorAll('article').length,
-    ).toBe(1);
+      screen.getByTestId('careers-empty-positions').querySelector('a')?.getAttribute('href'),
+    ).toBe('mailto:hr@demandflowmedia.com');
 
-    // Selecting Remote while Software Development (Hybrid) is chosen shows empty state
-    fireEvent.change(screen.getByTestId('careers-filter-location'), {
-      target: { value: 'Remote' },
+    // Primary CTA is a mailto resume link
+    expect(screen.getByTestId('careers-resume-cta').getAttribute('href')).toBe(
+      'mailto:hr@demandflowmedia.com',
+    );
+    expect(screen.getByTestId('careers-apply-today-cta').getAttribute('href')).toBe(
+      'mailto:hr@demandflowmedia.com',
+    );
+
+    // FAQ accordion toggles
+    const firstFaq = screen.getByRole('button', {
+      name: new RegExp(CAREERS_FAQ_ITEMS[0]!.question, 'i'),
     });
-    expect(screen.getByTestId('careers-empty-positions')).toBeTruthy();
-
-    fireEvent.click(screen.getByTestId('careers-empty-reset'));
-    const allCards = screen.getByTestId('careers-jobs-list').querySelectorAll('article');
-    expect(allCards.length).toBe(SAMPLE_JOB_OPENINGS.length);
-
-    expect(screen.queryByTestId('careers-application-form')).toBeNull();
-
-    // Apply Now opens inline form and pre-fills position & department
-    const firstJob = SAMPLE_JOB_OPENINGS[0]!;
-    fireEvent.click(screen.getByTestId(`job-apply-btn-${firstJob.id}`));
-    expect(screen.getByTestId('careers-application-form')).toBeTruthy();
-    expect((screen.getByTestId('app-input-position') as HTMLInputElement).value).toBe(
-      firstJob.title,
-    );
-    expect((screen.getByTestId('app-input-department') as HTMLSelectElement).value).toBe(
-      firstJob.department,
-    );
+    expect(firstFaq.getAttribute('aria-expanded')).toBe('true');
+    const secondFaq = screen.getByRole('button', {
+      name: new RegExp(CAREERS_FAQ_ITEMS[1]!.question, 'i'),
+    });
+    fireEvent.click(secondFaq);
+    expect(secondFaq.getAttribute('aria-expanded')).toBe('true');
   });
 
   it('validates file uploads and never fakes success when backend API fails', async () => {
     render(<CareersPage />);
-
-    const firstJob = SAMPLE_JOB_OPENINGS[0]!;
-    fireEvent.click(screen.getByTestId(`job-apply-btn-${firstJob.id}`));
 
     // Invalid .txt extension rejected client-side
     const invalidFile = new File(['hello'], 'notes.txt', { type: 'text/plain' });
@@ -145,10 +142,10 @@ describe('DemandFlow Media Careers Page', () => {
       target: { value: '+91 9876543210' },
     });
     fireEvent.change(screen.getByTestId('app-input-position'), {
-      target: { value: firstJob.title },
+      target: { value: 'Demand Generation Specialist' },
     });
     fireEvent.change(screen.getByTestId('app-input-department'), {
-      target: { value: 'Software Development' },
+      target: { value: 'Demand Generation & Campaign Operations' },
     });
     fireEvent.change(screen.getByTestId('app-input-experience'), {
       target: { value: '4 years' },
@@ -157,7 +154,7 @@ describe('DemandFlow Media Careers Page', () => {
       target: { value: 'Hybrid' },
     });
     fireEvent.change(screen.getByTestId('app-input-message'), {
-      target: { value: 'Experienced Next.js, TypeScript, and PostgreSQL developer.' },
+      target: { value: 'Experienced demand generation and ABM practitioner.' },
     });
     fireEvent.click(screen.getByTestId('app-input-consent'));
 
@@ -200,8 +197,8 @@ describe('DemandFlow Media Careers Page', () => {
             id: 'uuid-1',
             referenceCode: 'DF-APP-20261209-XYZ123',
             fullName: 'Aarav Mehta',
-            position: firstJob.title,
-            department: 'Software Development',
+            position: 'Demand Generation Specialist',
+            department: 'Demand Generation & Campaign Operations',
             resumeFileName: 'cv.pdf',
             submittedAt: '2026-12-09T12:00:00.000Z',
           },

@@ -100,12 +100,68 @@
   box-shadow: 0 14px 28px rgba(11, 99, 206, 0.3);
 }
 
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--df-space-3);
+  margin-top: var(--df-space-1);
+}
+
+.ctaRow .ctaButton {
+  margin-top: 0;
+}
+
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--df-radius-pill);
+  border: 1px solid var(--df-brand-blue);
+  background: transparent;
+  color: var(--df-brand-blue);
+  font-size: var(--df-text-sm);
+  font-weight: var(--df-weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--df-duration-fast) var(--df-ease-standard),
+    background var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.secondaryCta:hover {
+  transform: translateY(-2px);
+  background: rgba(11, 99, 206, 0.06);
+}
+
 .visualCard {
   border-radius: var(--df-radius-lg);
-  padding: var(--df-space-6);
-  background: linear-gradient(145deg, #ffffff 0%, var(--df-surface-muted) 100%);
-  border: 1px solid var(--df-border-subtle);
-  box-shadow: var(--df-shadow-md);
+  padding: var(--df-space-5) var(--df-space-5) var(--df-space-4);
+  background: linear-gradient(165deg, #0d2a52 0%, #081a38 60%, #061226 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 30px 60px -26px rgba(2, 12, 30, 0.7),
+    0 12px 40px -12px rgba(14, 165, 233, 0.3);
+  overflow: hidden;
+  position: relative;
+}
+
+.visualCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(125, 211, 252, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 25%, transparent 80%);
+  pointer-events: none;
+}
+
+.constellationWrap {
+  position: relative;
+  z-index: 1;
 }
 
 .visualSvg {
@@ -114,7 +170,98 @@
   height: auto;
 }
 
+.starTwinkle {
+  animation: dfCareersStarTwinkle 3.4s ease-in-out infinite;
+}
+
+@keyframes dfCareersStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.sunGlow {
+  transform-origin: 318px 272px;
+  animation: dfCareersSunGlow 5s ease-in-out infinite;
+}
+
+@keyframes dfCareersSunGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.windowLit {
+  animation: dfCareersWindowGlow 4s ease-in-out infinite;
+}
+
+@keyframes dfCareersWindowGlow {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.growthPath {
+  animation: dfCareersPathFlow 2.4s linear infinite;
+}
+
+@keyframes dfCareersPathFlow {
+  to {
+    stroke-dashoffset: -34;
+  }
+}
+
+.milestonePulse {
+  transform-origin: 392px 128px;
+  animation: dfCareersMilestonePulse 2.6s ease-out infinite;
+}
+
+@keyframes dfCareersMilestonePulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.perkNote {
+  position: relative;
+  z-index: 1;
+  margin: var(--df-space-4) 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(125, 211, 252, 0.14);
+  color: #a5d8ff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .starTwinkle,
+  .sunGlow,
+  .windowLit,
+  .growthPath,
+  .milestonePulse {
+    animation: none;
+  }
   .eyebrowDot {
     animation: none;
   }

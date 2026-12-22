@@ -1,177 +1,174 @@
-export interface CompanyFoundationSlot {
+export interface StoryStatItem {
   id: string;
-  phaseLabel: string;
-  periodTag: string;
-  title: string;
-  summary: string;
+  value: string;
+  label: string;
 }
 
-export interface RevenueCapabilityItem {
+export interface BeliefItem {
+  code: string;
+  title: string;
+  copy: string;
+}
+
+export interface WorkAreaItem {
   code: string;
   badge: string;
   title: string;
   description: string;
 }
 
-export interface InShortServiceItem {
+export interface ClientWorkStep {
   code: string;
-  anchor: string;
   title: string;
-  summary: string;
+  copy: string;
 }
 
-export interface TeamMemberSlot {
+export interface ClientTestimonial {
   id: string;
-  slotLabel: string;
-  namePlaceholder: string;
-  designationPlaceholder: string;
-  bioPlaceholder: string;
-  isPlaceholder: boolean;
+  quote: string;
+  attribution: string;
 }
 
-export const COMPANY_FOUNDATION_ITEMS: readonly CompanyFoundationSlot[] = [
+export interface WhoWeAreFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const WHO_WE_ARE_FAQ_ITEMS: readonly WhoWeAreFaqItem[] = [
   {
-    id: 'foundation-01',
-    phaseLabel: 'Foundation 01',
-    periodTag: 'First-Party Infrastructure',
-    title: 'Built on Signal Intelligence, Not Rented Lists',
-    summary:
-      'We operate our own first-party verification pipelines across 80.2M+ professionals and 25.1M+ target accounts instead of reselling stale third-party spreadsheets.',
+    id: 'who-clients',
+    question: 'Who do you work with?',
+    answer:
+      'Enterprise and SMB revenue teams, mostly in B2B technology and services. We work with sales leaders, demand generation teams and marketing leaders.',
   },
   {
-    id: 'foundation-02',
-    phaseLabel: 'Foundation 02',
-    periodTag: 'Buying Group Focus',
-    title: 'Multi-Stakeholder Coverage From First Touch',
-    summary:
-      'Enterprise buying committees involve six to ten decision-makers. Our workflows engage economic buyers, technical evaluators, champions, and blockers together.',
+    id: 'who-operating-since',
+    question: 'How long have you been operating?',
+    answer: 'We have been serving B2B revenue teams since 2020.',
   },
   {
-    id: 'foundation-03',
-    phaseLabel: 'Foundation 03',
-    periodTag: 'Revenue Alignment',
-    title: 'Agreed SAL Standards With Native CRM Delivery',
-    summary:
-      'Every Intent-Qualified Account and Product-Qualified Lead enters Salesforce, HubSpot, or your API endpoint with agreed Sales Accepted Lead criteria attached.',
+    id: 'who-sell-lists',
+    question: 'Do you sell lists?',
+    answer:
+      'No. We are not a list vendor. We map and verify the buying group at the accounts you choose, and we hand sales opportunities with the signal and context attached.',
+  },
+  {
+    id: 'who-where',
+    question: 'Where do you work?',
+    answer:
+      'We support teams across the US, Canada, EMEA and APAC, and our audience data covers 105+ countries and territories.',
   },
 ] as const;
 
-export const REVENUE_ENGINEERING_CAPABILITIES: readonly RevenueCapabilityItem[] = [
+export const BY_THE_NUMBERS_STATS: readonly StoryStatItem[] = [
+  {
+    id: 'stat-01',
+    value: 'Since 2020',
+    label: 'Serving B2B revenue teams, including enterprise clients',
+  },
+  {
+    id: 'stat-02',
+    value: '99.8%',
+    label: 'Contact verification rate',
+  },
+  {
+    id: 'stat-03',
+    value: '$18M+',
+    label: 'Verified pipeline delivered',
+  },
+  {
+    id: 'stat-04',
+    value: '105+',
+    label: 'Countries and territories covered by our audience data',
+  },
+  {
+    id: 'stat-05',
+    value: '80.2M+',
+    label: 'Verified business professionals with direct-dial phone and verified email reach',
+  },
+] as const;
+
+export const WHAT_WE_BELIEVE: readonly BeliefItem[] = [
   {
     code: '01',
-    badge: 'Signal Science',
-    title: 'Intent Signal Ingestion & IQA Scoring',
-    description:
-      'Monitor pricing research, competitor comparisons, hiring surges, and technographic shifts scored continuously by recency, velocity, and ICP fit.',
+    title: 'Signals over forms.',
+    copy: 'A form fill shows one person was curious. A signal shows an account is in market.',
   },
   {
     code: '02',
-    badge: 'Data Infrastructure',
-    title: 'Multi-Pass First-Party Enrichment',
-    description:
-      'Proprietary verification pipelines validate direct dials, deliverable emails, and exact committee roles across 80.2M+ business professionals.',
+    title: 'Committees over contacts.',
+    copy: 'Deals involve six to ten stakeholders, so we engage the committee, not one name.',
   },
   {
     code: '03',
-    badge: 'Programmatic ABM',
-    title: 'Buying Group Activation Engine',
-    description:
-      'Deploy role-specific messaging across display, LinkedIn, retargeting, and native channels spanning 100 to 1,000 target accounts without adding SDR headcount.',
+    title: 'First-party data over rented lists.',
+    copy: 'We run our own data infrastructure, and every record passes multi-pass verification.',
   },
   {
     code: '04',
-    badge: 'Product Telemetry',
-    title: 'Product-Qualified Lead (PQL) Capture',
-    description:
-      'Track activation milestones, teammate invites, and premium trial behavior layered onto account-level intent for product-led revenue teams.',
-  },
-  {
-    code: '05',
-    badge: 'CRM Integration',
-    title: 'Native CRM & API Delivery',
-    description:
-      'Route verified opportunities directly into Salesforce, HubSpot, or custom endpoints with full signal provenance and zero manual CSV handoffs.',
-  },
-  {
-    code: '06',
-    badge: 'Global Intelligence',
-    title: 'Coverage Across 105+ Countries',
-    description:
-      'Continuously refreshed coverage spanning 25.1M+ enterprise accounts across 11 verticals, 37 priority markets, and 82% CXO/VP decision authority.',
+    title: 'Pipeline over vanity metrics.',
+    copy: 'We report on sales acceptance, meetings, opportunities and pipeline velocity, not opens and clicks.',
   },
 ] as const;
 
-export const IN_SHORT_SERVICES: readonly InShortServiceItem[] = [
+export const WHAT_WE_DO_AREAS: readonly WorkAreaItem[] = [
   {
     code: '01',
-    anchor: 'abm',
-    title: 'IQA Identification & Intent Mapping',
-    summary:
-      'Identify Intent-Qualified Accounts from pricing, competitor, tech-stack, and hiring signals validated against your ICP.',
+    badge: 'Pipeline',
+    title: 'Pipeline Services',
+    description: 'IQA identification, PQL capture, signal-based outbound and SAL handoff.',
   },
   {
     code: '02',
-    anchor: 'email-marketing',
-    title: 'Buying Group Marketing + Programmatic ABM',
-    summary:
-      'Engage every committee stakeholder across 100 to 1,000 accounts with role-specific display, LinkedIn, native, and retargeting.',
+    badge: 'Programs & ABM',
+    title: 'Programs',
+    description:
+      'Buying group marketing with programmatic ABM, full-funnel signal programs, buying group experience and signal-triggered nurture.',
   },
   {
     code: '03',
-    anchor: 'content-syndication',
-    title: 'Signal-Based Outbound & Executive Appointment Setting',
-    summary:
-      'Trigger executive outreach only when layered signals confirm active buying readiness and book qualified meetings.',
-  },
-  {
-    code: '04',
-    anchor: 'b2b-lead-generation',
-    title: 'Verified Prospect Data & Buying Group Enrichment',
-    summary:
-      'Multi-pass first-party direct-dial and email verification carrying working contacts, committee roles, and intent context.',
-  },
-  {
-    code: '05',
-    anchor: 'demand-generation',
-    title: 'PQL Capture for Product-Led Motions',
-    summary:
-      'Detect activation milestones, team invites, and premium usage layered with intent signals and usage context for sales.',
-  },
-  {
-    code: '06',
-    anchor: 'lead-nurturing',
-    title: 'SAL Handoff & CRM Pipeline Delivery',
-    summary:
-      'Agree on Sales Accepted Lead criteria up front and deliver every qualified account through a single native CRM path.',
+    badge: 'Data & Channels',
+    title: 'Channels & Data',
+    description:
+      'Verified prospect data and enrichment, signal-triggered email, webinar and event attendance, and contact data health.',
   },
 ] as const;
 
-export const TEAM_MEMBER_SLOTS: readonly TeamMemberSlot[] = [
+export const HOW_WE_WORK_WITH_CLIENTS: readonly ClientWorkStep[] = [
   {
-    id: 'team-01',
-    slotLabel: 'Leadership Profile Slot 01',
-    namePlaceholder: '[Executive Name Placeholder]',
-    designationPlaceholder: '[Founder / Managing Director Placeholder]',
-    bioPlaceholder:
-      '[Biography Placeholder — Replace with verified executive background in signal-based B2B demand generation and enterprise growth.]',
-    isPlaceholder: true,
+    code: '01',
+    title: 'We start with a signal audit.',
+    copy: 'We map signals across a sample of your accounts before you commit to anything.',
   },
   {
-    id: 'team-02',
-    slotLabel: 'Leadership Profile Slot 02',
-    namePlaceholder: '[Executive Name Placeholder]',
-    designationPlaceholder: '[Head of Revenue Engineering & Strategy Placeholder]',
-    bioPlaceholder:
-      '[Biography Placeholder — Replace with verified leadership experience across Buying Group Marketing, programmatic ABM, and IQA scoring.]',
-    isPlaceholder: true,
+    code: '02',
+    title: 'We agree the definitions first.',
+    copy: 'Your ICP, your buying committee roles and your sales-accepted criteria are written down before we start.',
   },
   {
-    id: 'team-03',
-    slotLabel: 'Leadership Profile Slot 03',
-    namePlaceholder: '[Executive Name Placeholder]',
-    designationPlaceholder: '[Director of Data Verification & SAL Delivery Placeholder]',
-    bioPlaceholder:
-      '[Biography Placeholder — Replace with verified background covering multi-pass enrichment, CRM integrations, and pipeline QA governance.]',
-    isPlaceholder: true,
+    code: '03',
+    title: 'We report in plain numbers.',
+    copy: 'Acceptance rate, meetings, opportunities and pipeline velocity, with the signal behind each result.',
+  },
+  {
+    code: '04',
+    title: 'We adjust as we learn.',
+    copy: 'Accepted and rejected records both teach us something, and we use both.',
+  },
+] as const;
+
+export const CLIENT_TESTIMONIALS: readonly ClientTestimonial[] = [
+  {
+    id: 'testimonial-01',
+    quote:
+      'Buying group mapping and programmatic ABM got us in front of every stakeholder in the account, not just the person who downloaded a whitepaper.',
+    attribution: 'Director, Demand Generation, Enterprise ERP Software Provider',
+  },
+  {
+    id: 'testimonial-02',
+    quote:
+      'We could not afford a manual ABM program. Programmatic reach across the whole buying group gave us enterprise-level coverage on a small-team budget.',
+    attribution: 'Director, Demand Generation, SMB ERP Software Provider',
   },
 ] as const;

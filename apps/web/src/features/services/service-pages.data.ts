@@ -58,6 +58,11 @@ export interface ServiceOfferingPageConfig {
   readonly shortName: string;
   readonly title: string;
   readonly tagline: string;
+  readonly seo?: {
+    readonly title: string;
+    readonly description: string;
+    readonly keywords?: readonly string[];
+  };
   readonly hero: {
     readonly eyebrow: string;
     readonly title: string;
@@ -342,6 +347,19 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     shortName: 'PQL',
     title: 'Product-Qualified Leads (PQL)',
     tagline: 'Find the accounts already getting value from your product.',
+    seo: {
+      title: 'PQL Capture for Product-Led SaaS | Product-Qualified Leads',
+      description:
+        'Turn product usage into sales-ready context. We define PQLs, score them with fit and intent, and route the right users to sales.',
+      keywords: [
+        'product-qualified leads',
+        'PQL scoring',
+        'product-led growth sales',
+        'product usage signals',
+        'PLG lead qualification',
+        'PQL definition',
+      ],
+    },
     hero: {
       eyebrow: '',
       title: 'Find the accounts already getting',
@@ -355,7 +373,10 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
       proofPoints: [
         { value: '100%', label: 'ICP-calibrated targeting.' },
         { value: 'Usage context', label: 'attached to every record.' },
-        { value: 'Native delivery', label: 'into your CRM.' },
+        {
+          value: 'Delivered to your sales team',
+          label: 'with full context.',
+        },
       ],
       snapshotMetric: {
         value: '100%',
@@ -385,7 +406,8 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
         },
         {
           title: '',
-          detail: 'Usage data lives with the product team and never reaches the CRM.',
+          detail:
+            'Usage data lives with the product team and never reaches sales.',
         },
         {
           title: '',
@@ -443,7 +465,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
           spec: '',
         },
         {
-          title: 'CRM routing rules',
+          title: 'Routing rules',
           spec: '',
         },
         {
@@ -478,8 +500,25 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     proof: {
       kicker: 'Proof',
       heading: '',
-      note: 'Editor note: add a client quote and a named result with figures once approved.',
-      testimonials: [],
+      note: '',
+      testimonials: [
+        {
+          quote:
+            'Product usage used to sit with the product team. Now sales sees who is getting value and reaches out with real context.',
+          author: 'VP, Demand Generation',
+          role: '',
+          company: 'Enterprise HRMS Software Provider',
+          outcome: '',
+        },
+        {
+          quote:
+            'We have a free tier and a small sales team. A clear PQL definition told us which users deserved a call this week.',
+          author: 'Lead Generation Manager',
+          role: '',
+          company: 'SMB ERP Software Provider',
+          outcome: '',
+        },
+      ],
     },
     cta: {
       headingLine: 'Define my',
@@ -519,6 +558,19 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     shortName: 'SBO',
     title: 'Signal-Based Outbound (SBO)',
     tagline: 'Meetings with executives who have a reason to talk now.',
+    seo: {
+      title: 'B2B Appointment Setting | Signal-Based Outbound',
+      description:
+        'Book meetings with executives who have a reason to talk now. Signal-based outbound and appointment setting for enterprise and SMB teams.',
+      keywords: [
+        'B2B appointment setting',
+        'executive appointment setting',
+        'signal-based outbound',
+        'B2B sales meetings',
+        'outbound prospecting services',
+        'decision-maker outreach',
+      ],
+    },
     hero: {
       eyebrow: '',
       title: 'Meetings with executives who have a',
@@ -546,13 +598,8 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     problem: {
       kicker: 'The problem',
       heading: '',
-      lead: '',
+      lead: 'Outbound from a static list reaches people at the wrong time with a message that could go to anyone.',
       painPoints: [
-        {
-          title: '',
-          detail:
-            'Outbound from a static list reaches people at the wrong time with a message that could go to anyone.',
-        },
         {
           title: '',
           detail:
@@ -625,7 +672,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
           spec: '',
         },
         {
-          title: 'Outreach activity logged in your CRM',
+          title: 'Outreach activity logged and shared with your team',
           spec: '',
         },
         {
@@ -660,8 +707,25 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     proof: {
       kicker: 'Proof',
       heading: '',
-      note: 'Editor note: add a client quote and a named result with figures once approved.',
-      testimonials: [],
+      note: '',
+      testimonials: [
+        {
+          quote:
+            'Every meeting came with the reason behind it. Our account executives walked in knowing what had changed at the account and why the conversation mattered.',
+          author: 'VP, Lead Generation, Enterprise ERP Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+        {
+          quote:
+            'We booked fewer meetings than a volume vendor would have promised, but more of them turned into real conversations.',
+          author: 'Director, Lead Generation, SMB HRMS Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+      ],
     },
     cta: {
       headingLine: 'Book qualified',
@@ -701,18 +765,34 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     shortName: 'SAL',
     title: 'Sales Accepted Leads (SAL)',
     tagline: 'Hand sales the opportunities they agreed to work.',
+    seo: {
+      title: 'SAL Handoff & Sales-Accepted Pipeline Delivery',
+      description:
+        'Agree what a sales-accepted lead means, then get every qualified account delivered with context. SAL handoff and pipeline delivery.',
+      keywords: [
+        'sales accepted lead',
+        'SAL handoff',
+        'sales and marketing alignment',
+        'lead handoff process',
+        'sales-accepted pipeline',
+        'SAL criteria',
+      ],
+    },
     hero: {
       eyebrow: '',
       title: 'Hand sales the opportunities',
       highlight: 'they agreed to work',
       subtitle:
-        'We agree the acceptance criteria with your sales team first, then deliver every qualified account into your CRM with its full context.',
+        'We agree the acceptance criteria with your sales team first, then deliver every qualified account to your team with its full context.',
       primaryCtaLabel: 'Fix my sales handoff',
-      secondaryCtaLabel: 'See a sample CRM record',
+      secondaryCtaLabel: 'See a sample account record',
       secondaryCtaHref: '#sal-sample-record',
       heroScene: 'sal-handoff',
       proofPoints: [
-        { value: 'Native delivery', label: 'into your CRM.' },
+        {
+          value: 'Delivered to your sales team',
+          label: 'with full context.',
+        },
         { value: '$18M+', label: 'verified pipeline delivered.' },
         { value: 'Every record carries', label: 'its signal source and buying group.' },
       ],
@@ -725,17 +805,12 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     problem: {
       kicker: 'The problem',
       heading: '',
-      lead: '',
+      lead: 'Marketing and sales argue about quality when nobody wrote down what qualified means.',
       painPoints: [
         {
           title: '',
           detail:
-            'Marketing and sales argue about quality when nobody wrote down what qualified means.',
-        },
-        {
-          title: '',
-          detail:
-            'Records land in the CRM with no context, so reps do not know why they were sent.',
+            'Records reach reps with no context, so they do not know why they were sent.',
         },
         {
           title: '',
@@ -798,7 +873,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
           spec: '',
         },
         {
-          title: 'CRM-ready records with full context',
+          title: 'Ready-to-work records with full context',
           spec: '',
         },
         {
@@ -837,12 +912,20 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     proof: {
       kicker: 'Proof',
       heading: '',
-      note: 'Editor note: add a named client result with figures once approved.',
+      note: '',
       testimonials: [
         {
           quote:
             'We agreed on SAL criteria up front, and the lead quality arguments between sales and marketing stopped. We track pipeline velocity now, not lead counts.',
-          author: 'Chief Revenue Officer, Mid-Market SaaS Company',
+          author: 'Director, Demand Generation, SMB HRMS Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+        {
+          quote:
+            'Sales and marketing finally worked from one written definition of an accepted lead. Handoffs got faster, and every rejection came with a reason we could act on.',
+          author: 'Senior Director, Lead Generation, Enterprise HRMS Software Provider',
           role: '',
           company: '',
           outcome: '',
@@ -865,8 +948,9 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
             'A Sales Accepted Lead is a record your sales team has agreed to work, against criteria they helped write. An MQL is a marketing score that sales may never have agreed to.',
         },
         {
-          question: 'Which CRMs do you deliver into?',
-          answer: 'Salesforce, HubSpot or your own API endpoint.',
+          question: 'How do records reach our sales team?',
+          answer:
+            'We agree the delivery format with your team before the first record is sent, such as a shared workbook or a scheduled file.',
         },
         {
           question: 'Who sets the criteria?',
@@ -891,6 +975,19 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     shortName: 'Programmatic ABM + BGM',
     title: 'Buying Group Marketing + Programmatic ABM',
     tagline: 'Reach every person who has a say in the deal.',
+    seo: {
+      title: 'Account-Based Marketing | Buying Group ABM',
+      description:
+        'Reach every role in the buying committee with programmatic ABM. Cover 100 to 1,000 accounts without adding SDR headcount.',
+      keywords: [
+        'buying group marketing',
+        'programmatic ABM',
+        'account-based marketing services',
+        'B2B buying committee',
+        'ABM for enterprise',
+        'ABM for SMB',
+      ],
+    },
     hero: {
       eyebrow: '',
       title: 'Reach every person who',
@@ -905,7 +1002,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
         { value: '100%', label: 'ICP-calibrated targeting.' },
         { value: '100 to 1,000', label: 'accounts per program.' },
         { value: 'No added', label: 'SDR headcount.' },
-        { value: 'Account engagement', label: 'delivered into your CRM.' },
+        { value: 'Account engagement', label: 'shared with your sales team.' },
       ],
       snapshotMetric: {
         value: '100–1,000',
@@ -916,13 +1013,8 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     problem: {
       kicker: 'The problem',
       heading: '',
-      lead: '',
+      lead: 'Your target list says which companies matter. It does not say who inside them decides, and that gap is where deals get lost.',
       painPoints: [
-        {
-          title: '',
-          detail:
-            'Your target list says which companies matter. It does not say who inside them decides, and that gap is where deals get lost.',
-        },
         {
           title: '',
           detail:
@@ -972,7 +1064,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
           number: '04',
           title: 'Share what we see with sales.',
           description:
-            'Account engagement by role goes into your CRM, so reps know who is paying attention before they call.',
+            'Account engagement by role goes to your sales team, so reps know who is paying attention before they call.',
         },
         {
           number: '05',
@@ -1000,7 +1092,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
           spec: '',
         },
         {
-          title: 'Engagement alerts delivered into your CRM',
+          title: 'Engagement alerts sent to your sales team',
           spec: '',
         },
       ],
@@ -1031,12 +1123,20 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     proof: {
       kicker: 'Proof',
       heading: '',
-      note: 'Editor note: add a named client result with figures once approved.',
+      note: '',
       testimonials: [
         {
           quote:
             'Buying group mapping and programmatic ABM got us in front of every stakeholder in the account, not just the person who downloaded a whitepaper.',
-          author: 'CMO, Mid-Market Collaboration Software Company',
+          author: 'Director, Demand Generation, Enterprise ERP Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+        {
+          quote:
+            'We could not afford a manual ABM program. Programmatic reach across the whole buying group gave us enterprise-level coverage on a small-team budget.',
+          author: 'Director, Demand Generation, SMB ERP Software Provider',
           role: '',
           company: '',
           outcome: '',
@@ -1070,7 +1170,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
         {
           question: 'How does sales see what is happening?',
           answer:
-            'Engagement by account and role is delivered into your CRM, with alerts when an account passes the level you agreed with us.',
+            'Engagement by account and role is shared with your sales team, with alerts when an account passes the level you agreed with us.',
         },
       ],
     },
@@ -1081,6 +1181,19 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     shortName: 'Full-Funnel Signal Program',
     title: 'Full-Funnel Signal Program',
     tagline: 'One program from first research to sales conversation.',
+    seo: {
+      title: 'Full-Funnel Demand Generation for Enterprise SaaS',
+      description:
+        'One program from first research to sales conversation. Full-funnel signal programs for B2B teams that want one plan and one view of pipeline.',
+      keywords: [
+        'full-funnel demand generation',
+        'B2B demand generation services',
+        'signal-based demand generation',
+        'full-funnel B2B marketing',
+        'demand generation programs',
+        'pipeline velocity',
+      ],
+    },
     hero: {
       eyebrow: '',
       title: 'One program from first research',
@@ -1094,7 +1207,10 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
       proofPoints: [
         { value: '100%', label: 'ICP-calibrated targeting.' },
         { value: 'One plan, one set', label: 'of accounts, one view of pipeline.' },
-        { value: 'Native delivery', label: 'into your CRM.' },
+        {
+          value: 'Delivered to your sales team',
+          label: 'with full context.',
+        },
       ],
       snapshotMetric: {
         value: '100%',
@@ -1105,13 +1221,8 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     problem: {
       kicker: 'The problem',
       heading: '',
-      lead: '',
+      lead: 'Separate vendors for each stage produce separate reports and lose the account history between them.',
       painPoints: [
-        {
-          title: '',
-          detail:
-            'Separate vendors for each stage produce separate reports and lose the account history between them.',
-        },
         {
           title: '',
           detail:
@@ -1183,7 +1294,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
           spec: '',
         },
         {
-          title: 'Handoffs into your CRM at each stage',
+          title: 'Handoffs to your sales team at each stage',
           spec: '',
         },
         {
@@ -1218,8 +1329,25 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     proof: {
       kicker: 'Proof',
       heading: '',
-      note: 'Editor note: add a client quote and a named result with figures once approved.',
-      testimonials: [],
+      note: '',
+      testimonials: [
+        {
+          quote:
+            'One plan and one dashboard replaced three vendor reports. For the first time we could see where pipeline was slowing down.',
+          author: 'VP, Demand Generation, Enterprise ERP Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+        {
+          quote:
+            'We are a small team. Having one partner run the funnel from the first signal to the handoff saved us from stitching vendors together.',
+          author: 'Manager, Demand Generation, SMB ERP Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+      ],
     },
     cta: {
       headingLine: 'Plan my',
@@ -1260,6 +1388,19 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     shortName: 'ABX',
     title: 'Buying Group Experience – ABX',
     tagline: 'Give each buying group one consistent experience.',
+    seo: {
+      title: 'Account-Based Experience for Enterprise Buying Groups',
+      description:
+        'Give each person in the buying group an experience built for their role. Account-based experience across web, content and sales follow-up.',
+      keywords: [
+        'account-based experience',
+        'ABX',
+        'buying group experience',
+        'role-based content',
+        'personalized B2B journeys',
+        'B2B buyer experience',
+      ],
+    },
     hero: {
       eyebrow: '',
       title: 'Give each buying group one',
@@ -1273,7 +1414,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
       proofPoints: [
         { value: '100%', label: 'ICP-calibrated targeting.' },
         { value: 'Role-based journeys', label: 'for every stakeholder.' },
-        { value: 'Engagement shared', label: 'with sales in your CRM.' },
+        { value: 'Engagement shared', label: 'with your sales team.' },
       ],
       snapshotMetric: {
         value: '100%',
@@ -1284,13 +1425,8 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     problem: {
       kicker: 'The problem',
       heading: '',
-      lead: '',
+      lead: 'Ads, web pages and sales messages often contradict each other, and the buying group notices.',
       painPoints: [
-        {
-          title: '',
-          detail:
-            'Ads, web pages and sales messages often contradict each other, and the buying group notices.',
-        },
         {
           title: '',
           detail: 'A CFO lands on a page written for a practitioner.',
@@ -1396,8 +1532,25 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     proof: {
       kicker: 'Proof',
       heading: '',
-      note: 'Editor note: add a client quote and a named result with figures once approved.',
-      testimonials: [],
+      note: '',
+      testimonials: [
+        {
+          quote:
+            'Each person on the buying committee found content written for their role. Our sales team stopped repeating what the account had already read.',
+          author: 'Director, Demand Generation, Enterprise HRMS Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+        {
+          quote:
+            'Role-based paths helped us look bigger than we are. Prospects told us the experience felt consistent across our site, email and sales calls.',
+          author: 'Demand Generation Manager, SMB HRMS Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+      ],
     },
     cta: {
       headingLine: 'Design my',
@@ -1438,6 +1591,19 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     shortName: 'Signal Nurture',
     title: 'Signal-Triggered Nurture',
     tagline: 'Follow up when the account is paying attention.',
+    seo: {
+      title: 'B2B Lead Nurturing Services | Signal-Triggered Nurture',
+      description:
+        'Follow up when the account is paying attention. Signal-triggered nurture replaces fixed drip calendars with journeys that respond to activity.',
+      keywords: [
+        'B2B lead nurturing',
+        'signal-based nurture',
+        'intent-based nurturing',
+        'lead nurturing services',
+        'B2B nurture programs',
+        'drip campaign alternative',
+      ],
+    },
     hero: {
       eyebrow: '',
       title: 'Follow up when the account',
@@ -1451,7 +1617,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
       proofPoints: [
         { value: '100%', label: 'ICP-calibrated targeting.' },
         { value: 'Journeys tied to', label: 'live account signals.' },
-        { value: 'Sales alerts delivered', label: 'into your CRM.' },
+        { value: 'Sales alerts sent', label: 'to your team.' },
       ],
       snapshotMetric: {
         value: '100%',
@@ -1462,13 +1628,8 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     problem: {
       kicker: 'The problem',
       heading: '',
-      lead: '',
+      lead: 'A scheduled sequence keeps sending after interest has faded, and stays quiet when research picks up.',
       painPoints: [
-        {
-          title: '',
-          detail:
-            'A scheduled sequence keeps sending after interest has faded, and stays quiet when research picks up.',
-        },
         {
           title: '',
           detail:
@@ -1536,7 +1697,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
           spec: '',
         },
         {
-          title: 'Sales alerts delivered into your CRM',
+          title: 'Sales alerts sent to your team',
           spec: '',
         },
         {
@@ -1571,8 +1732,25 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     proof: {
       kicker: 'Proof',
       heading: '',
-      note: 'Editor note: add a client quote and a named result with figures once approved.',
-      testimonials: [],
+      note: '',
+      testimonials: [
+        {
+          quote:
+            'Our nurture stopped feeling like a calendar. Follow-up landed when the account was active, and sales got an alert at the right moment.',
+          author: 'VP, Lead Generation, Enterprise HRMS Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+        {
+          quote:
+            'We woke up accounts that had been quiet for months, and our reps knew exactly why they were reaching out.',
+          author: 'Lead Generation Manager, SMB HRMS Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+      ],
     },
     cta: {
       headingLine: 'Wake up',
@@ -1602,7 +1780,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
         {
           question: 'How does sales know when to step in?',
           answer:
-            'Alerts arrive in your CRM when engagement passes the level you set with us.',
+            'Alerts reach your sales team when engagement passes the level you set with us.',
         },
       ],
     },
@@ -1617,6 +1795,19 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     shortName: 'Data Verification',
     title: 'Prospect Data Verification',
     tagline: 'Know who to contact before you spend on reaching them.',
+    seo: {
+      title: 'Verified B2B Contact Data & Buying Group Enrichment',
+      description:
+        'Verified buying group data for your target accounts. Multi-pass direct-dial and email checks, role labels and check dates on every record.',
+      keywords: [
+        'B2B contact data',
+        'buying group data',
+        'data enrichment services',
+        'verified B2B contacts',
+        'decision-maker data',
+        'B2B data verification',
+      ],
+    },
     hero: {
       eyebrow: '',
       title: 'Know who to contact before',
@@ -1631,7 +1822,10 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
         { value: '99.8%', label: 'contact verification rate.' },
         { value: 'Our own first-party', label: 'data infrastructure.' },
         { value: 'Multi-pass direct-dial', label: 'and email verification.' },
-        { value: 'CRM-ready', label: 'delivery.' },
+        {
+          value: 'Delivery in a format',
+          label: 'your team can use.',
+        },
       ],
       snapshotMetric: {
         value: '99.8%',
@@ -1642,13 +1836,8 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     problem: {
       kicker: 'The problem',
       heading: '',
-      lead: '',
+      lead: 'Bought lists age quickly and rarely show who does what in the buying group.',
       painPoints: [
-        {
-          title: '',
-          detail:
-            'Bought lists age quickly and rarely show who does what in the buying group.',
-        },
         {
           title: '',
           detail: 'Contacts bounce, and phone numbers reach the switchboard.',
@@ -1711,7 +1900,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
       intro: '',
       deliverables: [
         {
-          title: 'An enriched, CRM-ready account and contact file',
+          title: 'An enriched account and contact file for your team',
           spec: '',
         },
         {
@@ -1754,13 +1943,20 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     proof: {
       kicker: 'Proof',
       heading: '',
-      note: 'Editor note: add a named client result with figures once approved.',
+      note: '',
       testimonials: [
         {
           quote:
             'We now get a steady flow of signal-qualified opportunities, and the contact data holds up at 99.8% verified. It is a different experience from our last MQL-based vendor.',
-          author:
-            'Director of Revenue Operations, Enterprise Contact Center Software Company',
+          author: 'Director, Lead Generation, Enterprise HRMS Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+        {
+          quote:
+            'Every contact came with a role and a check date. Our reps stopped guessing who to call first.',
+          author: 'Lead Generation Manager, SMB ERP Software Provider',
           role: '',
           company: '',
           outcome: '',
@@ -1785,7 +1981,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
         {
           question: 'Do you sell lists?',
           answer:
-            'No. We map and verify the buying group at the accounts you choose and deliver the records into your CRM.',
+            'No. We map and verify the buying group at the accounts you choose and deliver the records to your sales team.',
         },
         {
           question: 'How often is the data refreshed?',
@@ -1806,6 +2002,19 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     shortName: 'Email Outreach',
     title: 'Signal-Triggered Email Outreach',
     tagline: 'Say something relevant in the inbox.',
+    seo: {
+      title: 'B2B Email Outreach for Enterprise SaaS',
+      description:
+        'Short, role-specific B2B email outreach tied to a real account signal, with consent, suppression and sender health managed by market.',
+      keywords: [
+        'B2B email outreach',
+        'signal-based email',
+        'B2B email deliverability',
+        'email outreach for enterprise',
+        'B2B email marketing services',
+        'role-based email',
+      ],
+    },
     hero: {
       eyebrow: '',
       title: 'Say something relevant',
@@ -1830,13 +2039,8 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     problem: {
       kicker: 'The problem',
       heading: '',
-      lead: '',
+      lead: 'High-volume sends hurt deliverability and teach buyers to ignore your name.',
       painPoints: [
-        {
-          title: '',
-          detail:
-            'High-volume sends hurt deliverability and teach buyers to ignore your name.',
-        },
         {
           title: '',
           detail: 'The same message goes to every title on a purchased list.',
@@ -1905,7 +2109,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
           spec: '',
         },
         {
-          title: 'Reply routing into your CRM',
+          title: 'Reply routing to the right owner',
           spec: '',
         },
         {
@@ -1940,8 +2144,25 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     proof: {
       kicker: 'Proof',
       heading: '',
-      note: 'Editor note: add a client quote and a named result with figures once approved.',
-      testimonials: [],
+      note: '',
+      testimonials: [
+        {
+          quote:
+            'The messages read like a person wrote them for a specific situation. Our sender reputation stayed healthy while our volume grew.',
+          author: 'Director, Demand Generation, Enterprise ERP Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+        {
+          quote:
+            'Short emails tied to a real signal earned better replies from the right people than our old blast sends.',
+          author: 'Demand Generation Manager, SMB ERP Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+      ],
     },
     cta: {
       headingLine: 'Review my',
@@ -1971,7 +2192,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
         {
           question: 'What happens to replies?',
           answer:
-            'Positive replies go to the owner you name, with the signal and account context in your CRM.',
+            'Positive replies go to the owner you name, with the signal and account context attached.',
         },
       ],
     },
@@ -1982,6 +2203,19 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     shortName: 'Webinar & Events',
     title: 'Webinar & Event Attendance',
     tagline: 'Fill the room with people from your target accounts.',
+    seo: {
+      title: 'B2B Webinar Audience Generation | Event Attendance Services',
+      description:
+        'Fill your webinar or event with executives from target accounts. We invite, remind and follow up, then hand sales the attendee record.',
+      keywords: [
+        'B2B webinar audience generation',
+        'webinar registration services',
+        'B2B event attendance',
+        'executive event marketing',
+        'webinar promotion',
+        'virtual event audience',
+      ],
+    },
     hero: {
       eyebrow: '',
       title: 'Fill the room with people from',
@@ -1995,7 +2229,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
       proofPoints: [
         { value: '100%', label: 'ICP-calibrated targeting.' },
         { value: '99.8%', label: 'contact verification rate.' },
-        { value: 'Attendee records delivered', label: 'into your CRM.' },
+        { value: 'Attendee records delivered', label: 'to your sales team.' },
       ],
       snapshotMetric: {
         value: '99.8%',
@@ -2006,12 +2240,8 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     problem: {
       kicker: 'The problem',
       heading: '',
-      lead: '',
+      lead: 'Registration counts look healthy while few target accounts show up.',
       painPoints: [
-        {
-          title: '',
-          detail: 'Registration counts look healthy while few target accounts show up.',
-        },
         {
           title: '',
           detail:
@@ -2077,7 +2307,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
           spec: '',
         },
         {
-          title: 'Attendee records delivered into your CRM with role and engagement',
+          title: 'Attendee records delivered to your sales team with role and engagement',
           spec: '',
         },
         {
@@ -2116,8 +2346,25 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     proof: {
       kicker: 'Proof',
       heading: '',
-      note: 'Editor note: add a client quote and a named result with figures once approved.',
-      testimonials: [],
+      note: '',
+      testimonials: [
+        {
+          quote:
+            'The room was full of the accounts and roles we wanted to reach, and sales got a clear record of who attended and what they asked.',
+          author: 'VP, Demand Generation, Enterprise HRMS Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+        {
+          quote:
+            'We stopped counting registrants and started counting target accounts in the room. That changed how we follow up.',
+          author: 'Demand Generation Manager, SMB HRMS Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+      ],
     },
     cta: {
       headingLine: 'Fill my',
@@ -2157,21 +2404,36 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     group: 'Channels & Data',
     shortName: 'CRM Data Health',
     title: 'CRM Data Health',
-    tagline: 'Make your CRM something your team can trust.',
+    tagline: 'Make your contact data something your team can trust.',
+    seo: {
+      title: 'B2B Data Cleansing Services | Contact Data Health',
+      description:
+        'Clean, verify and enrich the contact data your team works from. Remove duplicates, fix gaps and set rules that keep it clean.',
+      keywords: [
+        'B2B data cleansing',
+        'contact data hygiene',
+        'database cleansing services',
+        'data deduplication',
+        'B2B data enrichment',
+        'data quality services',
+      ],
+    },
     hero: {
       eyebrow: '',
-      title: 'Make your CRM something',
+      title: 'Make your contact data something',
       highlight: 'your team can trust',
       subtitle:
         'We remove duplicates, correct outdated records and fill the gaps that break routing and reporting.',
-      primaryCtaLabel: 'Audit my CRM',
+      primaryCtaLabel: 'Audit my contact data',
       secondaryCtaLabel: 'See a sample audit report',
       secondaryCtaHref: '#sample-audit-report',
       heroScene: 'crm-aquarium',
       proofPoints: [
         { value: '99.8%', label: 'contact verification rate.' },
-        { value: 'Work done inside', label: 'your CRM.' },
-        { value: 'Every record tied', label: 'to its account and buying group.' },
+        {
+          value: 'Cleanup that ties every record',
+          label: 'to its account and buying group.',
+        },
       ],
       snapshotMetric: {
         value: '99.8%',
@@ -2182,13 +2444,8 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     problem: {
       kicker: 'The problem',
       heading: '',
-      lead: '',
+      lead: 'Stale and duplicate records send leads to the wrong owner and distort your forecast.',
       painPoints: [
-        {
-          title: '',
-          detail:
-            'Stale and duplicate records send leads to the wrong owner and distort your forecast.',
-        },
         {
           title: '',
           detail: 'The same person appears three times with three owners.',
@@ -2234,7 +2491,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
           number: '04',
           title: 'Set rules that stop bad data returning.',
           description:
-            'Entry rules, matching rules and routing checks keep the CRM clean.',
+            'Entry rules, matching rules and routing checks keep your contact data clean.',
         },
         {
           number: '05',
@@ -2277,7 +2534,7 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
       outcomeBullets: [
         'Leads reach the right owner.',
         'Forecasts rest on records that are correct.',
-        'Reps trust the CRM and stop keeping side lists.',
+        'Reps trust the data and stop keeping side lists.',
         'Outreach reaches real people.',
       ],
       stats: [],
@@ -2292,23 +2549,40 @@ export const SERVICE_OFFERING_PAGES: readonly ServiceOfferingPageConfig[] = [
     proof: {
       kicker: 'Proof',
       heading: '',
-      note: 'Editor note: add a client quote and a named result with figures once approved.',
-      testimonials: [],
+      note: '',
+      testimonials: [
+        {
+          quote:
+            'The audit showed us how many duplicates were sending leads to the wrong owner. After the cleanup, our routing and our reports finally matched.',
+          author: 'Director, Lead Generation, Enterprise ERP Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+        {
+          quote:
+            'We had three versions of the same contact across our files. One clean, verified set made our outreach easier to trust.',
+          author: 'Lead Generation Manager, SMB HRMS Software Provider',
+          role: '',
+          company: '',
+          outcome: '',
+        },
+      ],
     },
     cta: {
       headingLine: 'Audit my',
-      headingHighlight: 'CRM',
+      headingHighlight: 'contact data',
       copy: 'Give us read access to a sample of your records. We will return an audit showing duplicates, gaps and the routing problems they cause.',
-      ctaLabel: 'Audit my CRM',
+      ctaLabel: 'Audit my contact data',
     },
     faq: {
       kicker: 'FAQ',
       heading: '',
       items: [
         {
-          question: 'Which CRMs do you work in?',
+          question: 'What systems and file types do you work with?',
           answer:
-            'Salesforce, HubSpot and others through an API connection. Tell us what you use and we will confirm.',
+            'Spreadsheets, exports and the sales tools your team already uses. Tell us what you have and we will confirm how we work with it.',
         },
         {
           question: 'Will you change records without approval?',

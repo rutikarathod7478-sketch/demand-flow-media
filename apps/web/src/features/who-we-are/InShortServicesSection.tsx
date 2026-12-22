@@ -3,7 +3,7 @@
 import { MotionConfig, motion } from 'motion/react';
 import Link from 'next/link';
 import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
-import { IN_SHORT_SERVICES } from './whoWeAre.data';
+import { HOW_WE_WORK_WITH_CLIENTS } from './whoWeAre.data';
 import styles from './InShortServicesSection.module.css';
 
 export function InShortServicesSection() {
@@ -18,14 +18,10 @@ export function InShortServicesSection() {
         <div className={styles.inner}>
           <div className={styles.headerRow}>
             <div className={styles.headerText}>
-              <p className={styles.kicker}>In Short Services</p>
+              <p className={styles.kicker}>How we work with clients</p>
               <h2 id="in-short-services-heading" className={styles.heading}>
-                Six Ways We Build Signal-Qualified Pipeline
+                How we work with clients
               </h2>
-              <p className={styles.subtitle}>
-                Every core DemandFlow Media program operates on one unified buying-signal
-                and verified buying-group foundation.
-              </p>
             </div>
 
             <Link href="/services" className={styles.exploreLink}>
@@ -49,7 +45,7 @@ export function InShortServicesSection() {
           </div>
 
           <div className={styles.grid}>
-            {IN_SHORT_SERVICES.map((service, idx) => (
+            {HOW_WE_WORK_WITH_CLIENTS.map((service, idx) => (
               <motion.article
                 key={service.code}
                 className={styles.serviceCard}
@@ -60,10 +56,7 @@ export function InShortServicesSection() {
               >
                 <span className={styles.serviceCode}>{service.code}</span>
                 <h3 className={styles.serviceTitle}>{service.title}</h3>
-                <p className={styles.serviceSummary}>{service.summary}</p>
-                <Link href={`/services#${service.anchor}`} className={styles.serviceLink}>
-                  Learn more &rarr;
-                </Link>
+                <p className={styles.serviceSummary}>{service.copy}</p>
               </motion.article>
             ))}
           </div>

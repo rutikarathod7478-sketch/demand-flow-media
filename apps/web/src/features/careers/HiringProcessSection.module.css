@@ -127,3 +127,15 @@
   line-height: var(--df-leading-normal);
   color: var(--df-text-secondary);
 }
+
+.editorNote {
+  margin: calc(-1 * var(--df-space-4)) 0 var(--df-space-6);
+  max-width: 46rem;
+  padding: var(--df-space-3) var(--df-space-4);
+  border-radius: var(--df-radius-md);
+  border: 1px dashed var(--df-border-default, #bfd6f0);
+  background: rgba(244, 249, 255, 0.8);
+  font-size: var(--df-text-xs, 0.8rem);
+  line-height: var(--df-leading-normal);
+  color: var(--df-text-secondary);
+}

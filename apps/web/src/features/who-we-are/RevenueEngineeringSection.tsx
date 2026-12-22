@@ -2,7 +2,7 @@
 
 import { MotionConfig, motion } from 'motion/react';
 import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
-import { REVENUE_ENGINEERING_CAPABILITIES } from './whoWeAre.data';
+import { WHAT_WE_DO_AREAS } from './whoWeAre.data';
 import styles from './RevenueEngineeringSection.module.css';
 
 export function RevenueEngineeringSection() {
@@ -16,19 +16,18 @@ export function RevenueEngineeringSection() {
         <HomeIqaSectionBackdrop variant="waveA" flipX testId="who-iqa-backdrop-rev" />
         <div className={styles.inner}>
           <div className={styles.header}>
-            <p className={styles.kicker}>Our Revenue Engineering Capabilities</p>
+            <p className={styles.kicker}>What we do</p>
             <h2 id="revenue-engineering-heading" className={styles.heading}>
-              First-Party Data &amp; Signal Infrastructure Built for Enterprise Scale
+              What we do
             </h2>
             <p className={styles.subtitle}>
-              Behind every campaign is our technical delivery layer — combining intent
-              scoring, multi-pass contact verification, programmatic ABM activation, and
-              zero-drop CRM routing.
+              We organize our work in three groups, so you can start where your gap is
+              biggest.
             </p>
           </div>
 
           <div className={styles.grid}>
-            {REVENUE_ENGINEERING_CAPABILITIES.map((item, idx) => (
+            {WHAT_WE_DO_AREAS.map((item, idx) => (
               <motion.article
                 key={item.code}
                 className={styles.card}

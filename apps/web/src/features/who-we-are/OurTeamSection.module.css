@@ -165,3 +165,49 @@
     transition: none;
   }
 }
+
+.notesRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--df-space-5);
+  margin-top: var(--df-space-8);
+}
+
+@media (min-width: 768px) {
+  .notesRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.noteCard {
+  padding: var(--df-space-6);
+  border-radius: var(--df-radius-lg);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--df-border-subtle);
+  box-shadow: var(--df-shadow-sm);
+}
+
+.noteTitle {
+  margin: 0 0 var(--df-space-2);
+  font-family: var(--df-font-display);
+  font-size: var(--df-text-base);
+  font-weight: var(--df-weight-bold);
+  color: var(--df-brand-navy);
+}
+
+.noteCopy {
+  margin: 0;
+  font-size: var(--df-text-sm);
+  line-height: var(--df-leading-relaxed);
+  color: var(--df-text-secondary);
+}
+
+.noteCopy a {
+  color: var(--df-brand-blue);
+  font-weight: var(--df-weight-semibold);
+  text-decoration: none;
+}
+
+.noteCopy a:hover {
+  text-decoration: underline;
+}

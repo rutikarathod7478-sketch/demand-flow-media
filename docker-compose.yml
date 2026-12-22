@@ -45,7 +45,12 @@ services:
       DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD:-change_me_migrator_dev_only}
       DB_APP_USER: ${DB_APP_USER:-demandflow_app}
       DB_APP_PASSWORD: ${DB_APP_PASSWORD:-change_me_app_dev_only}
-    command: ['npx', 'tsx', 'apps/api/src/database/migrator.ts', 'up']
+    command:
+      [
+        'sh',
+        '-c',
+        'npx tsx apps/api/src/database/migrator.ts up && npx tsx apps/api/src/database/migrator.ts seed',
+      ]
     depends_on:
       postgres:
         condition: service_healthy

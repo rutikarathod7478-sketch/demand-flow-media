@@ -23,52 +23,6 @@
   object-position: center center;
 }
 
-/* Desktop centered focal frame keeping the entire 3D sphere, pedestal, and orbs 100% uncropped */
-.focalFrameDesktop {
-  display: none;
-  position: relative;
-  width: min(1360px, 100%);
-  height: 100%;
-  margin: 0 auto;
-  padding-right: clamp(0.5rem, 2vw, 1.75rem);
-}
-
-@media (min-width: 960px) {
-  .focalFrameDesktop {
-    display: block;
-  }
-}
-
-.sceneCanvasWrap {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transform: perspective(1300px)
-    rotateY(calc(var(--df-prob-mx, 0) * 2deg))
-    rotateX(calc(var(--df-prob-my, 0) * -1.6deg))
-    translate3d(
-      calc(var(--df-prob-mx, 0) * -8px),
-      calc(var(--df-prob-p, 0) * 10px + var(--df-prob-my, 0) * -6px),
-      0
-    );
-  transition: transform 250ms ease-out;
-  animation: dfIqaProbSceneBreath 9s ease-in-out infinite;
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent 0%, #000 24%, #000 96%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, transparent 0%, #000 24%, #000 96%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
-  mask-composite: intersect;
-}
-
-.visualImgDesktop {
-  object-fit: contain;
-  object-position: right center;
-}
-
 /* Soft left-side atmospheric veil keeping Problem copy and X badges crisp */
 .leftContrastVeil {
   position: absolute;
@@ -95,16 +49,6 @@
   animation: dfIqaProbSheenPulse 6.4s ease-in-out infinite;
 }
 
-@keyframes dfIqaProbSceneBreath {
-  0%,
-  100% {
-    margin-top: 0;
-  }
-  50% {
-    margin-top: -5px;
-  }
-}
-
 @keyframes dfIqaProbSheenPulse {
   0%,
   100% {
@@ -119,7 +63,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bgWaveLayer,
-  .sceneCanvasWrap,
   .studioLightSheen {
     transform: none;
     transition: none;

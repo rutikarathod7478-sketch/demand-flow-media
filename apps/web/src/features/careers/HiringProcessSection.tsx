@@ -8,21 +8,22 @@ export function HiringProcessSection() {
   return (
     <MotionConfig reducedMotion="user">
       <section
+        id="how-we-hire"
         className={styles.processSection}
         aria-labelledby="hiring-process-heading"
         data-testid="hiring-process-section"
       >
         <div className={styles.inner}>
           <div className={styles.header}>
-            <p className={styles.kicker}>Hiring Process</p>
+            <p className={styles.kicker}>How we hire</p>
             <h2 id="hiring-process-heading" className={styles.heading}>
-              A Transparent Six-Step Candidate Journey
+              How we hire
             </h2>
-            <p className={styles.subtitle}>
-              We keep evaluation structured, respectful of candidate time, and focused on
-              mutual fit across every stage.
-            </p>
           </div>
+
+          <p className={styles.editorNote}>
+            Editor note: confirm these steps with HR before publishing.
+          </p>
 
           <ol className={styles.timelineGrid}>
             {HIRING_PROCESS_STAGES.map((stage, idx) => (

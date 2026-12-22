@@ -1,12 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { ApplicationFormSection } from './ApplicationFormSection';
 import { CareersFaqSection } from './CareersFaqSection';
+import { CareersFinalCtaSection } from './CareersFinalCtaSection';
 import { CareersHeroSection } from './CareersHeroSection';
-import { LifeAtDemandFlowSection } from './LifeAtDemandFlowSection';
+import { HiringProcessSection } from './HiringProcessSection';
+import { JobCategoriesSection } from './JobCategoriesSection';
 import { OpenPositionsSection } from './OpenPositionsSection';
+import { WhatWeLookForSection } from './WhatWeLookForSection';
 import { WhyWorkWithUsSection } from './WhyWorkWithUsSection';
-import type { CareerDepartment, JobOpening } from './careers.data';
 
 function scrollToElement(id: string) {
   if (typeof document === 'undefined') return;
@@ -17,37 +19,17 @@ function scrollToElement(id: string) {
 }
 
 export function CareersExperience() {
-  const [selectedDepartment, setSelectedDepartment] = useState<'All' | CareerDepartment>(
-    'All',
-  );
-  const [appliedPosition, setAppliedPosition] = useState('');
-  const [appliedDepartment, setAppliedDepartment] = useState('');
-  const [isApplicationOpen, setIsApplicationOpen] = useState(false);
-
-  const handleApplyForPosition = (job: JobOpening) => {
-    setAppliedPosition(job.title);
-    setAppliedDepartment(job.department);
-    setIsApplicationOpen(true);
-    setTimeout(() => scrollToElement('application-form'), 40);
-  };
-
   return (
     <>
-      <CareersHeroSection
-        onExploreOpportunities={() => scrollToElement('open-positions')}
-      />
-      <OpenPositionsSection
-        selectedDepartment={selectedDepartment}
-        onDepartmentChange={setSelectedDepartment}
-        selectedPosition={appliedPosition}
-        appliedDepartment={appliedDepartment}
-        isApplicationOpen={isApplicationOpen}
-        onApplyForPosition={handleApplyForPosition}
-        onCloseApplication={() => setIsApplicationOpen(false)}
-      />
-      <LifeAtDemandFlowSection />
+      <CareersHeroSection onSeeHowWeWork={() => scrollToElement('how-we-hire')} />
       <WhyWorkWithUsSection />
-      <CareersFaqSection onApplyClick={() => scrollToElement('open-positions')} />
+      <JobCategoriesSection />
+      <OpenPositionsSection />
+      <ApplicationFormSection selectedPosition="" selectedDepartment="" />
+      <HiringProcessSection />
+      <WhatWeLookForSection />
+      <CareersFinalCtaSection />
+      <CareersFaqSection />
     </>
   );
 }

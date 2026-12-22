@@ -39,7 +39,7 @@ describe('Contact Enquiries API (/api/v1/contact)', () => {
           reference_code: 'DF-ENQ-20261209-123ABC',
           full_name: 'Rohan Sharma',
           company_name: 'Enterprise Cloud Systems',
-          service_interested_in: 'Account-Based Marketing',
+          service_interested_in: 'Buying Group Marketing + Programmatic ABM',
           created_at: new Date('2026-12-09T14:00:00.000Z'),
         },
       ],
@@ -53,7 +53,7 @@ describe('Contact Enquiries API (/api/v1/contact)', () => {
       phone: '+1 (555) 234-5678',
       jobTitle: 'VP of Marketing',
       industry: 'B2B SaaS',
-      serviceInterestedIn: 'Account-Based Marketing',
+      serviceInterestedIn: 'Buying Group Marketing + Programmatic ABM',
       estimatedRequirement: 'Q1 ABM campaign for 200 enterprise target accounts',
       message:
         'Looking to launch multi-channel ABM and demand generation across North America.',
@@ -94,7 +94,7 @@ describe('Contact Enquiries API (/api/v1/contact)', () => {
       phone: '+1 (555) 234-5678',
       jobTitle: 'VP of Marketing',
       industry: 'B2B SaaS',
-      serviceInterestedIn: 'Demand Generation',
+      serviceInterestedIn: 'Full-Funnel Signal Programs',
       message:
         'Interested in scaling B2B demand generation pipeline across target markets.',
     });

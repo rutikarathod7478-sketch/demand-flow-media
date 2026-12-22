@@ -100,6 +100,60 @@
   font-weight: var(--df-weight-medium);
 }
 
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.82rem 1.5rem;
+  border-radius: var(--df-radius-pill);
+  background: linear-gradient(135deg, var(--df-brand-blue), var(--df-brand-cyan));
+  color: var(--df-text-on-interactive);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(11, 99, 206, 0.22);
+  transition:
+    transform var(--df-duration-fast) var(--df-ease-standard),
+    box-shadow var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.primaryCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(11, 99, 206, 0.3);
+}
+
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.35rem;
+  border-radius: var(--df-radius-pill);
+  border: 1px solid rgba(11, 99, 206, 0.3);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--df-brand-blue);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--df-duration-fast) var(--df-ease-standard),
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.secondaryCta:hover {
+  background-color: var(--df-brand-blue);
+  border-color: var(--df-brand-blue);
+  color: #ffffff;
+}
+
 .visualCard {
   border-radius: var(--df-radius-lg);
   padding: var(--df-space-6);
@@ -117,5 +171,134 @@
 @media (prefers-reduced-motion: reduce) {
   .eyebrowDot {
     animation: none;
+  }
+}
+
+/* ---- Hero redesign additions ---- */
+.eyebrowDot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--df-brand-blue), var(--df-brand-cyan));
+  box-shadow: 0 0 0 0 rgba(11, 99, 206, 0.35);
+  animation: dfWhoEyebrowPulse 2.4s ease-out infinite;
+  vertical-align: middle;
+}
+
+@keyframes dfWhoEyebrowPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(11, 99, 206, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 0.55rem rgba(11, 99, 206, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(11, 99, 206, 0);
+  }
+}
+
+.headingAccent {
+  background: linear-gradient(120deg, #0b63ce 0%, #0ea5e9 60%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.statStrip {
+  margin: var(--df-space-2) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--df-space-4);
+  max-width: 40rem;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-top: var(--df-space-3);
+  border-top: 1px solid rgba(11, 99, 206, 0.18);
+}
+
+.statValue {
+  font-family: var(--df-font-display);
+  font-size: var(--df-text-lg);
+  font-weight: var(--df-weight-bold);
+  color: var(--df-brand-navy);
+}
+
+.statLabel {
+  margin: 0;
+  font-size: var(--df-text-xs);
+  line-height: var(--df-leading-normal);
+  color: var(--df-text-muted);
+}
+
+.visualWrap {
+  position: relative;
+}
+
+.visualCard {
+  position: relative;
+  border-radius: var(--df-radius-lg);
+  padding: var(--df-space-6);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 247, 255, 0.9) 100%);
+  border: 1px solid rgba(191, 214, 240, 0.9);
+  box-shadow:
+    0 24px 48px -20px rgba(8, 127, 229, 0.25),
+    0 6px 16px -6px rgba(6, 182, 212, 0.14),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+}
+
+.visualBadgeTop,
+.visualBadgeBottom {
+  position: absolute;
+  z-index: 2;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--df-radius-pill);
+  font-size: var(--df-text-xs);
+  font-weight: var(--df-weight-semibold);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.visualBadgeTop {
+  top: -0.85rem;
+  left: 1.5rem;
+  background: linear-gradient(135deg, var(--df-brand-blue), var(--df-brand-cyan));
+  color: #ffffff;
+  box-shadow: 0 10px 20px -8px rgba(11, 99, 206, 0.4);
+}
+
+.visualBadgeBottom {
+  bottom: -0.85rem;
+  right: 1.5rem;
+  border: 1px solid rgba(8, 127, 229, 0.3);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--df-brand-blue);
+}
+
+@media (max-width: 639px) {
+  .statStrip {
+    grid-template-columns: 1fr;
+    gap: var(--df-space-3);
+  }
+
+  .visualBadgeTop,
+  .visualBadgeBottom {
+    position: static;
+    display: inline-flex;
+    margin-top: var(--df-space-3);
+  }
+
+  .visualWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

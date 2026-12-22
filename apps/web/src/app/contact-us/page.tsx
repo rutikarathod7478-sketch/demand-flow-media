@@ -3,21 +3,45 @@ import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
 import { Footer } from '@/components/navigation/Footer';
 import { Navbar } from '@/components/navigation/Navbar';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { CONTACT_FAQ_ITEMS } from '@/features/contact/contact.data';
 import { ContactExperience } from '@/features/contact/ContactExperience';
 import { buildPageMetadata, getSiteUrl, SITE_NAME } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Us | Let's Start a Conversation",
+  title: 'Contact DemandFlow Media | Request a Signal Audit',
   description:
-    'Contact DemandFlow Media for a Signal Audit, Intent-Qualified Accounts (IQAs), Buying Group Marketing, programmatic ABM, PQL capture, and SAL pipeline delivery.',
+    'Talk to our sales team or request a Signal Audit. Find the right DemandFlow Media contact for sales, careers, privacy and legal questions.',
   path: '/contact-us',
   keywords: [
-    'Contact DemandFlow Media',
-    'Request Signal Audit',
-    'Buying Group Marketing Contact',
-    'B2B Signal-Qualified Pipeline',
+    'contact B2B demand generation company',
+    'request a signal audit',
+    'talk to B2B demand generation team',
+    'B2B demand generation quote',
   ],
 });
+
+const CONTACT_POINTS = [
+  {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: 'sales@demandflowmedia.com',
+  },
+  {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    email: 'info@demandflowmedia.com',
+  },
+  {
+    '@type': 'ContactPoint',
+    contactType: 'human resources',
+    email: 'hr@demandflowmedia.com',
+  },
+  {
+    '@type': 'ContactPoint',
+    contactType: 'privacy',
+    email: 'privacy@demandflowmedia.com',
+  },
+] as const;
 
 export default function ContactUsPage() {
   const siteUrl = getSiteUrl();
@@ -27,16 +51,53 @@ export default function ContactUsPage() {
       <JsonLd
         data={{
           '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: SITE_NAME,
+          url: siteUrl,
+          logo: `${siteUrl}/images/brand/demandflow-logo.svg`,
+          contactPoint: [...CONTACT_POINTS],
+        }}
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
           '@type': 'ContactPage',
           name: `Contact Us | ${SITE_NAME}`,
           url: `${siteUrl}/contact-us`,
           description:
-            'Connect with DemandFlow Media to submit B2B campaign enquiries or schedule a strategic demand generation consultation.',
+            'Talk to our sales team or request a Signal Audit. Find the right DemandFlow Media contact for sales, careers, privacy and legal questions.',
           mainEntity: {
             '@type': 'Organization',
             name: SITE_NAME,
-            logo: `${siteUrl}/images/brand/demandflow-logo.svg`,
+            url: siteUrl,
+            contactPoint: [...CONTACT_POINTS],
           },
+        }}
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Contact Us',
+              item: `${siteUrl}/contact-us`,
+            },
+          ],
+        }}
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: CONTACT_FAQ_ITEMS.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          })),
         }}
       />
       <Navbar />

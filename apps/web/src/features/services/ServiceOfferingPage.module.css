@@ -365,7 +365,9 @@
   isolation: isolate;
   overflow-x: clip;
   contain: layout style;
-  padding-block: clamp(3rem, 5.5vw, 4.75rem);
+  padding-block: var(--df-space-16);
+  background: #eaf3ff;
+  border-top: 1px solid var(--df-border-subtle);
   background: #e3ecfc;
   border-bottom: 1px solid rgba(14, 165, 233, 0.12);
 }
@@ -400,7 +402,9 @@
   isolation: isolate;
   overflow-x: clip;
   contain: layout style;
-  padding-block: clamp(3rem, 5.5vw, 4.75rem);
+  padding-block: var(--df-space-16);
+  background: #eaf3ff;
+  border-top: 1px solid var(--df-border-subtle);
   background: #eaf3ff;
   border-bottom: 1px solid rgba(14, 165, 233, 0.12);
 }
@@ -449,7 +453,9 @@
   isolation: isolate;
   overflow-x: clip;
   contain: layout style;
-  padding-block: clamp(3rem, 5.5vw, 4.75rem);
+  padding-block: var(--df-space-16);
+  background: #eaf3ff;
+  border-top: 1px solid var(--df-border-subtle);
   background: #e3ecfc;
   border-bottom: 1px solid rgba(14, 165, 233, 0.12);
 }
@@ -584,7 +590,9 @@
   isolation: isolate;
   overflow-x: clip;
   contain: layout style;
-  padding-block: clamp(3rem, 5.5vw, 4.75rem);
+  padding-block: var(--df-space-16);
+  background: #eaf3ff;
+  border-top: 1px solid var(--df-border-subtle);
   background: #eaf3ff;
   border-bottom: 1px solid rgba(14, 165, 233, 0.14);
 }
@@ -621,7 +629,9 @@
   isolation: isolate;
   overflow-x: clip;
   contain: layout style;
-  padding-block: clamp(3rem, 5.5vw, 4.75rem);
+  padding-block: var(--df-space-16);
+  background: #eaf3ff;
+  border-top: 1px solid var(--df-border-subtle);
   background: #e3ecfc;
   border-bottom: 1px solid rgba(14, 165, 233, 0.12);
 }
@@ -666,7 +676,9 @@
   isolation: isolate;
   overflow-x: clip;
   contain: layout style;
-  padding-block: clamp(3rem, 5.5vw, 4.75rem);
+  padding-block: var(--df-space-16);
+  background: #eaf3ff;
+  border-top: 1px solid var(--df-border-subtle);
   background: #eaf3ff;
   border-bottom: 1px solid rgba(14, 165, 233, 0.12);
 }

@@ -12,13 +12,16 @@ export interface ArticleCardProps {
 }
 
 const SHORT_CATEGORY_LABEL: Record<string, string> = {
-  'Demand Generation': 'Demand Gen',
-  'Account-Based Marketing': 'ABM',
-  'Lead Generation': 'Lead Gen',
-  'Email Marketing': 'Outbound',
-  'Content Marketing': 'PQL & Data',
-  'B2B Marketing': 'RevOps',
-  'SaaS & Technology': 'SaaS GTM',
+  'Buyer behavior': 'Buyers',
+  'Search and visibility': 'AEO & GEO',
+  'Account strategy': 'ABM',
+  'Content and trust': 'Proof',
+  Outbound: 'Outbound',
+  'Signals and data': 'Signals',
+  'Pipeline strategy': 'Pipeline',
+  Email: 'Email',
+  'Data and compliance': 'Privacy',
+  'Sales alignment': 'Sales',
 };
 
 function buildArticleScenes(article: BlogArticle): ReadingScene[] {

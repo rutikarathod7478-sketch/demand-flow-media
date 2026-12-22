@@ -2,6 +2,7 @@ import type { Server } from 'node:http';
 import { createApp } from './app.js';
 import { getEnv } from './config/env.js';
 import { logger } from './config/logger.js';
+import { runMigrations } from './database/migrator.js';
 import {
   closePool,
   startPoolMonitor,
@@ -18,6 +19,16 @@ async function bootstrap(): Promise<void> {
       { latencyMs: dbCheck.latencyMs, serverTime: dbCheck.serverTime },
       'Verified PostgreSQL connection pool on startup',
     );
+
+    if (process.env.AUTO_RUN_MIGRATIONS === 'true') {
+      const applied = await runMigrations();
+      logger.info(
+        { appliedCount: applied.length, applied },
+        applied.length === 0
+          ? 'PostgreSQL schema up to date'
+          : 'Applied pending PostgreSQL SQL migrations on startup',
+      );
+    }
   } catch (error) {
     logger.warn(
       { err: error },

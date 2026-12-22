@@ -9,10 +9,14 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "db:bootstrap": "tsx ../../database/scripts/bootstrap-db.ts",
     "db:migrate": "tsx src/database/migrator.ts up",
+    "db:deploy": "tsx src/database/migrator.ts up",
     "db:status": "tsx src/database/migrator.ts status",
     "db:verify": "tsx src/database/migrator.ts verify",
     "db:seed": "tsx src/database/migrator.ts seed",
+    "db:migrate:sql": "tsx src/database/migrator.ts up",
+    "db:verify:sql": "tsx src/database/migrator.ts verify",
     "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
   },
   "dependencies": {

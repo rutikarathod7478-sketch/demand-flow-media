@@ -2,10 +2,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import WhoWeArePage from '@/app/who-we-are/page';
-import {
-  IN_SHORT_SERVICES,
-  REVENUE_ENGINEERING_CAPABILITIES,
-} from '@/features/who-we-are/whoWeAre.data';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/who-we-are',
@@ -32,7 +28,7 @@ describe('DemandFlow Media Who We Are Page', () => {
     cleanup();
   });
 
-  it('reuses navbar & footer and renders Hero -> About -> Mission & Vision -> Revenue Engineering -> In Short Services -> Leaders -> FAQ -> Footer in sequence', () => {
+  it('reuses navbar & footer and renders all sections in sequence', () => {
     const { container } = render(<WhoWeArePage />);
 
     const activeNav = screen
@@ -49,43 +45,50 @@ describe('DemandFlow Media Who We Are Page', () => {
       'in-short-services-section',
       'our-team-section',
       'who-faq-section',
+      'final-cta-section',
     ]);
     expect(screen.getByTestId('site-footer')).toBeTruthy();
   });
 
-  it('renders section content accurately, honest leadership placeholders, and working FAQ accordion', () => {
+  it('renders the new page copy, CTAs, testimonials, and FAQ accordion', () => {
     render(<WhoWeArePage />);
 
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Driving Growth Through Smarter Demand Generation',
+        name: 'We help B2B revenue teams find buyers while they are still deciding',
       }),
     ).toBeTruthy();
 
-    expect(screen.getByText('About DemandFlow Media')).toBeTruthy();
-    expect(screen.getByText('Our Mission and Our Vision')).toBeTruthy();
-    expect(screen.getByText('Our Revenue Engineering Capabilities')).toBeTruthy();
-    expect(screen.getByText('In Short Services')).toBeTruthy();
-    expect(screen.getByText('Leaders')).toBeTruthy();
-
-    for (const cap of REVENUE_ENGINEERING_CAPABILITIES) {
-      expect(screen.getByText(cap.title)).toBeTruthy();
+    for (const label of [
+      'Our story',
+      'What we believe',
+      'What we do',
+      'How we work with clients',
+      'What clients say',
+      'By the numbers',
+      'Responsible with data',
+      'Join us',
+    ]) {
+      expect(screen.getAllByText(label).length).toBeGreaterThan(0);
     }
-    for (const service of IN_SHORT_SERVICES) {
-      expect(screen.getByText(service.title)).toBeTruthy();
-    }
 
-    expect(screen.getAllByText(/Placeholder/i).length).toBeGreaterThan(0);
+    expect(screen.getByText('99.8%')).toBeTruthy();
+    expect(screen.getByText('$18M+')).toBeTruthy();
+    expect(screen.getByText('Pipeline Services')).toBeTruthy();
+    expect(screen.getByText('Channels & Data')).toBeTruthy();
+
+    const salesCta = screen.getAllByRole('link', { name: /Talk to Our Sales Team/i })[0]!;
+    expect(salesCta.getAttribute('href')).toBe('mailto:sales@demandflowmedia.com');
+
+    const servicesCta = screen.getByRole('link', { name: /See our services/i });
+    expect(servicesCta.getAttribute('href')).toBe('/services');
 
     const secondFaqButton = screen.getByRole('button', {
-      name: /What do you mean by Revenue Engineering Capabilities\?/i,
+      name: /Do you sell lists\?/i,
     });
     expect(secondFaqButton.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(secondFaqButton);
     expect(secondFaqButton.getAttribute('aria-expanded')).toBe('true');
-
-    const auditCta = screen.getByRole('link', { name: /Request Your Signal Audit/i });
-    expect(auditCta.getAttribute('href')).toBe('/contact-us');
   });
 });

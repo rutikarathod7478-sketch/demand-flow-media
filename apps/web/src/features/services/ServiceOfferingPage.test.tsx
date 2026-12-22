@@ -117,18 +117,12 @@ describe('DemandFlow Media Pipeline, Programs & Channels/Data Detail Pages', () 
       expect(rel & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
 
-    expect(screen.getByTestId('pql-reef-scene')).toBeTruthy();
     expect(screen.getByTestId('service-hero-proof-points').textContent).toContain(
       'Usage context',
     );
-    expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Editor note: add a client quote and a named result with figures once approved.',
-    );
 
-    fireEvent.click(screen.getByTestId('pql-milestone-2'));
-    expect(screen.getByTestId('pql-milestone-inspector').textContent).toContain(
-      'Specific Features Tested + Intent Topics + Recommended First Pitch',
-    );
+    const problemScene = screen.getByTestId('problem-gap-scene');
+    expect(problemScene.getAttribute('data-variant')).toBe('pql');
   });
 
   it('renders SBO with exact 10-section sequence, custom copy, and interactive Static List vs Signal Timing toggle', async () => {
@@ -161,7 +155,10 @@ describe('DemandFlow Media Pipeline, Programs & Channels/Data Detail Pages', () 
       '99.8%',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Editor note: add a client quote and a named result with figures once approved.',
+      'Every meeting came with the reason behind it.',
+    );
+    expect(screen.getByTestId('service-section-proof').textContent).toContain(
+      'VP, Lead Generation, Enterprise ERP Software Provider',
     );
 
     fireEvent.click(screen.getByTestId('sbo-mode-static'));
@@ -205,10 +202,10 @@ describe('DemandFlow Media Pipeline, Programs & Channels/Data Detail Pages', () 
       '$18M+',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Chief Revenue Officer',
+      'Director, Demand Generation, SMB HRMS Software Provider',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Editor note: add a named client result with figures once approved.',
+      'Senior Director, Lead Generation, Enterprise HRMS Software Provider',
     );
 
     expect(screen.queryByTestId('sal-sample-crm-record')).toBeNull();
@@ -248,10 +245,10 @@ describe('DemandFlow Media Pipeline, Programs & Channels/Data Detail Pages', () 
       '100 to 1,000',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'CMO, Mid-Market Collaboration Software Company',
+      'Director, Demand Generation, Enterprise ERP Software Provider',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Editor note: add a named client result with figures once approved.',
+      'Director, Demand Generation, SMB ERP Software Provider',
     );
 
     fireEvent.click(screen.getByTestId('abm-role-technical-evaluator'));
@@ -293,7 +290,10 @@ describe('DemandFlow Media Pipeline, Programs & Channels/Data Detail Pages', () 
       'One plan, one set',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Editor note: add a client quote and a named result with figures once approved.',
+      'VP, Demand Generation, Enterprise ERP Software Provider',
+    );
+    expect(screen.getByTestId('service-section-proof').textContent).toContain(
+      'Manager, Demand Generation, SMB ERP Software Provider',
     );
 
     fireEvent.click(screen.getByTestId('funnel-depth-harbor'));
@@ -335,7 +335,10 @@ describe('DemandFlow Media Pipeline, Programs & Channels/Data Detail Pages', () 
       'Role-based journeys',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Editor note: add a client quote and a named result with figures once approved.',
+      'Director, Demand Generation, Enterprise HRMS Software Provider',
+    );
+    expect(screen.getByTestId('service-section-proof').textContent).toContain(
+      'Demand Generation Manager, SMB HRMS Software Provider',
     );
 
     fireEvent.click(screen.getByTestId('abx-path-champion'));
@@ -377,7 +380,10 @@ describe('DemandFlow Media Pipeline, Programs & Channels/Data Detail Pages', () 
       'live account signals.',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Editor note: add a client quote and a named result with figures once approved.',
+      'VP, Lead Generation, Enterprise HRMS Software Provider',
+    );
+    expect(screen.getByTestId('service-section-proof').textContent).toContain(
+      'Lead Generation Manager, SMB HRMS Software Provider',
     );
 
     const slider = screen.getByTestId('nurture-signal-slider');
@@ -422,10 +428,10 @@ describe('DemandFlow Media Pipeline, Programs & Channels/Data Detail Pages', () 
       '99.8%',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Director of Revenue Operations, Enterprise Contact Center Software Company',
+      'Director, Lead Generation, Enterprise HRMS Software Provider',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Editor note: add a named client result with figures once approved.',
+      'Lead Generation Manager, SMB ERP Software Provider',
     );
 
     fireEvent.click(screen.getByTestId('verification-mode-before'));
@@ -469,10 +475,10 @@ describe('DemandFlow Media Pipeline, Programs & Channels/Data Detail Pages', () 
       '99.8%',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Director of Revenue Operations, Enterprise Contact Center Software Company',
+      'Director, Lead Generation, Enterprise HRMS Software Provider',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Editor note: add a named client result with figures once approved.',
+      'Lead Generation Manager, SMB ERP Software Provider',
     );
 
     fireEvent.click(screen.getByTestId('verification-mode-before'));
@@ -516,7 +522,10 @@ describe('DemandFlow Media Pipeline, Programs & Channels/Data Detail Pages', () 
       'Consent and suppression',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Editor note: add a client quote and a named result with figures once approved.',
+      'Director, Demand Generation, Enterprise ERP Software Provider',
+    );
+    expect(screen.getByTestId('service-section-proof').textContent).toContain(
+      'Demand Generation Manager, SMB ERP Software Provider',
     );
 
     fireEvent.click(screen.getByTestId('email-bottle-technical'));
@@ -555,7 +564,10 @@ describe('DemandFlow Media Pipeline, Programs & Channels/Data Detail Pages', () 
       'Attendee records delivered',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Editor note: add a client quote and a named result with figures once approved.',
+      'VP, Demand Generation, Enterprise HRMS Software Provider',
+    );
+    expect(screen.getByTestId('service-section-proof').textContent).toContain(
+      'Demand Generation Manager, SMB HRMS Software Provider',
     );
 
     fireEvent.click(screen.getByTestId('webinar-countdown-7d'));
@@ -596,10 +608,13 @@ describe('DemandFlow Media Pipeline, Programs & Channels/Data Detail Pages', () 
 
     expect(screen.getByTestId('crm-aquarium-scene')).toBeTruthy();
     expect(screen.getByTestId('service-hero-proof-points').textContent).toContain(
-      'Work done inside',
+      'Cleanup that ties every record',
     );
     expect(screen.getByTestId('service-section-proof').textContent).toContain(
-      'Editor note: add a client quote and a named result with figures once approved.',
+      'Director, Lead Generation, Enterprise ERP Software Provider',
+    );
+    expect(screen.getByTestId('service-section-proof').textContent).toContain(
+      'Lead Generation Manager, SMB HRMS Software Provider',
     );
 
     const slider = screen.getByTestId('crm-wipe-slider');
