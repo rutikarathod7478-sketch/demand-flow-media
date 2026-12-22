@@ -2,8 +2,14 @@
 
 import { useMemo, useState } from 'react';
 import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
+import { usePublicCms } from '@/lib/cms/usePublicCms';
 import { ArticleCard } from './ArticleCard';
-import { BLOG_CATEGORIES, type BlogArticle, type BlogCategory } from './blog.data';
+import {
+  BLOG_FILTER_CATEGORIES,
+  BLOG_FILTER_CATEGORY_MAP,
+  type BlogArticle,
+  type BlogFilterCategory,
+} from './blog.data';
 import styles from './BlogDirectorySection.module.css';
 
 const PAGE_SIZE = 6;
@@ -13,16 +19,25 @@ export interface BlogDirectorySectionProps {
 }
 
 export function BlogDirectorySection({ articles }: BlogDirectorySectionProps) {
+  const cms = usePublicCms();
+  const activeArticles = cms?.articles ?? articles;
+  const activeCategories = useMemo(() => [...BLOG_FILTER_CATEGORIES], []);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<'All' | BlogCategory>('All');
+  const [selectedCategory, setSelectedCategory] = useState<'All' | string>('All');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const filteredArticles = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    return articles.filter((article) => {
+    return activeArticles.filter((article) => {
+      const mappedTargets =
+        selectedCategory !== 'All'
+          ? (BLOG_FILTER_CATEGORY_MAP[selectedCategory as BlogFilterCategory] ?? [])
+          : [];
       const matchesCategory =
-        selectedCategory === 'All' || article.category === selectedCategory;
+        selectedCategory === 'All' ||
+        article.category === selectedCategory ||
+        mappedTargets.includes(article.category);
 
       if (!matchesCategory) return false;
       if (!query) return true;
@@ -39,12 +54,12 @@ export function BlogDirectorySection({ articles }: BlogDirectorySectionProps) {
 
       return haystack.includes(query);
     });
-  }, [articles, searchQuery, selectedCategory]);
+  }, [activeArticles, searchQuery, selectedCategory]);
 
   const visibleArticles = filteredArticles.slice(0, visibleCount);
   const hasMore = visibleCount < filteredArticles.length;
 
-  const handleCategoryChange = (category: 'All' | BlogCategory) => {
+  const handleCategoryChange = (category: 'All' | string) => {
     setSelectedCategory(category);
     setVisibleCount(PAGE_SIZE);
   };
@@ -66,7 +81,11 @@ export function BlogDirectorySection({ articles }: BlogDirectorySectionProps) {
       aria-labelledby="recent-blogs-heading"
       data-testid="blog-directory-section"
     >
-      <HomeIqaSectionBackdrop variant="waveB" flipX testId="blog-iqa-backdrop-directory" />
+      <HomeIqaSectionBackdrop
+        variant="waveB"
+        flipX
+        testId="blog-iqa-backdrop-directory"
+      />
       <div className={styles.inner}>
         <div className={styles.sectionHeader}>
           <p className={styles.sectionKicker}>Latest Publications</p>
@@ -145,7 +164,7 @@ export function BlogDirectorySection({ articles }: BlogDirectorySectionProps) {
             >
               All
             </button>
-            {BLOG_CATEGORIES.map((category) => {
+            {activeCategories.map((category) => {
               const isSelected = selectedCategory === category;
               return (
                 <button

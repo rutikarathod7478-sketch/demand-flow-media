@@ -3,54 +3,11 @@
 import { MotionConfig, motion } from 'motion/react';
 import { useState } from 'react';
 import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
+import { linkifyEmails } from '@/lib/linkifyEmails';
+import { CAREERS_FAQ_ITEMS } from './careers.data';
 import styles from './CareersFaqSection.module.css';
 
-interface CareersFaqItem {
-  id: string;
-  question: string;
-  answer: string;
-}
-
-const CAREERS_FAQ_ITEMS: readonly CareersFaqItem[] = [
-  {
-    id: 'careers-hiring-stages',
-    question:
-      'What does the interview and selection process look like at DemandFlow Media?',
-    answer:
-      'Our evaluation process moves through clear stages: application and resume review, an introductory conversation on goals and role context, a practical department or technical discussion with the hiring manager, and a final alignment conversation before an offer is extended.',
-  },
-  {
-    id: 'careers-work-model',
-    question: 'Do you offer remote, hybrid, or on-site roles?',
-    answer:
-      'Availability varies by department and role. As shown in our Open Positions filters, engineering, demand operations, and editorial roles commonly support hybrid or remote arrangements, while certain client-facing roles may prefer on-site collaboration.',
-  },
-  {
-    id: 'careers-signal-domain',
-    question:
-      'Do I need prior Intent-Qualified Account or ABM experience before applying?',
-    answer:
-      'Prior exposure to B2B demand generation, RevOps, SaaS engineering, or data verification helps, though strong fundamentals and curiosity matter most. Every team member completes structured onboarding around our IQA, Buying Group Marketing, and SAL delivery workflows.',
-  },
-  {
-    id: 'careers-apply-flow',
-    question: 'How do I submit my resume for an open position on this page?',
-    answer:
-      'Filter the Open Positions list above and click Apply Now on the role that fits your experience. An inline application drawer opens directly with that position pre-selected so you can upload a .pdf, .doc, or .docx resume and submit safely.',
-  },
-  {
-    id: 'careers-growth-paths',
-    question: 'How does career progression work once you join the team?',
-    answer:
-      'Growth is anchored in our six Pillars of Growth: domain mastery, technical and data rigor, cross-functional pod collaboration, ownership, and measurable client outcomes rather than rigid tenure waiting periods.',
-  },
-];
-
-export interface CareersFaqSectionProps {
-  onApplyClick: () => void;
-}
-
-export function CareersFaqSection({ onApplyClick }: CareersFaqSectionProps) {
+export function CareersFaqSection() {
   const [openId, setOpenId] = useState<string>(CAREERS_FAQ_ITEMS[0]!.id);
 
   return (
@@ -60,7 +17,7 @@ export function CareersFaqSection({ onApplyClick }: CareersFaqSectionProps) {
         aria-labelledby="careers-faq-heading"
         data-testid="careers-faq-section"
       >
-        <HomeIqaSectionBackdrop variant="waveB" testId="careers-iqa-backdrop-faq" />
+        <HomeIqaSectionBackdrop variant="waveA" testId="careers-iqa-backdrop-faq" />
         <div className={styles.inner}>
           <div className={styles.introCol}>
             <p className={styles.kicker}>FAQ</p>
@@ -68,16 +25,15 @@ export function CareersFaqSection({ onApplyClick }: CareersFaqSectionProps) {
               Answers to Candidate &amp; Hiring Questions
             </h2>
             <p className={styles.subtext}>
-              Practical details on our recruitment stages, work arrangements, resume
-              submissions, and career growth tracks at DemandFlow Media.
+              Practical answers on remote work, the hiring process and applying when no
+              role is listed.
             </p>
-            <button
-              type="button"
-              onClick={onApplyClick}
+            <a
+              href="mailto:hr@demandflowmedia.com"
               className={styles.contactCta}
               data-testid="careers-faq-apply-cta"
             >
-              <span>Browse Open Positions</span>
+              <span>Send us your resume</span>
               <svg
                 width="16"
                 height="16"
@@ -93,7 +49,7 @@ export function CareersFaqSection({ onApplyClick }: CareersFaqSectionProps) {
                   strokeLinejoin="round"
                 />
               </svg>
-            </button>
+            </a>
           </div>
 
           <div className={styles.accordionList}>
@@ -135,7 +91,7 @@ export function CareersFaqSection({ onApplyClick }: CareersFaqSectionProps) {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <p className={styles.faqAnswer}>{item.answer}</p>
+                      <p className={styles.faqAnswer}>{linkifyEmails(item.answer)}</p>
                     </motion.div>
                   ) : null}
                 </div>

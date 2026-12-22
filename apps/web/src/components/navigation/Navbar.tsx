@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { RandomLetterSwap } from '@/components/ui/random-letter-swap';
 import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
+import { usePublicCms } from '@/lib/cms/usePublicCms';
 import { NAV_ITEMS, SERVICES_DROPDOWN_GROUPS } from './navItems';
 import styles from './Navbar.module.css';
 
@@ -15,6 +16,11 @@ export interface NavbarProps {
 
 export function Navbar({ dockLogoOnIntro = false }: NavbarProps = {}) {
   const pathname = usePathname();
+  const cms = usePublicCms();
+  const navItems = cms?.navbar.items
+    ? cms.navbar.items.filter((item) => item.visible)
+    : NAV_ITEMS;
+  const dropdownGroups = cms?.navbar.servicesDropdownGroups ?? SERVICES_DROPDOWN_GROUPS;
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -81,11 +87,7 @@ export function Navbar({ dockLogoOnIntro = false }: NavbarProps = {}) {
       data-testid="site-navbar"
     >
       <div className={styles.headerBackdrop} aria-hidden="true">
-        <HomeIqaSectionBackdrop
-          variant="waveA"
-          priority
-          testId="navbar-iqa-backdrop"
-        />
+        <HomeIqaSectionBackdrop variant="waveA" priority testId="navbar-iqa-backdrop" />
       </div>
       <div className={styles.inner}>
         <div
@@ -98,7 +100,7 @@ export function Navbar({ dockLogoOnIntro = false }: NavbarProps = {}) {
         <div className={styles.desktopRight}>
           <nav aria-label="Primary Navigation">
             <ul className={styles.navList}>
-              {NAV_ITEMS.map((item) => {
+              {navItems.map((item) => {
                 const isActive =
                   item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
                 const isHovered = hoveredNav?.href === item.href;
@@ -188,7 +190,7 @@ export function Navbar({ dockLogoOnIntro = false }: NavbarProps = {}) {
                         onMouseLeave={scheduleCloseServicesMenu}
                       >
                         <div className={styles.dropdownGrid}>
-                          {SERVICES_DROPDOWN_GROUPS.map((group) => (
+                          {dropdownGroups.map((group) => (
                             <div
                               key={group.id}
                               className={styles.dropdownGroup}
@@ -260,7 +262,7 @@ export function Navbar({ dockLogoOnIntro = false }: NavbarProps = {}) {
         <div id="df-mobile-nav" className={styles.mobileMenu}>
           <nav aria-label="Mobile Navigation">
             <ul className={styles.mobileNavList}>
-              {NAV_ITEMS.map((item) => {
+              {navItems.map((item) => {
                 const isActive =
                   item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
                 const isServicesItem = item.href === '/services';
@@ -294,7 +296,7 @@ export function Navbar({ dockLogoOnIntro = false }: NavbarProps = {}) {
 
                     {isServicesItem && mobileServicesOpen ? (
                       <div className={styles.mobileServicesPanel}>
-                        {SERVICES_DROPDOWN_GROUPS.map((group) => (
+                        {dropdownGroups.map((group) => (
                           <div key={group.id} className={styles.mobileGroup}>
                             <p className={styles.mobileGroupTitle}>{group.title}</p>
                             <ul className={styles.mobileGroupList}>

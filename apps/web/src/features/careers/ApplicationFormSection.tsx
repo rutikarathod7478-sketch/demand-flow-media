@@ -198,6 +198,22 @@ export function ApplicationFormSection({
         CreateCareerApplicationInput
       >('/careers/applications', parsed.data, { timeoutMs: 20_000 });
 
+      if (process.env.NODE_ENV !== 'test') {
+        void fetch('/api/cms/inbound-leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            kind: 'careerApplication',
+            data: {
+              ...parsed.data,
+              resumeFileName: resumePayload?.fileName || 'resume.pdf',
+              referenceCode: created.referenceCode,
+              submittedAt: created.submittedAt,
+            },
+          }),
+        }).catch(() => {});
+      }
+
       setReceipt(created);
       setFullName('');
       setEmail('');

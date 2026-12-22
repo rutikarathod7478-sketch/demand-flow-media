@@ -78,34 +78,301 @@
 
 .cardsDeck {
   margin-inline: auto;
-  width: min(90vw, 460px);
-  height: clamp(330px, 48svh, 370px);
+  width: min(92vw, 620px);
+  height: clamp(305px, 44svh, 340px);
 }
 
-.cardBodyWrap {
+@media (min-width: 640px) {
+  .cardsDeck {
+    height: clamp(275px, 38svh, 305px);
+  }
+}
+
+/* --- Futuristic 3D Glass Testimonial Card Shell --- */
+.cardShell {
   position: relative;
-  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.cardFrameLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cardBackplate {
+  position: absolute;
+  inset: 3px -5px -6px -12px;
+  border-radius: 2rem;
+  transform: skewX(7deg) rotate(-1deg);
+  border: 1.5px solid rgba(79, 118, 246, 0.52);
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.14) 0%,
+    rgba(56, 189, 248, 0.08) 55%,
+    rgba(37, 99, 235, 0.18) 100%
+  );
+  box-shadow:
+    0 18px 42px -12px rgba(37, 99, 235, 0.28),
+    0 0 22px -4px rgba(56, 189, 248, 0.24);
+}
+
+.cardRightEdgeRim {
+  position: absolute;
+  top: 7px;
+  bottom: -4px;
+  right: -10px;
+  left: 22%;
+  border-radius: 2rem;
+  transform: skewX(7deg) rotate(0.7deg);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  background: linear-gradient(110deg, transparent 72%, rgba(219, 234, 254, 0.36) 100%);
+}
+
+.cardGlassBody {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.85rem;
+  transform: skewX(7deg);
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.99) 0%,
+    rgba(244, 249, 255, 0.98) 48%,
+    rgba(226, 239, 255, 0.97) 100%
+  );
+  backdrop-filter: blur(20px) saturate(145%);
+  box-shadow:
+    0 22px 46px -14px rgba(29, 78, 216, 0.24),
+    0 10px 24px -8px rgba(14, 165, 233, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.98),
+    inset 0 -10px 22px -6px rgba(59, 130, 246, 0.16);
+}
+
+.cardGlassBody::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(
+    125deg,
+    #6366f1 0%,
+    #38bdf8 22%,
+    #e0f2fe 45%,
+    #38bdf8 68%,
+    #2563eb 88%,
+    #4f46e5 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.cardGlassSheen {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 86% 62%,
+      rgba(191, 219, 254, 0.45) 0%,
+      rgba(255, 255, 255, 0.35) 38%,
+      transparent 68%
+    ),
+    radial-gradient(ellipse at 22% 14%, rgba(255, 255, 255, 0.9) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* --- Floating 3D Glossy Quote Marks --- */
+.quoteMarkOpen,
+.quoteMarkClose {
+  position: absolute;
+  z-index: 4;
+  width: 2.85rem;
+  height: 2.3rem;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 6px 12px rgba(29, 78, 216, 0.34));
+}
+
+.quoteMarkOpen {
+  top: -1.15rem;
+  left: 12%;
+}
+
+.quoteMarkClose {
+  bottom: -1.1rem;
+  right: 9%;
+}
+
+@media (min-width: 640px) {
+  .quoteMarkOpen,
+  .quoteMarkClose {
+    width: 3.35rem;
+    height: 2.7rem;
+  }
+
+  .quoteMarkOpen {
+    top: -1.35rem;
+    left: 13.5%;
+  }
+
+  .quoteMarkClose {
+    bottom: -1.25rem;
+    right: 9.5%;
+  }
+}
+
+/* --- Upright Split Content Layout --- */
+.cardInnerGrid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  gap: 0.95rem;
+  padding: 1.45rem 1.4rem;
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .cardInnerGrid {
+    gap: 1.5rem;
+    padding: 1.75rem 2.5rem;
+  }
+}
+
+/* --- Left Avatar Medallion --- */
+.avatarColumn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatarMedallion {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.25rem;
+  height: 4.25rem;
+}
+
+@media (min-width: 640px) {
+  .avatarMedallion {
+    width: 5.75rem;
+    height: 5.75rem;
+  }
+}
+
+.avatarOuterRing {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #0ea5e9 100%);
+  box-shadow:
+    0 10px 24px -6px rgba(37, 99, 235, 0.36),
+    0 0 16px -2px rgba(56, 189, 248, 0.38);
+}
+
+.avatarInnerDisk {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(180deg, #ffffff 0%, #eaf3ff 100%);
+  box-shadow: inset 0 3px 8px rgba(37, 99, 235, 0.12);
+}
+
+.avatarSilhouette {
+  width: 82%;
+  height: 82%;
+  transform: translateY(8%);
+  filter: drop-shadow(0 3px 6px rgba(29, 78, 216, 0.22));
+}
+
+.avatarOrbitalSwoosh {
+  position: absolute;
+  inset: -10% -18% -14% -24%;
+  width: 142%;
+  height: 124%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.65));
+}
+
+.verticalDivider {
+  width: 1px;
+  align-self: stretch;
+  margin-block: 0.75rem;
+  flex-shrink: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(148, 163, 184, 0.48) 25%,
+    rgba(148, 163, 184, 0.48) 75%,
+    transparent 100%
+  );
+}
+
+/* --- Right Content Column --- */
+.contentColumn {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.9rem;
-  text-align: left;
-  width: 100%;
+  justify-content: center;
+  gap: 0.65rem;
+  min-width: 0;
+  flex: 1;
 }
 
-.quoteMark {
-  font-family: var(--df-font-display);
-  font-size: 2.4rem;
-  line-height: 0.65;
-  color: #1668e3;
-  user-select: none;
+.srOnlyDefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.starsRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.starIcon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(217, 119, 6, 0.3));
+}
+
+@media (min-width: 640px) {
+  .starIcon {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
 }
 
 .quoteWrap {
   width: 100%;
-  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
-  line-height: 1.62;
-  color: #0f2042;
+  font-size: clamp(0.84rem, 1.15vw, 0.96rem);
+  line-height: 1.48;
+  color: #0c1e4a;
+  font-style: italic;
   font-weight: 500;
 }
 
@@ -113,28 +380,11 @@
   margin: 0;
 }
 
-.authorRow {
-  position: relative;
-  z-index: 1;
+.authorBlock {
   display: flex;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.avatarCircle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb 0%, #09317a 100%);
-  box-shadow: 0 8px 18px -6px rgba(9, 49, 122, 0.45);
-  font-family: var(--df-font-display);
-  font-size: var(--df-text-xs);
-  font-weight: var(--df-weight-bold);
-  color: #ffffff;
-  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 0.15rem;
 }
 
 .authorName {
@@ -143,21 +393,33 @@
   font-size: 0.95rem;
   font-weight: var(--df-weight-bold);
   letter-spacing: -0.01em;
-  color: #092556;
+  color: #0a1d48;
 }
 
 @media (min-width: 768px) {
   .authorName {
-    font-size: 1rem;
+    font-size: 1.02rem;
   }
 }
 
 .authorProfession {
   display: block;
-  font-size: 0.8rem;
-  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #4b5c7a;
 }
 
+.authorAccentLine {
+  display: block;
+  width: 4.2rem;
+  height: 3px;
+  margin-top: 0.42rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.48);
+}
+
+/* --- Reduced Motion Fallback --- */
 .reducedFallback {
   position: relative;
   z-index: 1;
@@ -171,33 +433,13 @@
 
   .reducedFallback {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    gap: var(--df-space-6);
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+    gap: var(--df-space-8);
     max-width: var(--df-container-max);
     margin: var(--df-space-10) auto 0;
   }
 
   .reducedCard {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1.1rem;
-    padding: 2rem;
-    border-radius: 2rem;
-    border: 1.5px solid rgba(255, 255, 255, 0.86);
-    background: linear-gradient(
-      158deg,
-      rgba(255, 255, 255, 0.84) 0%,
-      rgba(235, 243, 255, 0.74) 52%,
-      rgba(208, 224, 248, 0.78) 100%
-    );
-    backdrop-filter: blur(22px) saturate(140%);
-    text-align: left;
-    box-shadow:
-      0 24px 44px -14px rgba(34, 56, 94, 0.24),
-      inset 0 2px 3px rgba(255, 255, 255, 0.94),
-      inset 0 -10px 18px -4px rgba(84, 112, 158, 0.22);
+    min-height: 270px;
   }
 }

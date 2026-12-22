@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
+import { usePublicCms } from '@/lib/cms/usePublicCms';
 import { ApplicationFormSection } from './ApplicationFormSection';
 import {
   CAREER_DEPARTMENTS,
@@ -34,12 +35,14 @@ export function OpenPositionsSection({
   onApplyForPosition,
   onCloseApplication,
 }: OpenPositionsSectionProps) {
+  const cms = usePublicCms();
+  const activeJobs = cms?.careerPositions ?? SAMPLE_JOB_OPENINGS;
   const [selectedJobType, setSelectedJobType] = useState<'All' | EmploymentType>('All');
   const [selectedLocation, setSelectedLocation] = useState<'All' | WorkLocation>('All');
   const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
 
   const filteredJobs = useMemo(() => {
-    return SAMPLE_JOB_OPENINGS.filter((job) => {
+    return activeJobs.filter((job) => {
       if (selectedDepartment !== 'All' && job.department !== selectedDepartment) {
         return false;
       }
@@ -51,7 +54,7 @@ export function OpenPositionsSection({
       }
       return true;
     });
-  }, [selectedDepartment, selectedJobType, selectedLocation]);
+  }, [activeJobs, selectedDepartment, selectedJobType, selectedLocation]);
 
   const handleResetFilters = () => {
     onDepartmentChange('All');
@@ -66,7 +69,11 @@ export function OpenPositionsSection({
       aria-labelledby="open-positions-heading"
       data-testid="open-positions-section"
     >
-      <HomeIqaSectionBackdrop variant="waveB" flipX testId="careers-iqa-backdrop-positions" />
+      <HomeIqaSectionBackdrop
+        variant="waveB"
+        flipX
+        testId="careers-iqa-backdrop-positions"
+      />
       <div className={styles.inner}>
         <div className={styles.headerRow}>
           <div>

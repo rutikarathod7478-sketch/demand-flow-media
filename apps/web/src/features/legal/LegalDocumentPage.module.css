@@ -97,3 +97,59 @@
   line-height: var(--df-leading-relaxed);
   color: var(--df-text-secondary);
 }
+
+.subheading {
+  margin: var(--df-space-4) 0 var(--df-space-2);
+  font-family: var(--df-font-display);
+  font-size: var(--df-text-base);
+  font-weight: var(--df-weight-bold);
+  color: var(--df-brand-navy);
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.listItem {
+  font-size: var(--df-text-sm);
+  line-height: var(--df-leading-relaxed);
+  color: var(--df-text-secondary);
+}
+
+.listItem::marker {
+  color: var(--df-brand-blue);
+}
+
+.paragraph + .list,
+.list + .paragraph,
+.subheading + .list,
+.list + .subheading {
+  margin-top: var(--df-space-3);
+}
+
+.emailLink {
+  position: relative;
+  z-index: 3;
+  color: var(--df-brand-blue, #0b63ce);
+  font-weight: var(--df-weight-semibold, 600);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.15s ease;
+}
+
+.emailLink:hover {
+  color: var(--df-brand-navy, #061c4f);
+}
+
+.emailLink:focus-visible {
+  outline: 2px solid var(--df-brand-blue, #0b63ce);
+  outline-offset: 2px;
+  border-radius: 3px;
+}

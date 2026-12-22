@@ -53,8 +53,6 @@ describe('DemandFlow Media 3D MQL Services Page (/services/mql)', () => {
 
     expect(screen.getAllByTestId('section-3d-backdrop')).toHaveLength(9);
     expect(screen.getByTestId('mql-3d-hero-hourglass')).toBeTruthy();
-    expect(screen.getByTestId('mql-3d-cta-rocket')).toBeTruthy();
-    expect(screen.getByTestId('mql-3d-faq-question')).toBeTruthy();
   });
 
   it('supports Watch Story modal, testimonial carousel dot switching, and single-open FAQ accordion', () => {

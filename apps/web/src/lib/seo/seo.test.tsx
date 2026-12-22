@@ -1,6 +1,6 @@
-// @vitest-environment jsdom
+                                                                                                                                          // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { metadata as blogMeta } from '@/app/blog/page';
 import { generateMetadata as generateArticleMeta } from '@/app/blog/[slug]/page';
 import { metadata as careersMeta } from '@/app/careers/page';
@@ -21,6 +21,22 @@ import { BLOG_ARTICLES } from '@/features/blog/blog.data';
 vi.mock('next/navigation', () => ({
   usePathname: () => '/services',
 }));
+
+beforeAll(() => {
+  if (typeof window.IntersectionObserver === 'undefined') {
+    window.IntersectionObserver = class IntersectionObserver {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return [];
+      }
+      root = null;
+      rootMargin = '';
+      thresholds = [];
+    } as unknown as typeof window.IntersectionObserver;
+  }
+});
 
 describe('Sitewide SEO, Brand Logo, Sitemap, and Services Anchor Verification', () => {
   afterEach(() => {
@@ -48,7 +64,9 @@ describe('Sitewide SEO, Brand Logo, Sitemap, and Services Anchor Verification', 
     for (const { route, meta } of publicMetadataList) {
       expect(meta.title, `${route} title`).toBeTruthy();
       expect(meta.description, `${route} description`).toBeTruthy();
-      expect(meta.alternates?.canonical, `${route} canonical`).toBe(route);
+      const expectedCanonical =
+        route === '/blog' ? 'https://demandflowmedia.com/blog' : route;
+      expect(meta.alternates?.canonical, `${route} canonical`).toBe(expectedCanonical);
       expect(meta.openGraph, `${route} openGraph`).toBeTruthy();
       expect(meta.twitter, `${route} twitter`).toBeTruthy();
     }

@@ -37,6 +37,7 @@ export function OptimizedImage({
           height={asset.height}
           sizes={sizes}
           priority={priority}
+          unoptimized={asset.src.startsWith('/uploads/') || asset.src.startsWith('http')}
           className={styles.image}
           onError={() => setHasError(true)}
         />

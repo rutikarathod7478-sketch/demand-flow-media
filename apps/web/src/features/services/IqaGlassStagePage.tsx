@@ -5,25 +5,26 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MotionConfig, motion } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { IqaCta3DStage } from './IqaCta3DStage';
-import { IqaCtaBackdrop } from './IqaCtaBackdrop';
-import { IqaFaq3DStage } from './IqaFaq3DStage';
-import { IqaFaqBackdrop } from './IqaFaqBackdrop';
+import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
+import homeCtaStyles from '@/features/home/FinalCtaSection.module.css';
+import homeFaqStyles from '@/features/home/FaqSection.module.css';
+import { AbmSchoolScene } from './AbmSchoolScene';
+import { AbxReefPathsScene } from './AbxReefPathsScene';
+import { CrmAquariumScene } from './CrmAquariumScene';
+import { DataVerificationScene } from './DataVerificationScene';
+import { EmailBottlesScene } from './EmailBottlesScene';
+import { FullFunnelDepthScene } from './FullFunnelDepthScene';
 import { IqaMeasure3DStage } from './IqaMeasure3DStage';
-import { IqaMeasureBackdrop } from './IqaMeasureBackdrop';
 import { IqaProblem3DStage } from './IqaProblem3DStage';
-import { IqaProblemBackdrop } from './IqaProblemBackdrop';
-import { IqaProofBackdrop } from './IqaProofBackdrop';
 import { IqaResult3DStage } from './IqaResult3DStage';
-import { IqaResultBackdrop } from './IqaResultBackdrop';
 import { IqaWhatWeDo3DStage } from './IqaWhatWeDo3DStage';
-import { IqaWhatWeDoBackdrop } from './IqaWhatWeDoBackdrop';
 import { IqaWhatYouGet3DStage } from './IqaWhatYouGet3DStage';
-import { IqaWhatYouGetBackdrop } from './IqaWhatYouGetBackdrop';
-import { SectionGlass3DBackdrop } from './SectionGlass3DBackdrop';
+import { SalHandoffScene } from './SalHandoffScene';
+import { SboSignalScene } from './SboSignalScene';
+import { SignalTideScene } from './SignalTideScene';
+import { WebinarLanternScene } from './WebinarLanternScene';
 import type { ServiceOfferingPageConfig } from './service-pages.data';
 import styles from './IqaGlassStagePage.module.css';
 
@@ -69,10 +70,11 @@ const FADE_ENTRY = {
 };
 
 /**
- * Isolated per-section frosted 3D vertical experience for /services/iqa matching
- * the bright ice-blue/white visual language: each of the 9 sections owns its own
- * ScrollTrigger progress (--df-p), SectionGlass3DBackdrop, and Mql3DViewportStage
- * so one section's scroll animation never leaks into or alters adjacent sections.
+ * Isolated per-section frosted glass vertical experience for /services/iqa and
+ * /services/pql matching the bright ice-blue/white visual language used across the
+ * site: each of the 9 sections shares the standard HomeIqaSectionBackdrop wave
+ * backgrounds, its own ScrollTrigger progress (--df-p), and ambient 3D stage
+ * overlays so one section's scroll animation never leaks into adjacent sections.
  */
 export function IqaGlassStagePage({
   offering,
@@ -87,59 +89,6 @@ export function IqaGlassStagePage({
   ]);
   const [activeSchoolIdx, setActiveSchoolIdx] = useState<number>(1);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
-  const [faqPointer, setFaqPointer] = useState<{ readonly x: number; readonly y: number }>({
-    x: 0,
-    y: 0,
-  });
-  const [problemPointer, setProblemPointer] = useState<{
-    readonly x: number;
-    readonly y: number;
-  }>({
-    x: 0,
-    y: 0,
-  });
-  const [resultPointer, setResultPointer] = useState<{
-    readonly x: number;
-    readonly y: number;
-  }>({
-    x: 0,
-    y: 0,
-  });
-  const [measurePointer, setMeasurePointer] = useState<{
-    readonly x: number;
-    readonly y: number;
-  }>({
-    x: 0,
-    y: 0,
-  });
-  const [proofPointer, setProofPointer] = useState<{
-    readonly x: number;
-    readonly y: number;
-  }>({
-    x: 0,
-    y: 0,
-  });
-  const [whatWeDoPointer, setWhatWeDoPointer] = useState<{
-    readonly x: number;
-    readonly y: number;
-  }>({
-    x: 0,
-    y: 0,
-  });
-  const [whatYouGetPointer, setWhatYouGetPointer] = useState<{
-    readonly x: number;
-    readonly y: number;
-  }>({
-    x: 0,
-    y: 0,
-  });
-  const [ctaPointer, setCtaPointer] = useState<{
-    readonly x: number;
-    readonly y: number;
-  }>({
-    x: 0,
-    y: 0,
-  });
 
   useEffect(() => {
     if (
@@ -195,10 +144,10 @@ export function IqaGlassStagePage({
           aria-labelledby="service-hero-heading"
           data-testid="service-section-hero"
         >
-          <SectionGlass3DBackdrop
-            scrollProgress={sectionProgress[0] ?? 0}
-            variant="a"
-            reducedMotion={reducedMotion}
+          <HomeIqaSectionBackdrop
+            variant="waveA"
+            priority
+            testId="section-3d-backdrop"
           />
           <div className={styles.container}>
             <div className={styles.splitGrid}>
@@ -252,34 +201,56 @@ export function IqaGlassStagePage({
               </motion.div>
 
               <div className={styles.visualCol}>
-                <div className={styles.heroVisualWrapper} data-testid="iqa-sonar-scene">
-                  <div className={styles.heroHourglassStage}>
-                    <span className={styles.heroPedestalAura} aria-hidden="true" />
-                    <span className={styles.heroNeckGlow} aria-hidden="true" />
+                {offering.hero.heroScene === 'sbo-signal' ? (
+                  <SboSignalScene />
+                ) : offering.hero.heroScene === 'sal-handoff' ? (
+                  <SalHandoffScene />
+                ) : offering.hero.heroScene === 'abm-school' ? (
+                  <AbmSchoolScene />
+                ) : offering.hero.heroScene === 'full-funnel-depth' ? (
+                  <FullFunnelDepthScene />
+                ) : offering.hero.heroScene === 'abx-reef-paths' ? (
+                  <AbxReefPathsScene />
+                ) : offering.hero.heroScene === 'signal-tide' ? (
+                  <SignalTideScene />
+                ) : offering.hero.heroScene === 'data-verification' ? (
+                  <DataVerificationScene />
+                ) : offering.hero.heroScene === 'email-bottles' ? (
+                  <EmailBottlesScene />
+                ) : offering.hero.heroScene === 'webinar-lantern' ? (
+                  <WebinarLanternScene />
+                ) : offering.hero.heroScene === 'crm-aquarium' ? (
+                  <CrmAquariumScene />
+                ) : (
+                  <div className={styles.heroVisualWrapper} data-testid="iqa-sonar-scene">
+                    <div className={styles.heroHourglassStage}>
+                      <span className={styles.heroPedestalAura} aria-hidden="true" />
+                      <span className={styles.heroNeckGlow} aria-hidden="true" />
 
-                    <div className={styles.heroOrbitRingFront} aria-hidden="true">
-                      <span className={styles.heroOrbitNodeA} />
-                    </div>
-                    <div className={styles.heroOrbitRingBack} aria-hidden="true">
-                      <span className={styles.heroOrbitNodeB} />
-                    </div>
+                      <div className={styles.heroOrbitRingFront} aria-hidden="true">
+                        <span className={styles.heroOrbitNodeA} />
+                      </div>
+                      <div className={styles.heroOrbitRingBack} aria-hidden="true">
+                        <span className={styles.heroOrbitNodeB} />
+                      </div>
 
-                    <div className={styles.heroCenterFlow} aria-hidden="true">
-                      <span className={styles.heroDropBeadA} />
-                      <span className={styles.heroDropBeadB} />
-                      <span className={styles.heroDropBeadC} />
-                    </div>
+                      <div className={styles.heroCenterFlow} aria-hidden="true">
+                        <span className={styles.heroDropBeadA} />
+                        <span className={styles.heroDropBeadB} />
+                        <span className={styles.heroDropBeadC} />
+                      </div>
 
-                    <Image
-                      src="/images/services/iqa-hero-hourglass.png"
-                      alt="3D transparent glass hourglass funnel with glowing blue intent flow"
-                      width={1024}
-                      height={1024}
-                      priority
-                      className={styles.heroHourglassImg}
-                    />
+                      <Image
+                        src="/images/services/iqa-hero-hourglass.png"
+                        alt="3D transparent glass hourglass funnel with glowing blue intent flow"
+                        width={1024}
+                        height={1024}
+                        priority
+                        className={styles.heroHourglassImg}
+                      />
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </div>
           </div>
@@ -294,26 +265,11 @@ export function IqaGlassStagePage({
           className={`${styles.stageSection} ${styles.stageProblemSection}`}
           aria-label={offering.problem.kicker}
           data-testid="service-section-the-problem"
-          onPointerMove={(event) => {
-            if (reducedMotion) return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            if (rect.width <= 0 || rect.height <= 0) return;
-            const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-            const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-            setProblemPointer({
-              x: Math.max(-1, Math.min(1, nx)),
-              y: Math.max(-1, Math.min(1, ny)),
-            });
-          }}
-          onPointerLeave={() => {
-            setProblemPointer({ x: 0, y: 0 });
-          }}
         >
-          <IqaProblemBackdrop
-            scrollProgress={sectionProgress[1] ?? 0}
-            pointerX={problemPointer.x}
-            pointerY={problemPointer.y}
-            reducedMotion={reducedMotion}
+          <HomeIqaSectionBackdrop
+            variant="waveB"
+            flipX
+            testId="section-3d-backdrop"
           />
           <div className={styles.container}>
             <div className={styles.splitGrid}>
@@ -335,6 +291,7 @@ export function IqaGlassStagePage({
                 <IqaProblem3DStage
                   scrollProgress={sectionProgress[1] ?? 0}
                   reducedMotion={reducedMotion}
+                  variant={offering.slug === 'pql' ? 'pql' : 'iqa'}
                 />
               </div>
             </div>
@@ -350,26 +307,10 @@ export function IqaGlassStagePage({
           className={`${styles.stageSection} ${styles.stageWhatWeDoSection}`}
           aria-label={offering.whatWeDo.kicker}
           data-testid="service-section-what-we-do"
-          onPointerMove={(event) => {
-            if (reducedMotion) return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            if (rect.width <= 0 || rect.height <= 0) return;
-            const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-            const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-            setWhatWeDoPointer({
-              x: Math.max(-1, Math.min(1, nx)),
-              y: Math.max(-1, Math.min(1, ny)),
-            });
-          }}
-          onPointerLeave={() => {
-            setWhatWeDoPointer({ x: 0, y: 0 });
-          }}
         >
-          <IqaWhatWeDoBackdrop
-            scrollProgress={sectionProgress[2] ?? 0}
-            pointerX={whatWeDoPointer.x}
-            pointerY={whatWeDoPointer.y}
-            reducedMotion={reducedMotion}
+          <HomeIqaSectionBackdrop
+            variant="waveC"
+            testId="section-3d-backdrop"
           />
           <div className={styles.container}>
             <div className={styles.splitGrid}>
@@ -410,26 +351,11 @@ export function IqaGlassStagePage({
           className={`${styles.stageSection} ${styles.stageWhatYouGetSection}`}
           aria-label={offering.whatWeGet.kicker}
           data-testid="service-section-what-we-get"
-          onPointerMove={(event) => {
-            if (reducedMotion) return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            if (rect.width <= 0 || rect.height <= 0) return;
-            const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-            const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-            setWhatYouGetPointer({
-              x: Math.max(-1, Math.min(1, nx)),
-              y: Math.max(-1, Math.min(1, ny)),
-            });
-          }}
-          onPointerLeave={() => {
-            setWhatYouGetPointer({ x: 0, y: 0 });
-          }}
         >
-          <IqaWhatYouGetBackdrop
-            scrollProgress={sectionProgress[3] ?? 0}
-            pointerX={whatYouGetPointer.x}
-            pointerY={whatYouGetPointer.y}
-            reducedMotion={reducedMotion}
+          <HomeIqaSectionBackdrop
+            variant="waveA"
+            flipX
+            testId="section-3d-backdrop"
           />
           <div className={styles.container}>
             <div className={styles.splitGrid}>
@@ -509,26 +435,10 @@ export function IqaGlassStagePage({
           className={`${styles.stageSection} ${styles.stageResultSection}`}
           aria-label={offering.result.kicker}
           data-testid="service-section-the-result"
-          onPointerMove={(event) => {
-            if (reducedMotion) return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            if (rect.width <= 0 || rect.height <= 0) return;
-            const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-            const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-            setResultPointer({
-              x: Math.max(-1, Math.min(1, nx)),
-              y: Math.max(-1, Math.min(1, ny)),
-            });
-          }}
-          onPointerLeave={() => {
-            setResultPointer({ x: 0, y: 0 });
-          }}
         >
-          <IqaResultBackdrop
-            scrollProgress={sectionProgress[4] ?? 0}
-            pointerX={resultPointer.x}
-            pointerY={resultPointer.y}
-            reducedMotion={reducedMotion}
+          <HomeIqaSectionBackdrop
+            variant="waveB"
+            testId="section-3d-backdrop"
           />
           <div className={styles.container}>
             <div className={styles.splitGrid}>
@@ -626,26 +536,11 @@ export function IqaGlassStagePage({
           className={`${styles.stageSection} ${styles.stageMeasureSection}`}
           aria-label={offering.howWeMeasure.kicker}
           data-testid="service-section-how-we-measure"
-          onPointerMove={(event) => {
-            if (reducedMotion) return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            if (rect.width <= 0 || rect.height <= 0) return;
-            const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-            const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-            setMeasurePointer({
-              x: Math.max(-1, Math.min(1, nx)),
-              y: Math.max(-1, Math.min(1, ny)),
-            });
-          }}
-          onPointerLeave={() => {
-            setMeasurePointer({ x: 0, y: 0 });
-          }}
         >
-          <IqaMeasureBackdrop
-            scrollProgress={sectionProgress[5] ?? 0}
-            pointerX={measurePointer.x}
-            pointerY={measurePointer.y}
-            reducedMotion={reducedMotion}
+          <HomeIqaSectionBackdrop
+            variant="waveC"
+            flipX
+            testId="section-3d-backdrop"
           />
           <div className={styles.container}>
             <div className={styles.splitGrid}>
@@ -677,36 +572,14 @@ export function IqaGlassStagePage({
           className={`${styles.stageSection} ${styles.stageProofSection}`}
           aria-label={offering.proof.kicker}
           data-testid="service-section-proof"
-          onPointerMove={(event) => {
-            if (reducedMotion) return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            if (rect.width <= 0 || rect.height <= 0) return;
-            const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-            const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-            setProofPointer({
-              x: Math.max(-1, Math.min(1, nx)),
-              y: Math.max(-1, Math.min(1, ny)),
-            });
-          }}
-          onPointerLeave={() => {
-            setProofPointer({ x: 0, y: 0 });
-          }}
         >
-          <IqaProofBackdrop
-            scrollProgress={sectionProgress[6] ?? 0}
-            pointerX={proofPointer.x}
-            pointerY={proofPointer.y}
-            reducedMotion={reducedMotion}
+          <HomeIqaSectionBackdrop
+            variant="waveA"
+            testId="section-3d-backdrop"
           />
           <div className={styles.container}>
             <motion.div
               className={styles.proofSingleLayout}
-              style={
-                {
-                  '--df-proof-mx': (reducedMotion ? 0 : proofPointer.x).toFixed(3),
-                  '--df-proof-my': (reducedMotion ? 0 : proofPointer.y).toFixed(3),
-                } as CSSProperties
-              }
               {...FADE_ENTRY}
             >
               <span className={styles.proofStagePill}>7. {offering.proof.kicker}</span>
@@ -720,9 +593,19 @@ export function IqaGlassStagePage({
                       <p className={styles.quoteBody}>{item.quote}</p>
                       <footer className={styles.quoteAuthorRow}>
                         <span className={styles.quoteAvatarBadge} aria-hidden="true">
-                          VP
+                          {item.author
+                            .split(/\s+/)
+                            .map((w) => w[0])
+                            .filter(Boolean)
+                            .slice(0, 2)
+                            .join('')
+                            .toUpperCase() || 'VP'}
                         </span>
-                        <span className={styles.quoteAuthor}>{item.author}</span>
+                        <span className={styles.quoteAuthor}>
+                          {item.author}
+                          {item.role ? ` — ${item.role}` : ''}
+                          {item.company ? ` · ${item.company}` : ''}
+                        </span>
                       </footer>
                     </blockquote>
                   </div>
@@ -744,56 +627,64 @@ export function IqaGlassStagePage({
           ref={(el) => {
             sectionRefs.current[7] = el;
           }}
-          className={`${styles.stageSection} ${styles.stageCtaSection}`}
+          className={homeCtaStyles.finalCtaSection}
           aria-labelledby="service-cta-heading"
           data-testid="service-section-cta"
-          onPointerMove={(event) => {
-            if (reducedMotion) return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            if (rect.width <= 0 || rect.height <= 0) return;
-            const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-            const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-            setCtaPointer({
-              x: Math.max(-1, Math.min(1, nx)),
-              y: Math.max(-1, Math.min(1, ny)),
-            });
-          }}
-          onPointerLeave={() => {
-            setCtaPointer({ x: 0, y: 0 });
-          }}
         >
-          <IqaCtaBackdrop
-            scrollProgress={sectionProgress[7] ?? 0}
-            pointerX={ctaPointer.x}
-            pointerY={ctaPointer.y}
-            reducedMotion={reducedMotion}
+          <HomeIqaSectionBackdrop
+            variant="waveC"
+            flipX
+            testId="section-3d-backdrop"
           />
-          <div className={styles.container}>
-            <div className={styles.splitGrid}>
-              <motion.div className={`${styles.copyCol} ${styles.ctaCopyCol}`} {...FADE_ENTRY}>
-                <span className={styles.ctaStagePill}>8. CTA</span>
-                <h2 id="service-cta-heading" className={styles.sectionHeading}>
-                  {offering.cta.headingLine}{' '}
-                  <span className={styles.heroHighlight}>
+          <div className={homeCtaStyles.inner}>
+            <motion.div
+              className={homeCtaStyles.editorialRow}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{ duration: 0.35 }}
+            >
+              <div className={homeCtaStyles.headlineCol}>
+                <h2 id="service-cta-heading" className={homeCtaStyles.heading}>
+                  <span className={homeCtaStyles.headingLine}>
+                    {offering.cta.headingLine}{' '}
+                  </span>
+                  <span className={homeCtaStyles.headingHighlight}>
                     {offering.cta.headingHighlight}
                   </span>
                 </h2>
-                <p className={styles.bodyLead}>{offering.cta.copy}</p>
-                <div className={styles.ctaRow}>
-                  <Link href="/contact-us" className={styles.primaryGlassBtn}>
-                    <span>{offering.cta.ctaLabel}</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </Link>
-                </div>
-              </motion.div>
-
-              <div className={styles.visualCol} aria-hidden="true">
-                <IqaCta3DStage
-                  scrollProgress={sectionProgress[7] ?? 0}
-                  reducedMotion={reducedMotion}
-                />
+                <p className={homeCtaStyles.supporting}>{offering.cta.copy}</p>
               </div>
-            </div>
+
+              <div className={homeCtaStyles.ctaCol}>
+                <Link href="/contact-us" className={homeCtaStyles.signalAuditBtn}>
+                  <span className={homeCtaStyles.btnCurtainClip} aria-hidden="true">
+                    <span className={homeCtaStyles.btnCurtain} />
+                  </span>
+                  <span className={homeCtaStyles.btnMainLabel}>
+                    {offering.cta.ctaLabel}
+                  </span>
+                  <span className={homeCtaStyles.btnDivider} aria-hidden="true" />
+                  <span className={homeCtaStyles.btnArrowBox} aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className={homeCtaStyles.ctaArrow}
+                    >
+                      <path
+                        d="M7 17L17 7M9 7H17V15"
+                        stroke="currentColor"
+                        strokeWidth="2.1"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </Link>
+              </div>
+            </motion.div>
           </div>
         </section>
 
@@ -803,94 +694,88 @@ export function IqaGlassStagePage({
           ref={(el) => {
             sectionRefs.current[8] = el;
           }}
-          className={`${styles.stageSection} ${styles.stageFaqSection}`}
-          aria-label={offering.faq.kicker}
+          className={homeFaqStyles.faqSection}
+          aria-labelledby="service-faq-heading"
           data-testid="service-section-faq"
-          onPointerMove={(event) => {
-            if (reducedMotion) return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            if (rect.width <= 0 || rect.height <= 0) return;
-            const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-            const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-            setFaqPointer({
-              x: Math.max(-1, Math.min(1, nx)),
-              y: Math.max(-1, Math.min(1, ny)),
-            });
-          }}
-          onPointerLeave={() => {
-            setFaqPointer({ x: 0, y: 0 });
-          }}
         >
-          <IqaFaqBackdrop
-            scrollProgress={sectionProgress[8] ?? 0}
-            pointerX={faqPointer.x}
-            pointerY={faqPointer.y}
-            reducedMotion={reducedMotion}
+          <HomeIqaSectionBackdrop
+            variant="waveA"
+            testId="section-3d-backdrop"
           />
-          <div className={styles.container}>
-            <div className={styles.splitGrid}>
-              <motion.div className={`${styles.copyCol} ${styles.faqCopyCol}`} {...FADE_ENTRY}>
-                <span className={styles.faqStagePill}>9. {offering.faq.kicker}</span>
-                <h2 className={styles.faqHeading}>Frequently Asked Questions</h2>
+          <div className={homeFaqStyles.inner}>
+            <div className={homeFaqStyles.introCol}>
+              <p className={homeFaqStyles.kicker}>{offering.faq.kicker}</p>
+              <h2 id="service-faq-heading" className={homeFaqStyles.heading}>
+                Frequently Asked Questions
+              </h2>
+              <p className={homeFaqStyles.subtext}>
+                Answers on how this service works, what we need before we start, and
+                how engagements are structured.
+              </p>
+              <Link href="/contact-us" className={homeFaqStyles.contactCta}>
+                <span>Talk to Our Sales Team</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12H19M13 6L19 12L13 18"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+            </div>
 
-                <div className={styles.faqStack}>
-                  {offering.faq.items.map((item, idx) => {
-                    const isOpen = openFaqIndex === idx;
-                    const answerId = `iqa-faq-answer-${idx}`;
-                    return (
-                      <div
-                        key={item.question}
-                        className={`${styles.faqPillCard} ${
-                          isOpen ? styles.faqPillCardOpen : ''
-                        }`}
+            <div className={homeFaqStyles.accordionList}>
+              {offering.faq.items.map((item, idx) => {
+                const isOpen = openFaqIndex === idx;
+                const answerId = `iqa-faq-answer-${idx}`;
+                return (
+                  <div
+                    key={item.question}
+                    className={`${homeFaqStyles.faqItem} ${
+                      isOpen ? homeFaqStyles.faqItemOpen : ''
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      className={homeFaqStyles.faqTrigger}
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    >
+                      <span className={homeFaqStyles.faqQuestion}>{item.question}</span>
+                      <span className={homeFaqStyles.faqPlus} aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                          <path
+                            d="M12 5V19M5 12H19"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </span>
+                    </button>
+                    {isOpen ? (
+                      <motion.div
+                        id={answerId}
+                        className={homeFaqStyles.faqPanel}
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.2 }}
                       >
-                        <button
-                          type="button"
-                          className={styles.faqTrigger}
-                          aria-expanded={isOpen}
-                          aria-controls={answerId}
-                          onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                        >
-                          <span>{item.question}</span>
-                          <span className={styles.faqPlusIcon} aria-hidden="true">
-                            {isOpen ? (
-                              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                                <path
-                                  d="M2.5 7H11.5"
-                                  stroke="currentColor"
-                                  strokeWidth="1.7"
-                                  strokeLinecap="round"
-                                />
-                              </svg>
-                            ) : (
-                              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                                <path
-                                  d="M7 2.5V11.5M2.5 7H11.5"
-                                  stroke="currentColor"
-                                  strokeWidth="1.7"
-                                  strokeLinecap="round"
-                                />
-                              </svg>
-                            )}
-                          </span>
-                        </button>
-                        {isOpen && (
-                          <div id={answerId} className={styles.faqAnswerPanel}>
-                            {item.answer}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </motion.div>
-
-              <div className={styles.visualCol} aria-hidden="true">
-                <IqaFaq3DStage
-                  scrollProgress={sectionProgress[8] ?? 0}
-                  reducedMotion={reducedMotion}
-                />
-              </div>
+                        <p className={homeFaqStyles.faqAnswer}>{item.answer}</p>
+                      </motion.div>
+                    ) : null}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

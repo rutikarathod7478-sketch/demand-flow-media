@@ -42,9 +42,9 @@ describe('DemandFlow Media Enterprise Homepage', () => {
       .querySelectorAll('a');
     expect(Array.from(navLinks).map((a) => a.textContent)).toEqual([
       'Home',
-      'Who We Are',
-      'Blog',
       'Services',
+      'Blog',
+      'Who We Are',
       'Careers',
       'Contact Us',
     ]);
@@ -61,7 +61,7 @@ describe('DemandFlow Media Enterprise Homepage', () => {
       'numbering-section',
       'trust-logos-section',
     ]);
-    expect(screen.getAllByTestId('home-iqa-section-backdrop')).toHaveLength(10);
+    expect(screen.getAllByTestId('home-iqa-section-backdrop')).toHaveLength(9);
     expect(screen.getByTestId('site-footer')).toBeTruthy();
   });
 

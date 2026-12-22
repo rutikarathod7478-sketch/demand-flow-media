@@ -9,7 +9,6 @@ import {
   getServiceOfferingBySlug,
   SERVICE_OFFERING_SLUGS,
 } from '@/features/services/service-pages.data';
-import { ServiceOfferingPage } from '@/features/services/ServiceOfferingPage';
 import { buildPageMetadata, getSiteUrl, SITE_NAME } from '@/lib/seo/metadata';
 
 interface ServiceDetailRouteProps {
@@ -31,10 +30,11 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: offering.title,
-    description: offering.hero.subtitle,
+    title: offering.seo?.title ?? offering.title,
+    description: offering.seo?.description ?? offering.hero.subtitle,
     path: `/services/${offering.slug}`,
     keywords: [
+      ...(offering.seo?.keywords ?? []),
       offering.title,
       offering.shortName,
       offering.group,
@@ -71,14 +71,42 @@ export default async function ServiceDetailRoute({ params }: ServiceDetailRouteP
           url: `${siteUrl}/services/${offering.slug}`,
         }}
       />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: offering.faq.items.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          })),
+        }}
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Services',
+              item: `${siteUrl}/services`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: offering.title,
+              item: `${siteUrl}/services/${offering.slug}`,
+            },
+          ],
+        }}
+      />
       <Navbar />
       <main id="main-content">
         <ErrorBoundary fallbackTitle="Unable to display this service program.">
-          {offering.slug === 'iqa' ? (
-            <IqaGlassStagePage offering={offering} />
-          ) : (
-            <ServiceOfferingPage offering={offering} />
-          )}
+          <IqaGlassStagePage offering={offering} />
         </ErrorBoundary>
       </main>
       <Footer />

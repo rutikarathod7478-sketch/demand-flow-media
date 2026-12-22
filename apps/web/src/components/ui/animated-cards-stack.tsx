@@ -12,7 +12,7 @@ import {
 import * as React from 'react';
 import styles from './animated-cards-stack.module.css';
 
-export type CardVariant = 'light' | 'dark' | 'glass';
+export type CardVariant = 'light' | 'dark' | 'glass' | 'frameless';
 
 interface ReviewProps extends React.HTMLAttributes<HTMLDivElement> {
   rating: number;
@@ -140,7 +140,9 @@ export const CardTransformed = React.forwardRef<HTMLElement, CardStickyProps>(
         ? styles.cardDark
         : variant === 'glass'
           ? styles.cardGlass
-          : styles.cardLight;
+          : variant === 'frameless'
+            ? styles.cardFrameless
+            : styles.cardLight;
 
     const cardStyle: HTMLMotionProps<'article'>['style'] = {
       top: index * incrementY,

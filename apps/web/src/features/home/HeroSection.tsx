@@ -1,10 +1,10 @@
 'use client';
 
 import { MotionConfig, motion } from 'motion/react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { HomeIqaSectionBackdrop } from './HomeIqaSectionBackdrop';
 import styles from './HeroSection.module.css';
 
 interface DecisionSignalNode {
@@ -107,7 +107,17 @@ export function HeroSection() {
         aria-labelledby="hero-heading"
         data-testid="hero-section"
       >
-        <HomeIqaSectionBackdrop variant="waveA" flipX priority />
+        <div className={styles.heroBgWrap} aria-hidden="true">
+          <Image
+            src="/images/hero/hero-team-bg.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className={styles.heroBgImage}
+          />
+          <div className={styles.heroBgOverlay} />
+        </div>
         <div className={styles.inner}>
           <motion.div
             className={styles.content}
@@ -118,8 +128,8 @@ export function HeroSection() {
             <span className={styles.eyebrow}>The Problem</span>
 
             <h1 id="hero-heading" className={styles.headline}>
-              By the Time They Fill a Form,{' '}
-              <span className={styles.headlineHighlight}>the Decision Is Half Made.</span>
+              Pipeline Built on Signals,{' '}
+              <span className={styles.headlineHighlight}>Not Form Fills.</span>
             </h1>
 
             <p className={styles.subheadline}>

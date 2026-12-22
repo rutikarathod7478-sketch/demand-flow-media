@@ -74,6 +74,18 @@
     inset 0 -2px 6px rgba(255, 255, 255, 0.52);
 }
 
+.cardFrameless {
+  align-items: stretch;
+  justify-content: stretch;
+  gap: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  overflow: visible;
+}
+
 .starsWrap {
   display: inline-flex;
   align-items: center;

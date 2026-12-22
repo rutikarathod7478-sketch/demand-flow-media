@@ -1,61 +1,78 @@
 'use client';
 
 import { MotionConfig, motion } from 'motion/react';
+import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
 import styles from './CareersFinalCtaSection.module.css';
 
-export interface CareersFinalCtaSectionProps {
-  onApplyToday: () => void;
-}
-
-export function CareersFinalCtaSection({ onApplyToday }: CareersFinalCtaSectionProps) {
+export function CareersFinalCtaSection() {
   return (
     <MotionConfig reducedMotion="user">
       <section
-        className={styles.ctaSection}
+        className={styles.finalCtaSection}
         aria-labelledby="careers-final-cta-heading"
         data-testid="careers-final-cta-section"
       >
+        <HomeIqaSectionBackdrop variant="waveC" flipX />
         <div className={styles.inner}>
           <motion.div
-            className={styles.banner}
-            initial={{ opacity: 0, y: 18 }}
+            className={styles.editorialRow}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.35 }}
           >
-            <div className={styles.content}>
+            <div className={styles.headlineCol}>
               <h2 id="careers-final-cta-heading" className={styles.heading}>
-                Your Next Opportunity Starts Here
+                <span className={styles.headingLine}>Apply now. </span>
+                <span className={styles.headingHighlight}>Join the team.</span>
               </h2>
               <p className={styles.supporting}>
-                Become part of DemandFlow Media and contribute to collaborative,
-                quality-focused B2B growth teams.
+                Write to{' '}
+                <a
+                  href="mailto:hr@demandflowmedia.com"
+                  style={{
+                    color: 'var(--df-brand-blue)',
+                    textDecoration: 'underline',
+                    textUnderlineOffset: '2px',
+                    cursor: 'pointer',
+                    fontWeight: 500,
+                  }}
+                >
+                  hr@demandflowmedia.com
+                </a>{' '}
+                with
+                your resume, the role you have in mind and a few lines on why it fits.
               </p>
+            </div>
+
+            <div className={styles.ctaCol}>
               <a
-                href="#application-form"
-                onClick={(event) => {
-                  event.preventDefault();
-                  onApplyToday();
-                }}
-                className={styles.ctaButton}
+                href="mailto:hr@demandflowmedia.com"
+                className={styles.signalAuditBtn}
                 data-testid="careers-apply-today-cta"
               >
-                <span>Apply Today</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M5 12H19M13 6L19 12L13 18"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <span className={styles.btnCurtainClip} aria-hidden="true">
+                  <span className={styles.btnCurtain} />
+                </span>
+                <span className={styles.btnMainLabel}>Send your resume</span>
+                <span className={styles.btnDivider} aria-hidden="true" />
+                <span className={styles.btnArrowBox} aria-hidden="true">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className={styles.ctaArrow}
+                  >
+                    <path
+                      d="M7 17L17 7M9 7H17V15"
+                      stroke="currentColor"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
               </a>
             </div>
           </motion.div>

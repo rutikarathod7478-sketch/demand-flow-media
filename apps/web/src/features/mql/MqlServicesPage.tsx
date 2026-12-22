@@ -4,6 +4,9 @@ import { MotionConfig, motion } from 'motion/react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
+import homeCtaStyles from '@/features/home/FinalCtaSection.module.css';
+import homeFaqStyles from '@/features/home/FaqSection.module.css';
 import { SectionGlass3DBackdrop } from '@/features/services/SectionGlass3DBackdrop';
 import { Mql3DViewportStage } from './Mql3DViewportStage';
 import {
@@ -684,44 +687,66 @@ export function MqlServicesPage() {
           ref={(el) => {
             sectionRefs.current[7] = el;
           }}
-          className={`${styles.stageSection} ${styles.stageSectionLight}`}
+          className={homeCtaStyles.finalCtaSection}
           aria-labelledby="mql-cta-heading"
           data-testid="mql-section-8-cta"
         >
-          <SectionGlass3DBackdrop
-            scrollProgress={sectionScrollMap[7] ?? 0}
-            variant="b"
-            reducedMotion={reducedMotion}
+          <HomeIqaSectionBackdrop
+            variant="waveC"
+            flipX
+            testId="section-3d-backdrop"
           />
-          <div className={styles.container}>
-            <div className={styles.splitLayout}>
-              <motion.div
-                className={styles.textColumn}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.4 }}
-              >
-                <span className={styles.stageBadge}>{MQL_CTA_CONTENT.pill}</span>
-                <h2 id="mql-cta-heading" className={styles.sectionTitle}>
-                  {MQL_CTA_CONTENT.heading}
+          <div className={homeCtaStyles.inner}>
+            <motion.div
+              className={homeCtaStyles.editorialRow}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{ duration: 0.35 }}
+            >
+              <div className={homeCtaStyles.headlineCol}>
+                <h2 id="mql-cta-heading" className={homeCtaStyles.heading}>
+                  <span className={homeCtaStyles.headingLine}>
+                    Ready to Supercharge{' '}
+                  </span>
+                  <span className={homeCtaStyles.headingHighlight}>
+                    Your Pipeline?
+                  </span>
                 </h2>
-                <p className={styles.leadText}>{MQL_CTA_CONTENT.description}</p>
-                <div className={styles.ctaGroup}>
-                  <Link href="/contact-us" className={styles.primaryBtn}>
-                    <span>{MQL_CTA_CONTENT.buttonLabel}</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </Link>
-                </div>
-              </motion.div>
+                <p className={homeCtaStyles.supporting}>
+                  {MQL_CTA_CONTENT.description}
+                </p>
+              </div>
 
-              <Mql3DViewportStage
-                variant="cta-rocket"
-                scrollProgress={sectionScrollMap[7] ?? 0}
-                reducedMotion={reducedMotion}
-                ariaLabel="3D blue and silver rocket launching from circular glass platform"
-              />
-            </div>
+              <div className={homeCtaStyles.ctaCol}>
+                <Link href="/contact-us" className={homeCtaStyles.signalAuditBtn}>
+                  <span className={homeCtaStyles.btnCurtainClip} aria-hidden="true">
+                    <span className={homeCtaStyles.btnCurtain} />
+                  </span>
+                  <span className={homeCtaStyles.btnMainLabel}>
+                    {MQL_CTA_CONTENT.buttonLabel}
+                  </span>
+                  <span className={homeCtaStyles.btnDivider} aria-hidden="true" />
+                  <span className={homeCtaStyles.btnArrowBox} aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className={homeCtaStyles.ctaArrow}
+                    >
+                      <path
+                        d="M7 17L17 7M9 7H17V15"
+                        stroke="currentColor"
+                        strokeWidth="2.1"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </Link>
+              </div>
+            </motion.div>
           </div>
         </section>
 
@@ -731,74 +756,88 @@ export function MqlServicesPage() {
           ref={(el) => {
             sectionRefs.current[8] = el;
           }}
-          className={styles.stageSection}
+          className={homeFaqStyles.faqSection}
           aria-labelledby="mql-faq-heading"
           data-testid="mql-section-9-faq"
         >
-          <SectionGlass3DBackdrop
-            scrollProgress={sectionScrollMap[8] ?? 0}
-            variant="a"
-            reducedMotion={reducedMotion}
+          <HomeIqaSectionBackdrop
+            variant="waveA"
+            testId="section-3d-backdrop"
           />
-          <div className={styles.container}>
-            <div className={styles.splitLayout}>
-              <motion.div
-                className={styles.textColumn}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.4 }}
-              >
-                <span className={styles.stageBadge}>{MQL_FAQ_CONTENT.pill}</span>
-                <h2 id="mql-faq-heading" className={styles.sectionTitle}>
-                  {MQL_FAQ_CONTENT.heading}
-                </h2>
+          <div className={homeFaqStyles.inner}>
+            <div className={homeFaqStyles.introCol}>
+              <p className={homeFaqStyles.kicker}>FAQ</p>
+              <h2 id="mql-faq-heading" className={homeFaqStyles.heading}>
+                {MQL_FAQ_CONTENT.heading}
+              </h2>
+              <p className={homeFaqStyles.subtext}>
+                Clear answers on our MQL qualification engine, verification standards,
+                and how we hand off ready-to-work leads to your sales team.
+              </p>
+              <Link href="/contact-us" className={homeFaqStyles.contactCta}>
+                <span>Talk to Our Sales Team</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12H19M13 6L19 12L13 18"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+            </div>
 
-                <div className={styles.faqList}>
-                  {MQL_FAQ_CONTENT.items.map((item, idx) => {
-                    const isOpen = openFaqIdx === idx;
-                    const answerId = `mql-faq-answer-${idx}`;
-                    return (
-                      <div
-                        key={item.question}
-                        className={`${styles.faqCard} ${isOpen ? styles.faqCardOpen : ''}`}
+            <div className={homeFaqStyles.accordionList}>
+              {MQL_FAQ_CONTENT.items.map((item, idx) => {
+                const isOpen = openFaqIdx === idx;
+                const answerId = `mql-faq-answer-${idx}`;
+                return (
+                  <div
+                    key={item.question}
+                    className={`${homeFaqStyles.faqItem} ${
+                      isOpen ? homeFaqStyles.faqItemOpen : ''
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      className={homeFaqStyles.faqTrigger}
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    >
+                      <span className={homeFaqStyles.faqQuestion}>{item.question}</span>
+                      <span className={homeFaqStyles.faqPlus} aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                          <path
+                            d="M12 5V19M5 12H19"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </span>
+                    </button>
+                    {isOpen ? (
+                      <motion.div
+                        id={answerId}
+                        className={homeFaqStyles.faqPanel}
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.2 }}
                       >
-                        <button
-                          type="button"
-                          className={styles.faqButton}
-                          aria-expanded={isOpen}
-                          aria-controls={answerId}
-                          onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                        >
-                          <span>{item.question}</span>
-                          <span className={styles.faqIcon} aria-hidden="true">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                              <path
-                                d="M12 5V19M5 12H19"
-                                stroke="currentColor"
-                                strokeWidth="2.2"
-                                strokeLinecap="round"
-                              />
-                            </svg>
-                          </span>
-                        </button>
-                        {isOpen && (
-                          <div id={answerId} className={styles.faqAnswer}>
-                            {item.answer}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </motion.div>
-
-              <Mql3DViewportStage
-                variant="faq-question"
-                scrollProgress={sectionScrollMap[8] ?? 0}
-                reducedMotion={reducedMotion}
-                ariaLabel="3D transparent blue glass question mark with orbiting ring and floating spheres"
-              />
+                        <p className={homeFaqStyles.faqAnswer}>{item.answer}</p>
+                      </motion.div>
+                    ) : null}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

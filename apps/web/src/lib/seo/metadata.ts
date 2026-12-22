@@ -11,10 +11,13 @@ export function getSiteUrl(): string {
 
 export interface PageSeoInput {
   title: string;
+  absoluteTitle?: boolean;
   description: string;
   path: string;
+  canonicalUrl?: string;
   keywords?: string[];
   ogImage?: string;
+  ogImageAlt?: string;
   type?: 'website' | 'article';
   noIndex?: boolean;
   publishedTime?: string;
@@ -24,10 +27,13 @@ export interface PageSeoInput {
 
 export function buildPageMetadata({
   title,
+  absoluteTitle = false,
   description,
   path,
+  canonicalUrl,
   keywords = [],
   ogImage = '/images/brand/demandflow-og.svg',
+  ogImageAlt,
   type = 'website',
   noIndex = false,
   publishedTime,
@@ -35,13 +41,14 @@ export function buildPageMetadata({
   tags,
 }: PageSeoInput): Metadata {
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     keywords,
     alternates: {
-      canonical: normalizedPath,
+      canonical: canonicalUrl ?? normalizedPath,
     },
     ...(noIndex
       ? {
@@ -57,9 +64,9 @@ export function buildPageMetadata({
           },
         }),
     openGraph: {
-      title: `${title} | ${SITE_NAME}`,
+      title: fullTitle,
       description,
-      url: normalizedPath,
+      url: canonicalUrl ?? normalizedPath,
       siteName: SITE_NAME,
       type,
       ...(type === 'article' && publishedTime ? { publishedTime } : {}),
@@ -70,13 +77,13 @@ export function buildPageMetadata({
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `${title} — ${SITE_NAME}`,
+          alt: ogImageAlt ?? `${title} — ${SITE_NAME}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${title} | ${SITE_NAME}`,
+      title: fullTitle,
       description,
       images: [ogImage],
     },

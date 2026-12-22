@@ -1,10 +1,37 @@
 .heroSection {
   position: relative;
   isolation: isolate;
-  overflow-x: clip;
+  overflow: hidden;
   contain: layout style;
   padding-block: var(--df-space-12) var(--df-space-16);
   background: #eaf3ff;
+}
+
+.heroBgWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heroBgImage {
+  object-fit: cover;
+  object-position: center 24%;
+  filter: blur(6px);
+  transform: scale(1.06);
+  opacity: 0.9;
+}
+
+.heroBgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(234, 243, 255, 0.84) 0%,
+    rgba(227, 236, 252, 0.72) 52%,
+    rgba(234, 243, 255, 0.82) 100%
+  );
 }
 
 @media (min-width: 1024px) {
