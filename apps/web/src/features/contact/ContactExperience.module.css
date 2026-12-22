@@ -1,13 +1,42 @@
 .contactSection {
   position: relative;
   isolation: isolate;
-  overflow-x: clip;
+  overflow: hidden;
   contain: layout style;
   padding-block: clamp(3rem, 6vw, 5.5rem);
   background: #eaf3ff;
   min-height: calc(100svh - 6rem);
   display: flex;
   align-items: center;
+}
+
+.heroBgWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #dce8fa;
+}
+
+.heroBgImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: none;
+  transform: none;
+}
+
+.heroBgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(234, 243, 255, 0.34) 0%,
+    rgba(240, 247, 255, 0.16) 48%,
+    rgba(227, 236, 252, 0.26) 100%
+  );
 }
 
 .inner {
@@ -669,4 +698,207 @@
   background-color: var(--df-brand-blue);
   color: #ffffff;
   transform: translateY(-1px);
+}
+
+/* ---- Redesigned Hero Visual & Directory Section ---- */
+.heroVisualCard {
+  margin: 0;
+  border-radius: 1.35rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px) saturate(135%);
+  padding: 0.75rem;
+  box-shadow:
+    0 24px 50px -22px rgba(11, 99, 206, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.heroVisualFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.95rem;
+  overflow: hidden;
+  background: #eaf3ff;
+}
+
+.heroVisualImg {
+  object-fit: cover;
+  object-position: center;
+}
+
+.heroVisualCaption {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.4rem 0.2rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--df-brand-navy);
+}
+
+.visualStatusDot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00c4cc 0%, #0b63ce 100%);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.16);
+}
+
+.directorySection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-block: clamp(3rem, 6vw, 5rem);
+  background: #e3ecfc;
+  border-top: 1px solid var(--df-border-subtle);
+}
+
+.directoryGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .directoryGrid {
+    grid-template-columns: 0.88fr 1.12fr;
+  }
+}
+
+.officeShowcaseCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.officePhotoFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 22px 46px -22px rgba(11, 99, 206, 0.26);
+}
+
+.officePhotoImg {
+  object-fit: cover;
+  object-position: center;
+}
+
+.officeCard {
+  padding: 1.25rem 1.4rem;
+  border-radius: 1rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 16px 34px -20px rgba(11, 99, 206, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.directCardWide {
+  padding: clamp(1.5rem, 3vw, 2.15rem);
+  border-radius: 1.35rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px) saturate(135%);
+  box-shadow:
+    0 24px 50px -22px rgba(11, 99, 206, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.directoryHeading {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--df-brand-navy);
+}
+
+.directoryLead {
+  margin: 0 0 0.65rem;
+  font-size: 0.92rem;
+  color: var(--df-text-secondary);
+}
+
+.contactTilesGrid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 600px) {
+  .contactTilesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.contactTile {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(191, 219, 254, 0.85);
+  background: linear-gradient(145deg, #f8fbff 0%, #eef5ff 100%);
+  transition:
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    transform var(--df-duration-fast) var(--df-ease-standard),
+    box-shadow var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.contactTile:hover {
+  border-color: var(--df-brand-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -14px rgba(11, 99, 206, 0.28);
+}
+
+.contactTileIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  background: rgba(11, 99, 206, 0.1);
+  color: var(--df-brand-blue);
+  flex-shrink: 0;
+}
+
+.contactTileBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.directLinkProminent {
+  position: relative;
+  z-index: 3;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--df-brand-blue, #0b63ce);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  word-break: break-word;
+}
+
+.directLinkProminent:hover {
+  color: var(--df-brand-navy, #061c4f);
 }

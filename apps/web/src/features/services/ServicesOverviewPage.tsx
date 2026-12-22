@@ -450,7 +450,16 @@ export function ServicesOverviewPage() {
                   your target accounts, identify your first 50 IQAs and show
                   you what signal-qualified pipeline looks like before you
                   commit to a retainer. Prefer to talk first? Email{' '}
-                  <a href="mailto:sales@demandflowmedia.com">
+                  <a
+                    href="mailto:sales@demandflowmedia.com"
+                    style={{
+                      color: 'var(--df-brand-blue)',
+                      textDecoration: 'underline',
+                      textUnderlineOffset: '2px',
+                      cursor: 'pointer',
+                      fontWeight: 500,
+                    }}
+                  >
                     sales@demandflowmedia.com
                   </a>
                   .

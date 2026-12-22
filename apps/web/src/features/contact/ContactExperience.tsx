@@ -9,6 +9,7 @@ import {
   type ContactServiceOption,
   type CreateContactEnquiryInput,
 } from '@demandflow/shared';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
@@ -195,14 +196,20 @@ export function ContactExperience() {
         aria-labelledby="contact-page-heading"
         data-testid="contact-split-section"
       >
-        <HomeIqaSectionBackdrop
-          variant="waveA"
-          priority
-          testId="contact-iqa-backdrop-hero"
-        />
+        <div className={styles.heroBgWrap} aria-hidden="true">
+          <Image
+            src="/images/contact/contact-hero-bg-v2.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className={styles.heroBgImg}
+          />
+          <div className={styles.heroBgOverlay} />
+        </div>
 
         <div className={styles.inner}>
-          {/* Left Column: Headline + CTAs + Who to contact + Office */}
+          {/* Left Column: Headline + CTAs + Bespoke 3D Visual */}
           <div className={styles.leftColumn}>
             <div className={styles.headingBlock}>
               <p className={styles.eyebrow}>Contact Us</p>
@@ -228,36 +235,6 @@ export function ContactExperience() {
                 </a>
               </div>
             </div>
-
-            <div className={styles.directCard} data-testid="contact-direct-card">
-              <p className={styles.directCardTitle}>Who to contact</p>
-              <ul className={styles.contactList}>
-                {WHO_TO_CONTACT.map((item) => (
-                  <li key={item.email} className={styles.contactListItem}>
-                    <span className={styles.contactListLabel}>{item.label}</span>
-                    <a
-                      href={`mailto:${item.email}`}
-                      className={styles.directLink}
-                    >
-                      {item.email}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className={styles.officeBlock} data-testid="office-address">
-              <p className={styles.officeTitle}>Our US office</p>
-              <address className={styles.officeAddress}>
-                United States office: [Street address, suite, city, state and
-                ZIP code to be confirmed]
-                <br />
-                Phone: [to be confirmed]
-                <br />
-                Business hours: 24*7
-              </address>
-            </div>
-
           </div>
 
           {/* Right Column: Elevated Frosted Form Card */}
@@ -513,6 +490,87 @@ export function ContactExperience() {
                 {isSubmitting ? 'Sending...' : 'Request a Signal Audit'}
               </button>
             </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Who to Contact + Office Visual Showcase */}
+      <section
+        className={styles.directorySection}
+        aria-labelledby="contact-directory-heading"
+        data-testid="contact-directory-section"
+      >
+        <HomeIqaSectionBackdrop
+          variant="waveC"
+          flipX
+          testId="contact-iqa-backdrop-directory"
+        />
+        <div className={styles.innerWide}>
+          <div className={styles.directoryGrid}>
+            <div className={styles.officeShowcaseCol}>
+              <div className={styles.officePhotoFrame}>
+                <Image
+                  src="/images/contact/contact-team-office.jpg"
+                  alt="DemandFlow Media strategy workspace"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 480px"
+                  className={styles.officePhotoImg}
+                />
+              </div>
+              <div className={styles.officeCard} data-testid="office-address">
+                <p className={styles.officeTitle}>Our US office</p>
+                <address className={styles.officeAddress}>
+                  United States office: [Street address, suite, city, state and
+                  ZIP code to be confirmed]
+                  <br />
+                  Phone: [to be confirmed]
+                  <br />
+                  Business hours: 24*7
+                </address>
+              </div>
+            </div>
+
+            <div className={styles.directCardWide} data-testid="contact-direct-card">
+              <p className={styles.eyebrow}>Direct Directory</p>
+              <h2 id="contact-directory-heading" className={styles.directoryHeading}>
+                Who to contact
+              </h2>
+              <p className={styles.directoryLead}>
+                Click any email below to reach the right team directly in your email
+                app.
+              </p>
+              <ul className={styles.contactTilesGrid}>
+                {WHO_TO_CONTACT.map((item) => (
+                  <li key={item.email} className={styles.contactTile}>
+                    <span className={styles.contactTileIcon} aria-hidden="true">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                      </svg>
+                    </span>
+                    <div className={styles.contactTileBody}>
+                      <span className={styles.contactListLabel}>{item.label}</span>
+                      <a
+                        href={`mailto:${item.email}`}
+                        className={styles.directLinkProminent}
+                        title={`Send email to ${item.email}`}
+                      >
+                        {item.email}
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>

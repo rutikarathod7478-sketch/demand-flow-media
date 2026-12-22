@@ -41,6 +41,7 @@ describe('DemandFlow Media Contact Us Page', () => {
     const mainSections = Array.from(container.querySelectorAll('main > section'));
     expect(mainSections.map((el) => el.getAttribute('data-testid'))).toEqual([
       'contact-split-section',
+      'contact-directory-section',
       'contact-next-section',
       'contact-faq-section',
     ]);
@@ -54,7 +55,9 @@ describe('DemandFlow Media Contact Us Page', () => {
     ).toBeTruthy();
     expect(screen.getByTestId('contact-direct-card')).toBeTruthy();
     expect(screen.getByText('sales@demandflowmedia.com')).toBeTruthy();
-    expect(screen.getByText('info@demandflowmedia.com')).toBeTruthy();
+    expect(screen.getAllByText('info@demandflowmedia.com').length).toBeGreaterThanOrEqual(
+      1,
+    );
     expect(screen.getByText('dpo@demandflowmedia.com')).toBeTruthy();
     expect(screen.getByTestId('office-address')).toBeTruthy();
 

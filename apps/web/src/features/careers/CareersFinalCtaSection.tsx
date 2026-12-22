@@ -28,7 +28,19 @@ export function CareersFinalCtaSection() {
               </h2>
               <p className={styles.supporting}>
                 Write to{' '}
-                <a href="mailto:hr@demandflowmedia.com">hr@demandflowmedia.com</a> with
+                <a
+                  href="mailto:hr@demandflowmedia.com"
+                  style={{
+                    color: 'var(--df-brand-blue)',
+                    textDecoration: 'underline',
+                    textUnderlineOffset: '2px',
+                    cursor: 'pointer',
+                    fontWeight: 500,
+                  }}
+                >
+                  hr@demandflowmedia.com
+                </a>{' '}
+                with
                 your resume, the role you have in mind and a few lines on why it fits.
               </p>
             </div>
