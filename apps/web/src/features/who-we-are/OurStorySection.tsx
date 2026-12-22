@@ -2,7 +2,7 @@
 
 import { MotionConfig, motion } from 'motion/react';
 import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
-import { COMPANY_FOUNDATION_ITEMS } from './whoWeAre.data';
+import { BY_THE_NUMBERS_STATS } from './whoWeAre.data';
 import styles from './OurStorySection.module.css';
 
 export function OurStorySection() {
@@ -22,32 +22,28 @@ export function OurStorySection() {
             viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.35 }}
           >
-            <p className={styles.kicker}>About DemandFlow Media</p>
+            <p className={styles.kicker}>Our story</p>
             <h2 id="about-demandflow-heading" className={styles.heading}>
-              Signal-Qualified Pipeline Engineered From First-Party Data
+              Our story
             </h2>
             <p className={styles.paragraph}>
-              Most demand generation programs count whitepaper downloads and hand unvetted
-              contacts to sales. By the time a buyer fills out a form, internal evaluation
-              is often half decided.
+              We started in 2020 with a simple observation. Buyers research on their own,
+              as a group, long before they fill out a form. Programs built around form
+              fills were measuring the last step of a journey that had mostly happened
+              already, and sales teams were left chasing contacts who were not ready or
+              were not the decision-maker.
             </p>
             <p className={styles.paragraph}>
-              DemandFlow Media tracks live account buying signals — pricing comparisons,
-              competitor research, tech-stack shifts, and hiring surges — validates the
-              full buying committee through first-party verification, and routes qualified
-              pipeline straight into your CRM.
+              So we built the work around the buyer. We watch for buying signals, map the
+              people involved, verify how to reach them and agree with sales what a good
+              opportunity looks like. Since then we have served enterprise clients and SMB
+              teams across the US, Canada, EMEA and APAC.
             </p>
-            <span className={styles.placeholderNotice}>
-              Core architectural pillars shown — verified founding year &amp; corporate
-              milestones will be added when approved
-            </span>
           </motion.div>
 
-          <div
-            className={styles.timelineCol}
-            aria-label="DemandFlow Media operating foundations"
-          >
-            {COMPANY_FOUNDATION_ITEMS.map((item, idx) => (
+          <div className={styles.timelineCol} aria-label="DemandFlow Media by the numbers">
+            <p className={styles.kicker}>By the numbers</p>
+            {BY_THE_NUMBERS_STATS.map((item, idx) => (
               <motion.article
                 key={item.id}
                 className={styles.milestoneItem}
@@ -57,12 +53,8 @@ export function OurStorySection() {
                 transition={{ duration: 0.32, delay: idx * 0.05 }}
               >
                 <span className={styles.milestoneDot} aria-hidden="true" />
-                <div className={styles.milestoneTop}>
-                  <span className={styles.phaseLabel}>{item.phaseLabel}</span>
-                  <span className={styles.periodTag}>{item.periodTag}</span>
-                </div>
-                <h3 className={styles.milestoneTitle}>{item.title}</h3>
-                <p className={styles.milestoneCopy}>{item.summary}</p>
+                <h3 className={styles.milestoneTitle}>{item.value}</h3>
+                <p className={styles.milestoneCopy}>{item.label}</p>
               </motion.article>
             ))}
           </div>

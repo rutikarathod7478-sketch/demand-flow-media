@@ -2,14 +2,14 @@
 
 import { useMemo, useState } from 'react';
 import { HomeIqaSectionBackdrop } from '@/features/home/HomeIqaSectionBackdrop';
-<<<<<<< HEAD
 import { usePublicCms } from '@/lib/cms/usePublicCms';
 import { ArticleCard } from './ArticleCard';
-import { BLOG_CATEGORIES, type BlogArticle } from './blog.data';
-=======
-import { ArticleCard } from './ArticleCard';
-import { BLOG_CATEGORIES, type BlogArticle, type BlogCategory } from './blog.data';
->>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
+import {
+  BLOG_FILTER_CATEGORIES,
+  BLOG_FILTER_CATEGORY_MAP,
+  type BlogArticle,
+  type BlogFilterCategory,
+} from './blog.data';
 import styles from './BlogDirectorySection.module.css';
 
 const PAGE_SIZE = 6;
@@ -19,28 +19,25 @@ export interface BlogDirectorySectionProps {
 }
 
 export function BlogDirectorySection({ articles }: BlogDirectorySectionProps) {
-<<<<<<< HEAD
   const cms = usePublicCms();
   const activeArticles = cms?.articles ?? articles;
-  const activeCategories = cms?.categories ?? BLOG_CATEGORIES;
+  const activeCategories = useMemo(() => [...BLOG_FILTER_CATEGORIES], []);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'All' | string>('All');
-=======
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<'All' | BlogCategory>('All');
->>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const filteredArticles = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-<<<<<<< HEAD
     return activeArticles.filter((article) => {
-=======
-    return articles.filter((article) => {
->>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
+      const mappedTargets =
+        selectedCategory !== 'All'
+          ? (BLOG_FILTER_CATEGORY_MAP[selectedCategory as BlogFilterCategory] ?? [])
+          : [];
       const matchesCategory =
-        selectedCategory === 'All' || article.category === selectedCategory;
+        selectedCategory === 'All' ||
+        article.category === selectedCategory ||
+        mappedTargets.includes(article.category);
 
       if (!matchesCategory) return false;
       if (!query) return true;
@@ -57,20 +54,12 @@ export function BlogDirectorySection({ articles }: BlogDirectorySectionProps) {
 
       return haystack.includes(query);
     });
-<<<<<<< HEAD
   }, [activeArticles, searchQuery, selectedCategory]);
-=======
-  }, [articles, searchQuery, selectedCategory]);
->>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 
   const visibleArticles = filteredArticles.slice(0, visibleCount);
   const hasMore = visibleCount < filteredArticles.length;
 
-<<<<<<< HEAD
   const handleCategoryChange = (category: 'All' | string) => {
-=======
-  const handleCategoryChange = (category: 'All' | BlogCategory) => {
->>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
     setSelectedCategory(category);
     setVisibleCount(PAGE_SIZE);
   };
@@ -92,15 +81,11 @@ export function BlogDirectorySection({ articles }: BlogDirectorySectionProps) {
       aria-labelledby="recent-blogs-heading"
       data-testid="blog-directory-section"
     >
-<<<<<<< HEAD
       <HomeIqaSectionBackdrop
         variant="waveB"
         flipX
         testId="blog-iqa-backdrop-directory"
       />
-=======
-      <HomeIqaSectionBackdrop variant="waveB" flipX testId="blog-iqa-backdrop-directory" />
->>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
       <div className={styles.inner}>
         <div className={styles.sectionHeader}>
           <p className={styles.sectionKicker}>Latest Publications</p>
@@ -179,11 +164,7 @@ export function BlogDirectorySection({ articles }: BlogDirectorySectionProps) {
             >
               All
             </button>
-<<<<<<< HEAD
             {activeCategories.map((category) => {
-=======
-            {BLOG_CATEGORIES.map((category) => {
->>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
               const isSelected = selectedCategory === category;
               return (
                 <button

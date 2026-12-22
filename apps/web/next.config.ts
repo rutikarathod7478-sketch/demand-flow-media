@@ -1,8 +1,5 @@
 import os from 'node:os';
-<<<<<<< HEAD
 import path from 'node:path';
-=======
->>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
 import type { NextConfig } from 'next';
 
 const apiInternalUrl = process.env.API_INTERNAL_URL || 'http://localhost:4000';
@@ -28,10 +25,7 @@ function getLocalNetworkHosts(): string[] {
 
 const nextConfig: NextConfig = {
   output: 'standalone',
-<<<<<<< HEAD
   outputFileTracingRoot: path.resolve(import.meta.dirname, '../../'),
-=======
->>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
   reactStrictMode: true,
   poweredByHeader: false,
   allowedDevOrigins: getLocalNetworkHosts(),

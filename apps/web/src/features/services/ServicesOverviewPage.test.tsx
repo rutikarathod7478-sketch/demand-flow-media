@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import ServicesPage from '@/app/services/page';
+import { SERVICE_CATALOG_GROUPS } from '@/features/services/services.data';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/services',
@@ -23,99 +24,77 @@ beforeAll(() => {
   }
 });
 
-describe('DemandFlow Media Vertical Scroll-Driven 3D Hourglass Services Page', () => {
+describe('DemandFlow Media Services Overview Page', () => {
   afterEach(() => {
     cleanup();
   });
 
-  it('renders five vertical stage sections with clean dividers and the unbroken scroll-driven hourglass', () => {
+  it('renders hero, three service groups, fit steps, segments, testimonials, CTA and FAQ', () => {
     const { container } = render(<ServicesPage />);
 
-    expect(screen.getByTestId('services-scroll-3d-page')).toBeTruthy();
     expect(screen.getByTestId('services-hero-section')).toBeTruthy();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: /Pipeline services built on signals, not form fills/i,
+      }),
+    ).toBeTruthy();
 
-    const orderedIds = ['mql', 'hql', 'bant', 'sql', 'appointment'] as const;
-    const sections = orderedIds.map((id) => screen.getByTestId(`stage-section-${id}`));
+    expect(screen.getByTestId('services-why-section')).toBeTruthy();
+    expect(screen.getByText('Start with the account, not the form.')).toBeTruthy();
 
-    for (let i = 0; i < sections.length - 1; i++) {
-      const relation = sections[i]!.compareDocumentPosition(sections[i + 1]!);
-      expect(relation & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const groupIds = ['pipeline-services', 'programs', 'channels-data'] as const;
+    for (const id of groupIds) {
+      expect(screen.getByTestId(`services-group-${id}`)).toBeTruthy();
     }
 
-    for (const id of orderedIds) {
-      expect(screen.getByTestId(`stage-divider-${id}`)).toBeTruthy();
-      expect(screen.getByTestId(`hourglass-tier-${id}`)).toBeTruthy();
+    const allServices = SERVICE_CATALOG_GROUPS.flatMap((g) => g.services);
+    expect(allServices).toHaveLength(12);
+    for (const service of allServices) {
+      expect(screen.getByText(service.title)).toBeTruthy();
       expect(
         screen
-          .getByTestId(`stage-section-${id}`)
-          .style.getPropertyValue('--stage-slide-x'),
-      ).toBe('0px');
+          .getAllByRole('link', { name: /Learn more/i })
+          .some((a) => a.getAttribute('href') === `/services/${service.slug}`),
+      ).toBe(true);
     }
 
-    const hourglass = screen.getByTestId('services-3d-hourglass');
-    expect(hourglass.getAttribute('data-scroll-progress')).toBe('0.00');
-    expect(screen.getByTestId('hourglass-cascade-canvas')).toBeTruthy();
+    expect(screen.getByTestId('services-fit-section')).toBeTruthy();
+    expect(screen.getByText('Find')).toBeTruthy();
+    expect(screen.getByText('Maintain')).toBeTruthy();
 
-    const hourglassImg = screen.getByAltText(
-      /DemandFlow Media Continuous 3D Glass Hourglass/i,
-    ) as HTMLImageElement;
-    expect(hourglassImg.getAttribute('src')).toContain(
-      'lead-qualification-hourglass.png',
-    );
+    expect(screen.getByTestId('services-segments-section')).toBeTruthy();
+    expect(screen.getByText('Enterprise teams.')).toBeTruthy();
+    expect(screen.getByText('SMB teams.')).toBeTruthy();
 
-    for (const anchorId of [
-      'abm',
-      'email-marketing',
-      'content-syndication',
-      'b2b-lead-generation',
-      'demand-generation',
-      'lead-nurturing',
-    ]) {
-      expect(container.querySelector(`#${anchorId}`)).toBeTruthy();
-    }
-
-    const bottomCta = screen.getByTestId('services-bottom-cta');
-    expect(bottomCta.textContent).toContain('Ready to Connect Your Funnel to');
-    expect(bottomCta.textContent).toContain('Qualified Sales Meetings?');
+    expect(screen.getByTestId('services-testimonials-section')).toBeTruthy();
     expect(
-      screen.getByRole('link', { name: /Schedule a Consultation/i }).getAttribute('href'),
+      screen.getByText(/Every IQA arrives with the signal attached/i),
+    ).toBeTruthy();
+
+    const cta = screen.getByTestId('services-bottom-cta');
+    expect(cta.textContent).toContain('Request a');
+    expect(cta.textContent).toContain('Signal Audit');
+    expect(
+      screen
+        .getAllByRole('link', { name: /Request a Signal Audit/i })[0]!
+        .getAttribute('href'),
     ).toBe('/contact-us');
-  });
 
-  it('drives 3D scroll variables strictly from stage scroll positions when jumping across stages', async () => {
-    render(<ServicesPage />);
-
-    const hourglass = screen.getByTestId('services-3d-hourglass');
-    expect(hourglass.getAttribute('data-active-stage')).toBe('mql');
-
-    fireEvent.click(screen.getByTestId('hourglass-tier-bant'));
-    expect(hourglass.getAttribute('data-active-stage')).toBe('bant');
-    expect(hourglass.getAttribute('data-scroll-progress')).toBe('0.50');
-    expect(hourglass.style.getPropertyValue('--hg-pan-y')).toBe('-41.5%');
-
-    fireEvent.click(screen.getByRole('button', { name: /05\s*Appointment/i }));
-    expect(hourglass.getAttribute('data-active-stage')).toBe('appointment');
-    expect(hourglass.getAttribute('data-scroll-progress')).toBe('1.00');
-    expect(hourglass.style.getPropertyValue('--hg-pan-y')).toBe('-14.5%');
-    expect(hourglass.style.getPropertyValue('--hg-scale')).toBe('0.96');
-
-    // Verify back-scroll retracts an offscreen stage card smoothly back left
-    const hqlSection = screen.getByTestId('stage-section-hql');
-    vi.spyOn(hqlSection, 'getBoundingClientRect').mockReturnValue({
-      top: 900,
-      bottom: 1200,
-      left: 0,
-      right: 500,
-      width: 500,
-      height: 300,
-      x: 0,
-      y: 900,
-      toJSON: () => ({}),
+    expect(screen.getByTestId('services-faq-section')).toBeTruthy();
+    const faqButton = screen.getByRole('button', {
+      name: /Which service should we start with\?/i,
     });
-    fireEvent.scroll(window);
-    await vi.waitFor(() => {
-      expect(hqlSection.style.getPropertyValue('--stage-slide-x')).toBe('-180px');
-      expect(hqlSection.style.getPropertyValue('--stage-opacity')).toBe('0');
-    });
+    expect(faqButton.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(
+      screen.getByRole('button', { name: /Can we combine services\?/i }),
+    );
+    expect(
+      screen
+        .getByRole('button', { name: /Can we combine services\?/i })
+        .getAttribute('aria-expanded'),
+    ).toBe('true');
+
+    expect(container.querySelector('main')).toBeTruthy();
   });
 });

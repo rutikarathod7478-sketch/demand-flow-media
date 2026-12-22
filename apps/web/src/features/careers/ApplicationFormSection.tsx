@@ -198,7 +198,6 @@ export function ApplicationFormSection({
         CreateCareerApplicationInput
       >('/careers/applications', parsed.data, { timeoutMs: 20_000 });
 
-<<<<<<< HEAD
       if (process.env.NODE_ENV !== 'test') {
         void fetch('/api/cms/inbound-leads', {
           method: 'POST',
@@ -215,8 +214,6 @@ export function ApplicationFormSection({
         }).catch(() => {});
       }
 
-=======
->>>>>>> f851270afc9fc2e7b62c29eb2a642dcba09a0c78
       setReceipt(created);
       setFullName('');
       setEmail('');

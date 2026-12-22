@@ -41,7 +41,7 @@ const BLOG_FAQ_ITEMS: readonly BlogFaqItem[] = [
     id: 'blog-publishing-cadence',
     question: 'How are DemandFlow Media articles organized and kept relevant?',
     answer:
-      'Recently published guides appear newest first and can be filtered across seven B2B disciplines — including Demand Generation, Account-Based Marketing, Lead Generation, Email Marketing, Content Marketing, and SaaS & Technology.',
+      'Recently published guides appear newest first and can be filtered across ten B2B disciplines — including Buyer Behavior, Search and Visibility, Account Strategy, Content and Trust, Outbound, Signals and Data, Pipeline Strategy, Email, Data and Compliance, and Sales Alignment.',
   },
 ];
 
@@ -55,7 +55,7 @@ export function BlogFaqSection() {
         aria-labelledby="blog-faq-heading"
         data-testid="blog-faq-section"
       >
-        <HomeIqaSectionBackdrop variant="waveC" testId="blog-iqa-backdrop-faq" />
+        <HomeIqaSectionBackdrop variant="waveA" testId="blog-iqa-backdrop-faq" />
         <div className={styles.inner}>
           <div className={styles.introCol}>
             <p className={styles.kicker}>FAQ</p>

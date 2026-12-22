@@ -12,10 +12,9 @@ export interface IqaProblemBackdropProps {
 }
 
 /**
- * Isolated 3D sculpted backdrop exclusively for the /services/iqa Problem section.
- * Pairs a full-bleed seamless wave layer with a framed 16:9 focal composition
- * so the 3D glass sphere, lead silhouettes, circular pedestal, exclamation badge,
- * and floating orbs stay 100% visible without leaking into other sections.
+ * Isolated atmospheric backdrop exclusively for the Problem section.
+ * Full-bleed seamless icy-blue wave layer with a soft left contrast veil that
+ * keeps the pain-point copy crisp while the ProblemGapScene sits in the right column.
  */
 export function IqaProblemBackdrop({
   scrollProgress,
@@ -54,18 +53,6 @@ export function IqaProblemBackdrop({
           sizes="100vw"
           className={styles.bgWaveImg}
         />
-      </div>
-
-      <div className={styles.focalFrameDesktop}>
-        <div className={styles.sceneCanvasWrap}>
-          <Image
-            src="/images/services/iqa-problem-visual.jpg"
-            alt=""
-            fill
-            sizes="(min-width: 960px) 1360px, 1px"
-            className={styles.visualImgDesktop}
-          />
-        </div>
       </div>
 
       <div className={styles.leftContrastVeil} />

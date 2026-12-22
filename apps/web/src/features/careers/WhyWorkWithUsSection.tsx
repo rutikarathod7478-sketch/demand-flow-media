@@ -16,13 +16,13 @@ export function WhyWorkWithUsSection() {
         <HomeIqaSectionBackdrop variant="waveA" flipX testId="careers-iqa-backdrop-why" />
         <div className={styles.inner}>
           <div className={styles.header}>
-            <p className={styles.kicker}>Pillars of Growth</p>
+            <p className={styles.kicker}>Why work with us</p>
             <h2 id="why-work-heading" className={styles.heading}>
-              Six Pillars of Career Growth at DemandFlow Media
+              Why work with us
             </h2>
             <p className={styles.subtitle}>
-              Every role is structured around signal-qualified B2B mastery, first-party
-              data rigor, collaborative pods, and transparent career progression.
+              A focused team that likes clear numbers, plain talk and work a sales team
+              can use the same day.
             </p>
           </div>
 
@@ -42,6 +42,11 @@ export function WhyWorkWithUsSection() {
               </motion.article>
             ))}
           </div>
+
+          <p className={styles.editorNote}>
+            Editor note: add benefits, locations and the remote work policy once HR
+            confirms them.
+          </p>
         </div>
       </section>
     </MotionConfig>

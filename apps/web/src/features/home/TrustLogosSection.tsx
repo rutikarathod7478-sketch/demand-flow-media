@@ -67,13 +67,12 @@ export function TrustLogosSection() {
       }
 
       const n = CLIENT_LOGOS.length;
-      const totalCards = n + 1;
-      const centerSlotIndex = 3;
+      const totalCards = n;
       const rx = Math.min(stageW * 0.34, 340);
       const ry = Math.min(stageH * 0.28, 175);
       const sampleCardW = cardRefs.current[0]?.offsetWidth || (stageW < 640 ? 168 : 208);
       const gap = stageW < 640 ? 16 : 24;
-      const pitch = Math.max(sampleCardW + gap, (stageW + sampleCardW + 96) / totalCards);
+      const pitch = Math.max(sampleCardW + gap, (stageW * 0.82 + sampleCardW) / totalCards);
       const loopW = totalCards * pitch;
       const totalShift = marqueeScrollProgress * (pitch * 2.2) + driftX;
 
@@ -87,26 +86,17 @@ export function TrustLogosSection() {
       }
 
       if (centerRef.current) {
-        const centerLineBaseX = (centerSlotIndex - (totalCards - 1) / 2) * pitch;
-        const centerWrappedX =
-          ((((centerLineBaseX - totalShift + loopW / 2) % loopW) + loopW) % loopW) -
-          loopW / 2;
-        const centerX =
-          (lineBlend > 0.94 ? centerWrappedX : centerLineBaseX) * lineBlend;
-        const centerY = Math.sin(orbitProgress * Math.PI * 4) * 5 * (1 - lineBlend);
+        // In the line phase the DemandFlow emblem stays pinned at center-top,
+        // above the marquee row, instead of traveling with the client cards.
+        const centerX = 0;
+        const centerY =
+          Math.sin(orbitProgress * Math.PI * 4) * 5 * (1 - lineBlend) -
+          lineBlend * 92;
         const centerRot = Math.sin(orbitProgress * Math.PI * 2) * 2.5 * (1 - lineBlend);
         const centerScale = 1.08 * (1 - lineBlend) + 1 * lineBlend;
 
-        let centerOpacity = 1;
-        if (lineBlend > 0.94) {
-          const edgeDist = Math.abs(centerX) - stageW * 0.44;
-          if (edgeDist > 0) {
-            centerOpacity = clamp(1 - edgeDist / 90);
-          }
-        }
-
-        centerRef.current.style.zIndex = lineBlend > 0.8 ? '3' : '12';
-        centerRef.current.style.opacity = centerOpacity.toFixed(3);
+        centerRef.current.style.zIndex = lineBlend > 0.8 ? '14' : '12';
+        centerRef.current.style.opacity = '1';
         centerRef.current.style.transform = `translate3d(${centerX.toFixed(1)}px, ${centerY.toFixed(1)}px, 0) rotate(${centerRot.toFixed(2)}deg) scale(${centerScale.toFixed(4)})`;
       }
 
@@ -121,14 +111,14 @@ export function TrustLogosSection() {
         const orbitScale = 0.86 + 0.18 * depth;
         const orbitRot = Math.cos(angle) * 6;
 
-        const slotIdx = i < centerSlotIndex ? i : i + 1;
+        const slotIdx = i;
         const lineBaseX = (slotIdx - (totalCards - 1) / 2) * pitch;
         const rawWrapped =
           ((((lineBaseX - totalShift + loopW / 2) % loopW) + loopW) % loopW) - loopW / 2;
         const lineX = lineBlend > 0.94 ? rawWrapped : lineBaseX;
 
         const x = orbitX * (1 - lineBlend) + lineX * lineBlend;
-        const y = orbitY * (1 - lineBlend);
+        const y = orbitY * (1 - lineBlend) + lineBlend * 64;
         const scale = orbitScale * (1 - lineBlend) + 1 * lineBlend;
         const rot = orbitRot * (1 - lineBlend);
 
@@ -246,6 +236,15 @@ export function TrustLogosSection() {
       </div>
 
       <div className={styles.reducedRow} aria-hidden="true">
+        <div className={`${styles.reducedCard} ${styles.centerEmblem}`}>
+          <Image
+            src="/images/brand/demandflow-logo.svg"
+            alt=""
+            width={140}
+            height={42}
+            className={styles.logoImage}
+          />
+        </div>
         {CLIENT_LOGOS.map((client) => (
           <div key={`${client.id}-reduced`} className={styles.reducedCard}>
             <Image

@@ -3,20 +3,21 @@ import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
 import { Footer } from '@/components/navigation/Footer';
 import { Navbar } from '@/components/navigation/Navbar';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { CAREER_DEPARTMENTS } from '@/features/careers/careers.data';
+import { CAREERS_FAQ_ITEMS } from '@/features/careers/careers.data';
 import { CareersExperience } from '@/features/careers/CareersExperience';
 import { buildPageMetadata, getSiteUrl, SITE_NAME } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Careers | Build Your Future With DemandFlow Media',
+  title: 'Careers at DemandFlow Media | B2B Demand Generation Jobs',
   description:
-    'Explore B2B career opportunities at DemandFlow Media across Software Development, Digital Marketing, Sales & Business Development, Human Resources, Operations, and Content & Creative.',
+    'Join DemandFlow Media. Explore careers in data, demand generation, outbound, sales and compliance, and send your resume to hr@demandflowmedia.com.',
   path: '/careers',
   keywords: [
-    'DemandFlow Media Careers',
-    'B2B Marketing Jobs',
-    'Demand Generation Careers',
-    ...CAREER_DEPARTMENTS,
+    'B2B demand generation careers',
+    'demand generation jobs',
+    'B2B marketing jobs',
+    'appointment setting jobs',
+    'data research jobs',
   ],
 });
 
@@ -29,15 +30,41 @@ export default function CareersPage() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'WebPage',
-          name: `Careers | ${SITE_NAME}`,
+          name: `Careers at ${SITE_NAME} | B2B Demand Generation Jobs`,
           url: `${siteUrl}/careers`,
           description:
-            'Explore career departments, hiring process, workplace culture, and candidate application opportunities at DemandFlow Media.',
-          publisher: {
-            '@type': 'Organization',
+            'Join DemandFlow Media. Explore careers in data, demand generation, outbound, sales and compliance.',
+          isPartOf: {
+            '@type': 'WebSite',
             name: SITE_NAME,
-            logo: `${siteUrl}/images/brand/demandflow-logo.svg`,
+            url: siteUrl,
           },
+        }}
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Careers',
+              item: `${siteUrl}/careers`,
+            },
+          ],
+        }}
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: CAREERS_FAQ_ITEMS.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          })),
         }}
       />
       <Navbar />

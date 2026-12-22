@@ -47,22 +47,18 @@
 .cardFace {
   height: 100%;
   width: 100%;
+  /* Opaque frost so stacked cards behind cannot ghost through the copy.
+     Still a cool white-to-ice gradient so it sits on the pale blue section. */
   background: var(
     --step-bg,
-    linear-gradient(
-      148deg,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(232, 242, 255, 0.56) 54%,
-      rgba(210, 228, 252, 0.58) 100%
-    )
+    linear-gradient(160deg, #ffffff 0%, #f4f8ff 52%, #e7f0fc 100%)
   );
-  backdrop-filter: blur(16px) saturate(135%);
   color: var(--step-ink, #0a2540);
-  border: 1.5px solid rgba(255, 255, 255, 0.86);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
   box-shadow:
     0 12px 26px -14px rgba(20, 68, 165, 0.22),
-    inset 0 1px 2px rgba(255, 255, 255, 0.92),
-    inset 0 -6px 12px -4px rgba(100, 145, 210, 0.14);
+    inset 0 1px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -8px 16px -6px rgba(90, 140, 210, 0.16);
   border-radius: var(--radius, 24px);
   container-type: size;
 }
@@ -87,16 +83,18 @@
   margin-top: auto;
   font-family: var(--df-font-display);
   font-size: 8.4cqw;
-  line-height: 1.08;
+  line-height: 1.12;
   font-weight: 600;
   letter-spacing: -0.03em;
+  color: var(--step-ink, #071a33);
 }
 
 .cardDesc {
   margin-top: 2.8cqw;
-  font-size: 4.75cqw;
-  line-height: 1.38;
-  color: var(--step-mute, #475569);
+  font-size: 4.85cqw;
+  line-height: 1.42;
+  font-weight: 500;
+  color: var(--step-mute, #243044);
 }
 
 .progressTrack {

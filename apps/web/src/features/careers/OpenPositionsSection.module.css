@@ -298,6 +298,25 @@
   color: var(--df-text-secondary);
 }
 
+.emptyCopy a {
+  color: var(--df-brand-blue);
+  font-weight: var(--df-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.editorNote {
+  margin: 0 0 var(--df-space-5);
+  max-width: 46rem;
+  padding: var(--df-space-3) var(--df-space-4);
+  border-radius: var(--df-radius-md);
+  border: 1px dashed var(--df-border-default, #bfd6f0);
+  background: rgba(244, 249, 255, 0.8);
+  font-size: var(--df-text-xs, 0.8rem);
+  line-height: var(--df-leading-normal);
+  color: var(--df-text-secondary);
+}
+
 .emptyResetBtn {
   margin-top: var(--df-space-2);
   padding: 0.68rem 1.4rem;

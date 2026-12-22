@@ -128,25 +128,6 @@
   text-decoration: underline;
 }
 
-.mapContainer {
-  margin-top: 0.25rem;
-  width: 100%;
-  max-width: 31rem;
-}
-
-.worldMapSvg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.continentShape {
-  fill: rgba(186, 210, 240, 0.72);
-  stroke: rgba(140, 174, 218, 0.75);
-  stroke-width: 0.9;
-  stroke-linejoin: round;
-}
-
 .formCard {
   width: 100%;
   padding: clamp(1.5rem, 3vw, 2.25rem);
@@ -320,4 +301,372 @@
   .submitBtn {
     transition: none;
   }
+}
+
+.heroCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.heroPrimaryCta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, #0b63ce 0%, #0ea5e9 100%);
+  color: #ffffff;
+  font-family: var(--df-font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 14px 28px -12px rgba(11, 99, 206, 0.45);
+  transition:
+    transform var(--df-duration-fast) var(--df-ease-standard),
+    box-shadow var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.heroPrimaryCta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 32px -12px rgba(11, 99, 206, 0.52);
+}
+
+.heroSecondaryCta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  border-radius: 0.85rem;
+  border: 1.5px solid rgba(11, 99, 206, 0.35);
+  background-color: rgba(255, 255, 255, 0.7);
+  color: var(--df-brand-navy);
+  font-family: var(--df-font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    background-color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.heroSecondaryCta:hover {
+  border-color: var(--df-brand-blue);
+  background-color: #ffffff;
+}
+
+.directCardTitle {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--df-brand-blue);
+}
+
+.contactList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.contactListItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.contactListLabel {
+  font-size: 0.8rem;
+  color: var(--df-text-muted);
+}
+
+.officeBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.officeTitle {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--df-brand-blue);
+}
+
+.officeAddress {
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: normal;
+  line-height: 1.6;
+  color: var(--df-text-secondary);
+}
+
+.nextSection {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-block: clamp(3rem, 6vw, 5rem);
+  background: #eaf3ff;
+}
+
+.innerWide {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: var(--df-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .innerWide {
+    padding-inline: var(--df-space-8);
+  }
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--df-brand-navy);
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .stepsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stepCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: 1rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px) saturate(130%);
+  box-shadow:
+    0 18px 40px -20px rgba(11, 99, 206, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.stepNumber {
+  font-family: var(--df-font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--df-brand-blue);
+}
+
+.stepTitle {
+  margin: 0;
+  font-family: var(--df-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--df-brand-navy);
+}
+
+.stepCopy {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--df-text-secondary);
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 52rem;
+}
+
+.faqItem {
+  border-radius: 1.65rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.86);
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(232, 242, 255, 0.56) 54%,
+    rgba(210, 228, 252, 0.58) 100%
+  );
+  backdrop-filter: blur(16px) saturate(135%);
+  box-shadow:
+    0 10px 24px -14px rgba(20, 68, 165, 0.22),
+    inset 0 1px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -6px 12px -4px rgba(100, 145, 210, 0.14);
+  overflow: hidden;
+  transition:
+    box-shadow var(--df-duration-fast) var(--df-ease-standard),
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    background var(--df-duration-fast) var(--df-ease-standard),
+    border-radius var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.faqItem:hover {
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(238, 246, 255, 0.68) 54%,
+    rgba(218, 234, 254, 0.68) 100%
+  );
+  border-color: rgba(147, 197, 253, 0.88);
+  box-shadow:
+    0 14px 28px -14px rgba(20, 68, 165, 0.28),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+.faqItemOpen {
+  border-radius: 1.35rem;
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(238, 246, 255, 0.7) 54%,
+    rgba(218, 234, 254, 0.7) 100%
+  );
+  border-color: rgba(147, 197, 253, 0.88);
+}
+
+.faqTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1rem 1.35rem 1rem 1.5rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: #061c4f;
+}
+
+.faqQuestion {
+  font-family: var(--df-font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.faqPlus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(219, 234, 254, 0.65);
+  border: 1px solid rgba(147, 197, 253, 0.6);
+  color: #092869;
+  flex-shrink: 0;
+  transition:
+    transform var(--df-duration-fast) var(--df-ease-standard),
+    background-color var(--df-duration-fast) var(--df-ease-standard),
+    border-color var(--df-duration-fast) var(--df-ease-standard),
+    color var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.faqItemOpen .faqPlus {
+  background-color: var(--df-brand-blue);
+  border-color: var(--df-brand-blue);
+  color: #ffffff;
+  transform: rotate(45deg);
+}
+
+.faqPanel {
+  padding: 0 1.5rem 1.15rem;
+}
+
+.faqAnswer {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #264370;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroPrimaryCta,
+  .heroSecondaryCta,
+  .faqPlus {
+    transition: none;
+  }
+}
+
+
+/* ---- FAQ: homepage two-column layout ---- */
+.faqGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--df-space-8);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .faqGrid {
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+}
+
+.faqIntroCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--df-space-4);
+}
+
+@media (min-width: 1024px) {
+  .faqIntroCol {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.faqLead {
+  margin: 0;
+  font-size: var(--df-text-base);
+  line-height: var(--df-leading-relaxed);
+  color: var(--df-text-secondary);
+}
+
+.faqContactCta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--df-space-2);
+  padding: 0.75rem 1.35rem;
+  border-radius: var(--df-radius-pill);
+  border: 1px solid rgba(8, 127, 229, 0.35);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  color: var(--df-brand-blue);
+  font-size: var(--df-text-sm);
+  font-weight: var(--df-weight-semibold);
+  text-decoration: none;
+  transition:
+    background-color var(--df-duration-fast) var(--df-ease-standard),
+    color var(--df-duration-fast) var(--df-ease-standard),
+    transform var(--df-duration-fast) var(--df-ease-standard);
+}
+
+.faqContactCta:hover {
+  background-color: var(--df-brand-blue);
+  color: #ffffff;
+  transform: translateY(-1px);
 }

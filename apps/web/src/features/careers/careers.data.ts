@@ -1,10 +1,10 @@
 export const CAREER_DEPARTMENTS = [
-  'Software Development',
-  'Digital Marketing',
-  'Sales & Business Development',
-  'Human Resources',
-  'Operations',
-  'Content & Creative',
+  'Data and Research',
+  'Demand Generation & Campaign Operations',
+  'Outbound & Appointment Setting',
+  'Sales & Account Management',
+  'Content & Marketing',
+  'Compliance & Data Protection',
 ] as const;
 
 export type CareerDepartment = (typeof CAREER_DEPARTMENTS)[number];
@@ -22,14 +22,6 @@ export interface WhyWorkPillar {
   description: string;
 }
 
-export interface CultureGallerySlot {
-  id: string;
-  category: string;
-  title: string;
-  description: string;
-  placeholderLabel: string;
-}
-
 export interface JobOpening {
   id: string;
   title: string;
@@ -43,10 +35,10 @@ export interface JobOpening {
   isSampleVacancy: boolean;
 }
 
-export interface JobCategorySummary {
-  department: CareerDepartment;
-  tagline: string;
-  focusAreas: string;
+export interface HiringAreaItem {
+  id: string;
+  title: string;
+  description: string;
 }
 
 export interface HiringStage {
@@ -55,286 +47,161 @@ export interface HiringStage {
   summary: string;
 }
 
+export interface LookForItem {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export interface CareersFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export const WHY_WORK_WITH_US_ITEMS: readonly WhyWorkPillar[] = [
   {
-    id: 'signal-mastery',
-    badge: 'Pillar 01 · Signal Mastery',
-    title: 'Domain Depth in Signal-Qualified Demand',
+    id: 'real-problems',
+    badge: 'Why work with us',
+    title: 'Real problems, real numbers.',
     description:
-      'Work directly with Intent-Qualified Accounts (IQAs), Buying Group Marketing, and pipeline velocity metrics instead of surface-level MQL vanity counts.',
+      'You will work on pipeline, acceptance rates and meetings, not vanity metrics.',
   },
   {
-    id: 'technical-rigor',
-    badge: 'Pillar 02 · Data & Craft',
-    title: 'First-Party Infrastructure & Verification Rigor',
+    id: 'plain-talk',
+    badge: 'Why work with us',
+    title: 'Plain talk.',
     description:
-      'Build scalable TypeScript, Next.js, PostgreSQL, and multi-pass contact verification systems with zero tolerance for brittle shortcuts.',
+      'We write and speak in short, clear sentences, with clients and with each other.',
   },
   {
-    id: 'cross-functional',
-    badge: 'Pillar 03 · Collaboration',
-    title: 'Aligned Cross-Functional Campaign Pods',
+    id: 'wide-range',
+    badge: 'Why work with us',
+    title: 'A wide range of work.',
     description:
-      'Partner daily across demand strategists, data operations, engineering, and editorial specialists with shared SAL accountability.',
+      'Data, outbound, programs, content and compliance sit close together, so you see how the whole motion fits.',
   },
   {
-    id: 'merit-progression',
-    badge: 'Pillar 04 · Advancement',
-    title: 'Transparent Career & Leadership Progression',
+    id: 'global-clients',
+    badge: 'Why work with us',
+    title: 'Global clients.',
     description:
-      'Grow into senior specialist or team lead roles based on execution quality, ownership, and measurable client pipeline outcomes.',
-  },
-  {
-    id: 'experimentation',
-    badge: 'Pillar 05 · Innovation',
-    title: 'Structured Experimentation & Learning',
-    description:
-      'Test new buyer-intent triggers, programmatic ABM playbooks, and PQL telemetry workflows through regular peer reviews and workshops.',
-  },
-  {
-    id: 'meaningful-impact',
-    badge: 'Pillar 06 · Ownership',
-    title: 'High-Trust Ownership With Real Revenue Impact',
-    description:
-      'Own initiatives that connect enterprise B2B software teams with verified buying committees ready for genuine sales conversations.',
-  },
-] as const;
-
-export const CULTURE_GALLERY_SLOTS: readonly CultureGallerySlot[] = [
-  {
-    id: 'culture-collab',
-    category: 'Team Collaboration',
-    title: 'Buying Group & Strategy Workshops',
-    description:
-      'Demand strategists, data analysts, and creative leads collaborating around live ICP models and account-based campaign briefs.',
-    placeholderLabel:
-      '[Workplace Photo Placeholder 01 — Replace with team strategy session photo]',
-  },
-  {
-    id: 'culture-learning',
-    category: 'Learning & Craft',
-    title: 'Engineering & Signal Architecture Reviews',
-    description:
-      'Regular peer knowledge shares covering PostgreSQL data pipelines, programmatic ABM activation, and first-party verification QA.',
-    placeholderLabel:
-      '[Workplace Photo Placeholder 02 — Replace with engineering/ops workshop photo]',
-  },
-  {
-    id: 'culture-activities',
-    category: 'Team Milestones',
-    title: 'Milestone Celebrations & Team Offsites',
-    description:
-      'Celebrating quarterly pipeline milestones, new colleague welcomes, and collaborative wins across every department.',
-    placeholderLabel:
-      '[Workplace Photo Placeholder 03 — Replace with team celebration photo]',
-  },
-  {
-    id: 'culture-workspace',
-    category: 'Workspaces',
-    title: 'Focused Hybrid & Studio Environments',
-    description:
-      'Purpose-built workstations and quiet collaborative zones supporting deep research, writing, and platform engineering.',
-    placeholderLabel:
-      '[Workplace Photo Placeholder 04 — Replace with office workspace photo]',
+      'We support revenue teams across the US, Canada, EMEA and APAC.',
   },
 ] as const;
 
 /**
- * Sample vacancy listings for DemandFlow Media.
- * Replace with approved active requisitions or connect to a live ATS/database feed.
+ * Placeholder vacancies are intentionally empty — real openings are managed
+ * through the CMS career positions feed. The application form position
+ * datalist falls back to this list when no roles are published.
  */
-export const SAMPLE_JOB_OPENINGS: readonly JobOpening[] = [
-  {
-    id: 'job-sample-01',
-    title: 'Full-Stack TypeScript Engineer [Sample Role]',
-    department: 'Software Development',
-    employmentType: 'Full-Time',
-    location: 'Hybrid',
-    experience: '2–5 years experience',
-    shortDescription:
-      'Architect scalable Next.js, TypeScript, and PostgreSQL signal-intelligence systems and CRM pipeline routing tools.',
-    responsibilities: [
-      'Develop modular frontend interfaces with React, Next.js App Router, and CSS Modules.',
-      'Design parameterized SQL queries, REST endpoints, and reliable validation pipelines in Node.js.',
-      'Collaborate closely with marketing and operations teams on platform reliability and observability.',
-    ],
-    qualifications: [
-      'Strong proficiency in TypeScript, React/Next.js, and Express.js or Node.js services.',
-      'Working knowledge of PostgreSQL relational modeling and native SQL.',
-      'Commitment to automated testing, accessibility, and clean code quality.',
-    ],
-    isSampleVacancy: true,
-  },
-  {
-    id: 'job-sample-02',
-    title: 'B2B Demand Generation Specialist [Sample Role]',
-    department: 'Digital Marketing',
-    employmentType: 'Full-Time',
-    location: 'Hybrid',
-    experience: '2–4 years experience',
-    shortDescription:
-      'Run multi-channel Buying Group Marketing, programmatic ABM, and signal-triggered outreach for enterprise software clients.',
-    responsibilities: [
-      'Architect segmented audience targeting plans across target enterprise verticals.',
-      'Monitor pacing, lead-acceptance quality, and campaign conversion metrics.',
-      'Present transparent optimization updates to internal stakeholders and client partners.',
-    ],
-    qualifications: [
-      'Hands-on B2B demand generation or performance marketing experience.',
-      'Strong analytical fluency with funnel metrics, attribution, and ICP criteria.',
-    ],
-    isSampleVacancy: true,
-  },
-  {
-    id: 'job-sample-03',
-    title: 'Enterprise Business Development Executive [Sample Role]',
-    department: 'Sales & Business Development',
-    employmentType: 'Full-Time',
-    location: 'On-Site',
-    experience: '3–6 years experience',
-    shortDescription:
-      'Partner with B2B SaaS and enterprise revenue leaders replacing vanity MQLs with Intent-Qualified Account (IQA) pipeline.',
-    responsibilities: [
-      'Research high-fit B2B accounts and run consultative discovery calls with marketing leaders.',
-      'Align DemandFlow Media capabilities to client lead-volume, region, and ICP goals.',
-      'Maintain clean CRM opportunity hygiene and accurate pipeline forecasts.',
-    ],
-    qualifications: [
-      'Demonstrated B2B consultative sales or agency business development track record.',
-      'Clear executive communication and solution-oriented negotiation skills.',
-    ],
-    isSampleVacancy: true,
-  },
-  {
-    id: 'job-sample-04',
-    title: 'People Operations & Talent Coordinator [Sample Role]',
-    department: 'Human Resources',
-    employmentType: 'Full-Time',
-    location: 'Hybrid',
-    experience: '1–3 years experience',
-    shortDescription:
-      'Coordinate candidate screening, interview scheduling, onboarding workflows, and employee engagement programs.',
-    responsibilities: [
-      'Manage timely candidate communication across all six hiring stages.',
-      'Partner with department leads to structure interview rubrics and onboarding plans.',
-      'Support team learning initiatives and workplace culture activities.',
-    ],
-    qualifications: [
-      'Experience in talent acquisition coordination or people operations.',
-      'High attention to detail, empathy, and organized process follow-through.',
-    ],
-    isSampleVacancy: true,
-  },
-  {
-    id: 'job-sample-05',
-    title: 'Campaign Operations & QA Analyst [Sample Role]',
-    department: 'Operations',
-    employmentType: 'Full-Time',
-    location: 'Remote',
-    experience: '1–3 years experience',
-    shortDescription:
-      'Oversee campaign delivery workflows, data hygiene verification, and SLA compliance for B2B lead programs.',
-    responsibilities: [
-      'Audit lead deliverables against firmographic, role, and consent requirements.',
-      'Maintain delivery schedules and troubleshoot operational bottlenecks early.',
-      'Document repeatable QA checklists across active client engagements.',
-    ],
-    qualifications: [
-      'Strong spreadsheet, data validation, and operational coordination skills.',
-      'Experience with CRM or B2B marketing campaign operations is a plus.',
-    ],
-    isSampleVacancy: true,
-  },
-  {
-    id: 'job-sample-06',
-    title: 'B2B Editorial & Content Strategist [Sample Role]',
-    department: 'Content & Creative',
-    employmentType: 'Contract',
-    location: 'Remote',
-    experience: '2–5 years experience',
-    shortDescription:
-      'Craft authoritative whitepapers, email sequences, and B2B buyer guides engineered for executive readability.',
-    responsibilities: [
-      'Research B2B SaaS, demand generation, and revenue operations topics accurately.',
-      'Produce clear long-form guides, campaign landing copy, and nurture messaging.',
-      'Collaborate with design and marketing teams to maintain consistent brand tone.',
-    ],
-    qualifications: [
-      'Portfolio of clear, research-backed B2B technology or marketing writing.',
-      'Ability to translate complex product capabilities into business value.',
-    ],
-    isSampleVacancy: true,
-  },
-] as const;
+export const SAMPLE_JOB_OPENINGS: readonly JobOpening[] = [] as const;
 
-export const JOB_CATEGORY_SUMMARIES: readonly JobCategorySummary[] = [
+export const HIRING_AREAS: readonly HiringAreaItem[] = [
   {
-    department: 'Software Development',
-    tagline: 'Engineering & Platform Reliability',
-    focusAreas: 'Next.js, TypeScript, Express APIs, PostgreSQL, QA automation',
+    id: 'area-data',
+    title: 'Data and research',
+    description: 'Verification, enrichment and signal analysis.',
   },
   {
-    department: 'Digital Marketing',
-    tagline: 'Demand & Multi-Channel Activation',
-    focusAreas: 'ABM strategy, paid media, email nurture, content syndication',
+    id: 'area-demand-gen',
+    title: 'Demand generation and campaign operations',
+    description: 'Programs, ABM, email and events.',
   },
   {
-    department: 'Sales & Business Development',
-    tagline: 'Consultative Revenue Partnerships',
-    focusAreas: 'Enterprise discovery, account strategy, client growth advisory',
+    id: 'area-outbound',
+    title: 'Outbound and appointment setting',
+    description: 'Signal-based outreach to executives.',
   },
   {
-    department: 'Human Resources',
-    tagline: 'Talent & Workplace Culture',
-    focusAreas: 'Recruitment workflows, onboarding, L&D coordination, engagement',
+    id: 'area-sales',
+    title: 'Sales and account management',
+    description: 'Working with enterprise and SMB revenue teams.',
   },
   {
-    department: 'Operations',
-    tagline: 'Delivery Precision & Data QA',
-    focusAreas: 'Lead verification, SLA tracking, reporting transparency, process ops',
+    id: 'area-content',
+    title: 'Content and marketing',
+    description: 'Web, blog, case studies and campaigns.',
   },
   {
-    department: 'Content & Creative',
-    tagline: 'Editorial Storytelling & Brand Craft',
-    focusAreas: 'B2B copywriting, research assets, visual communication, UI craft',
+    id: 'area-compliance',
+    title: 'Compliance and data protection',
+    description: 'Consent, suppression and privacy requests.',
   },
 ] as const;
 
 export const HIRING_PROCESS_STAGES: readonly HiringStage[] = [
   {
     step: '01',
-    title: 'Application Submission',
+    title: 'Apply.',
     summary:
-      'Submit your profile and resume through our careers portal with your target role and experience.',
+      'Send your resume to hr@demandflowmedia.com or use the form on this page.',
   },
   {
     step: '02',
-    title: 'Resume Screening',
-    summary:
-      'Our recruitment team reviews your background, domain relevance, and alignment with team needs.',
+    title: 'Introduction.',
+    summary: 'A short call to talk about your experience and what you want to work on.',
   },
   {
     step: '03',
-    title: 'Initial Interview',
-    summary:
-      'An introductory conversation covering your career interests, communication style, and role context.',
+    title: 'Work sample.',
+    summary: 'A short, practical task related to the role.',
   },
   {
     step: '04',
-    title: 'Technical / Department Interview',
-    summary:
-      'Deep-dive discussion or practical exercise with hiring managers from your target department.',
+    title: 'Team conversation.',
+    summary: 'You meet the people you would work with.',
   },
   {
     step: '05',
-    title: 'Final Evaluation',
+    title: 'Offer.',
     summary:
-      'Leadership conversation focused on long-term growth expectations, values fit, and mutual clarity.',
+      'We confirm the role, the terms and the start date in writing.',
+  },
+] as const;
+
+export const WHAT_WE_LOOK_FOR: readonly LookForItem[] = [
+  {
+    id: 'look-accuracy',
+    title: 'Accuracy',
+    description: 'You check your work and care about the details.',
   },
   {
-    step: '06',
-    title: 'Selection & Offer',
-    summary:
-      'Formal offer presentation, onboarding timeline alignment, and welcome into DemandFlow Media.',
+    id: 'look-writing',
+    title: 'Clear writing',
+    description: 'You can explain a complex idea in a few plain sentences.',
+  },
+  {
+    id: 'look-ownership',
+    title: 'Ownership',
+    description: 'You follow a task through to the result.',
+  },
+  {
+    id: 'look-curiosity',
+    title: 'Curiosity',
+    description: 'You want to know why a buyer acts the way they do.',
+  },
+] as const;
+
+export const EQUAL_OPPORTUNITY_COPY =
+  'DemandFlow Media welcomes applications from everyone and makes hiring decisions on skills and fit for the role. We use applicant details only for hiring and keep them as described in our Privacy Policy.';
+
+export const CAREERS_FAQ_ITEMS: readonly CareersFaqItem[] = [
+  {
+    id: 'careers-remote',
+    question: 'Do you hire remotely?',
+    answer:
+      'Location and remote options are listed on each role. Editor note: confirm the policy before publishing.',
+  },
+  {
+    id: 'careers-process',
+    question: 'What is the hiring process?',
+    answer: 'See the steps above. We aim to reply to every application.',
+  },
+  {
+    id: 'careers-no-role',
+    question: 'Can I apply if there is no open role?',
+    answer:
+      'Yes. Send your resume to hr@demandflowmedia.com and tell us which team you would like to join.',
   },
 ] as const;

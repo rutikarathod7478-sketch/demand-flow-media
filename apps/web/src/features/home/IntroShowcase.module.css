@@ -4,7 +4,8 @@
   overflow-x: clip;
   overflow-y: visible;
   width: 100%;
-  min-height: clamp(290px, 44svh, 430px);
+  height: calc(100svh - 5rem);
+  min-height: calc(100svh - 5rem);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -105,8 +106,15 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: 36svh;
+  max-height: 62svh;
   object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .introShowcase {
+    height: calc(100svh - 5.5rem);
+    min-height: calc(100svh - 5.5rem);
+  }
 }
 
 @media (max-width: 639px) {

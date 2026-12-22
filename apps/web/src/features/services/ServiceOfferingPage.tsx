@@ -30,6 +30,20 @@ const FADE_UP = {
   transition: { duration: 0.35 },
 };
 
+const MEASURE_REPORTED = [
+  'Sales-accepted accounts',
+  'Opportunities created',
+  'Signal-to-meeting conversion rate',
+  'Pipeline velocity',
+] as const;
+
+const MEASURE_IGNORED = [
+  'Email opens',
+  'Click-through rates',
+  'Lead counts',
+  'MQL volume',
+] as const;
+
 /**
  * Shared enterprise detail page template for all 12 DemandFlow Media offerings across
  * Pipeline, Programs, and Channels & Data, enforcing the exact section sequence:
@@ -402,8 +416,8 @@ export function ServiceOfferingPage({ offering }: ServiceOfferingPageProps) {
           data-testid="service-section-how-we-measure"
         >
           <HomeIqaSectionBackdrop variant="waveC" flipX testId="service-iqa-backdrop-measure" />
-          <div className={styles.container}>
-            <motion.div className={styles.sectionHeader} {...FADE_UP}>
+          <div className={styles.measureGrid}>
+            <motion.div className={styles.measureMain} {...FADE_UP}>
               <span className={styles.sectionKicker}>{offering.howWeMeasure.kicker}</span>
               {offering.howWeMeasure.heading && (
                 <h2 id="service-measure-heading" className={styles.sectionHeading}>
@@ -413,9 +427,74 @@ export function ServiceOfferingPage({ offering }: ServiceOfferingPageProps) {
               {offering.howWeMeasure.intro && (
                 <p className={styles.sectionLead}>{offering.howWeMeasure.intro}</p>
               )}
+
+              <div className={styles.measurePanels}>
+                <div className={styles.reportPanel}>
+                  <h3 className={styles.panelTitle}>What we report</h3>
+                  <ul className={styles.reportList}>
+                    {MEASURE_REPORTED.map((item) => (
+                      <li key={item} className={styles.reportItem}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path
+                            d="M4 12.5L9.5 18L20 6.5"
+                            stroke="currentColor"
+                            strokeWidth="2.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className={styles.ignorePanel}>
+                  <h3 className={styles.panelTitle}>What we don&rsquo;t report</h3>
+                  <ul className={styles.ignoreList}>
+                    {MEASURE_IGNORED.map((item) => (
+                      <li key={item} className={styles.ignoreItem}>
+                        <span className={styles.ignoreStrike} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className={styles.ignoreNote}>
+                    Vanity metrics tell you how loud the campaign was. These tell you
+                    whether pipeline moved.
+                  </p>
+                </div>
+              </div>
             </motion.div>
 
-            {offering.howWeMeasure.metrics.length > 0 && (
+            <motion.aside className={styles.measureAside} {...FADE_UP}>
+              <div className={styles.cadenceCard}>
+                <span className={styles.cadenceKicker}>Reporting cadence</span>
+                <p className={styles.cadenceText}>
+                  Every engagement includes a weekly pipeline review and a monthly
+                  performance report tied to the metrics above — reviewed with your
+                  sales leadership, not just your marketing team.
+                </p>
+                <div className={styles.cadenceStats}>
+                  <div className={styles.cadenceStat}>
+                    <span className={styles.cadenceStatValue}>Weekly</span>
+                    <span className={styles.cadenceStatLabel}>Pipeline review</span>
+                  </div>
+                  <div className={styles.cadenceStat}>
+                    <span className={styles.cadenceStatValue}>Monthly</span>
+                    <span className={styles.cadenceStatLabel}>Performance report</span>
+                  </div>
+                  <div className={styles.cadenceStat}>
+                    <span className={styles.cadenceStatValue}>Quarterly</span>
+                    <span className={styles.cadenceStatLabel}>Program review</span>
+                  </div>
+                </div>
+              </div>
+            </motion.aside>
+          </div>
+
+          {offering.howWeMeasure.metrics.length > 0 && (
+            <div className={styles.container}>
               <div className={styles.threeCardGrid}>
                 {offering.howWeMeasure.metrics.map((row) => (
                   <motion.article
@@ -432,8 +511,8 @@ export function ServiceOfferingPage({ offering }: ServiceOfferingPageProps) {
                   </motion.article>
                 ))}
               </div>
-            )}
-          </div>
+            </div>
+          )}
         </section>
 
         {/* 7. PROOF (TESTIMONIALS) */}
@@ -496,7 +575,7 @@ export function ServiceOfferingPage({ offering }: ServiceOfferingPageProps) {
           aria-labelledby="service-cta-heading"
           data-testid="service-section-cta"
         >
-          <HomeIqaSectionBackdrop variant="waveB" flipX testId="service-iqa-backdrop-cta" />
+          <HomeIqaSectionBackdrop variant="waveC" flipX testId="service-iqa-backdrop-cta" />
           <div className={styles.ctaInner}>
             <div className={styles.ctaEditorialRow}>
               <div className={styles.ctaHeadlineCol}>
@@ -512,24 +591,29 @@ export function ServiceOfferingPage({ offering }: ServiceOfferingPageProps) {
               </div>
 
               <div className={styles.ctaActionCol}>
-                <Link href="/contact-us" className={styles.ctaUnderlineLink}>
-                  <span>{offering.cta.ctaLabel}</span>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                    className={styles.ctaArrow}
-                  >
-                    <path
-                      d="M5 12H19M13 6L19 12L13 18"
-                      stroke="currentColor"
-                      strokeWidth="1.9"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                <Link href="/contact-us" className={styles.signalAuditBtn}>
+                  <span className={styles.btnCurtainClip} aria-hidden="true">
+                    <span className={styles.btnCurtain} />
+                  </span>
+                  <span className={styles.btnMainLabel}>{offering.cta.ctaLabel}</span>
+                  <span className={styles.btnDivider} aria-hidden="true" />
+                  <span className={styles.btnArrowBox} aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className={styles.ctaArrow}
+                    >
+                      <path
+                        d="M7 17L17 7M9 7H17V15"
+                        stroke="currentColor"
+                        strokeWidth="2.1"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
                 </Link>
               </div>
             </div>
@@ -544,15 +628,31 @@ export function ServiceOfferingPage({ offering }: ServiceOfferingPageProps) {
           aria-label={!offering.faq.heading ? offering.faq.kicker : undefined}
           data-testid="service-section-faq"
         >
-          <HomeIqaSectionBackdrop variant="waveC" testId="service-iqa-backdrop-faq" />
-          <div className={styles.container}>
-            <motion.div className={styles.sectionHeader} {...FADE_UP}>
+          <HomeIqaSectionBackdrop variant="waveA" testId="service-iqa-backdrop-faq" />
+          <div className={styles.faqGrid}>
+            <motion.div className={styles.faqIntroCol} {...FADE_UP}>
               <span className={styles.sectionKicker}>{offering.faq.kicker}</span>
               {offering.faq.heading && (
                 <h2 id="service-faq-heading" className={styles.sectionHeading}>
                   {offering.faq.heading}
                 </h2>
               )}
+              <p className={styles.faqLead}>
+                Answers on how this service works, what we need before we start, and
+                how engagements are structured.
+              </p>
+              <Link href="/contact-us" className={styles.faqContactCta}>
+                <span>Talk to Our Sales Team</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 12H19M13 6L19 12L13 18"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
             </motion.div>
 
             <div className={styles.faqList}>
@@ -598,3 +698,4 @@ export function ServiceOfferingPage({ offering }: ServiceOfferingPageProps) {
     </MotionConfig>
   );
 }
+

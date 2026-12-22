@@ -42,9 +42,9 @@ describe('DemandFlow Media Enterprise Homepage', () => {
       .querySelectorAll('a');
     expect(Array.from(navLinks).map((a) => a.textContent)).toEqual([
       'Home',
-      'Who We Are',
-      'Blog',
       'Services',
+      'Blog',
+      'Who We Are',
       'Careers',
       'Contact Us',
     ]);

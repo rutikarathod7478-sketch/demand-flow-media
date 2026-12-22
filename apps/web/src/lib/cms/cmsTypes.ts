@@ -101,7 +101,7 @@ export interface CmsFooterLink {
 
 export interface CmsFooterSocial {
   id: string;
-  platform: 'linkedin' | 'x' | 'youtube' | 'custom';
+  platform: 'linkedin' | 'instagram' | 'x' | 'youtube' | 'custom';
   label: string;
   href: string;
 }

@@ -5,7 +5,7 @@ import BlogPage from '@/app/blog/page';
 import BlogArticlePage from '@/app/blog/[slug]/page';
 import {
   BLOG_ARTICLES,
-  BLOG_CATEGORIES,
+  BLOG_FILTER_CATEGORIES,
   getFeaturedArticle,
 } from '@/features/blog/blog.data';
 
@@ -45,9 +45,9 @@ describe('DemandFlow Media Blog Page', () => {
       .querySelectorAll('a');
     expect(Array.from(navLinks).map((a) => a.textContent)).toEqual([
       'Home',
-      'Who We Are',
-      'Blog',
       'Services',
+      'Blog',
+      'Who We Are',
       'Careers',
       'Contact Us',
     ]);
@@ -63,6 +63,7 @@ describe('DemandFlow Media Blog Page', () => {
       'blog-hero-section',
       'blog-directory-section',
       'blog-faq-section',
+      'final-cta-section',
     ]);
     expect(screen.getByTestId('site-footer')).toBeTruthy();
   });
@@ -73,7 +74,7 @@ describe('DemandFlow Media Blog Page', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Insights That Drive B2B Growth',
+        name: 'Blog',
       }),
     ).toBeTruthy();
 
@@ -92,11 +93,11 @@ describe('DemandFlow Media Blog Page', () => {
     expect(secondFaqButton.getAttribute('aria-expanded')).toBe('true');
   });
 
-  it('provides all 7 category filters, pagination Load More, combined search filtering, and empty-state reset', () => {
+  it('provides all category filters, pagination Load More, combined search filtering, and empty-state reset', () => {
     render(<BlogPage />);
 
     expect(screen.getByTestId('category-chip-All')).toBeTruthy();
-    for (const category of BLOG_CATEGORIES) {
+    for (const category of BLOG_FILTER_CATEGORIES) {
       expect(screen.getByTestId(`category-chip-${category}`)).toBeTruthy();
     }
 
@@ -108,12 +109,14 @@ describe('DemandFlow Media Blog Page', () => {
       screen.getByTestId('blog-articles-grid').querySelectorAll('article').length,
     ).toBe(BLOG_ARTICLES.length);
 
-    fireEvent.click(screen.getByTestId('category-chip-Account-Based Marketing'));
-    const abmCards = screen.getByTestId('blog-articles-grid').querySelectorAll('article');
-    expect(abmCards.length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByTestId('category-chip-Buyer behavior'));
+    const buyerCards = screen
+      .getByTestId('blog-articles-grid')
+      .querySelectorAll('article');
+    expect(buyerCards.length).toBeGreaterThan(0);
 
     const searchInput = screen.getByTestId('blog-search-input');
-    fireEvent.change(searchInput, { target: { value: 'Programmatic ABM' } });
+    fireEvent.change(searchInput, { target: { value: 'agents' } });
     expect(
       screen.getByTestId('blog-articles-grid').querySelectorAll('article').length,
     ).toBe(1);

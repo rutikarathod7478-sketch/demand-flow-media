@@ -118,8 +118,8 @@ export function HeroSection() {
             <span className={styles.eyebrow}>The Problem</span>
 
             <h1 id="hero-heading" className={styles.headline}>
-              By the Time They Fill a Form,{' '}
-              <span className={styles.headlineHighlight}>the Decision Is Half Made.</span>
+              Pipeline Built on Signals,{' '}
+              <span className={styles.headlineHighlight}>Not Form Fills.</span>
             </h1>
 
             <p className={styles.subheadline}>

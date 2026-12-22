@@ -28,7 +28,9 @@
     "test:unit": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:e2e": "playwright test",
+    "db:bootstrap": "npm run db:bootstrap --workspace=@demandflow/api",
     "db:migrate": "npm run db:migrate --workspace=@demandflow/api",
+    "db:deploy": "npm run db:deploy --workspace=@demandflow/api",
     "db:seed": "npm run db:seed --workspace=@demandflow/api",
     "db:status": "npm run db:status --workspace=@demandflow/api",
     "db:verify": "npm run db:verify --workspace=@demandflow/api"

@@ -17,9 +17,9 @@ export interface ServicesDropdownGroup {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'Who We Are', href: '/who-we-are' },
-  { label: 'Blog', href: '/blog' },
   { label: 'Services', href: '/services' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Who We Are', href: '/who-we-are' },
   { label: 'Careers', href: '/careers' },
   { label: 'Contact Us', href: '/contact-us' },
 ] as const;

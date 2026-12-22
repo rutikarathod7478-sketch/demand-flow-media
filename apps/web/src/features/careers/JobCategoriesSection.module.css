@@ -84,7 +84,7 @@
   border: 1px solid var(--df-border-subtle);
   background-color: var(--df-surface-card);
   box-shadow: var(--df-shadow-sm);
-  cursor: pointer;
+  cursor: default;
   display: flex;
   flex-direction: column;
   gap: var(--df-space-2);

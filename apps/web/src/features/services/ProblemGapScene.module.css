@@ -1,0 +1,85 @@
+.sceneCard {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  border-radius: 1.6rem;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(160deg, #ffffff 0%, #f2f8ff 100%);
+  box-shadow:
+    -8px -8px 22px rgba(255, 255, 255, 0.95),
+    10px 12px 30px rgba(148, 178, 220, 0.35),
+    0 24px 55px -28px rgba(11, 99, 206, 0.4);
+  transform: translateY(calc(var(--df-gap-p, 0) * -10px));
+  transition: transform 250ms ease-out;
+}
+
+.sceneSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cardKicker {
+  font-family: var(--df-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.chipText {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.cardNote {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.stampText {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: var(--df-font-display);
+}
+
+/* Gentle float on the signal chips, staggered by index */
+.signalChip {
+  animation: dfGapChipFloat 4.6s ease-in-out infinite;
+  animation-delay: calc(var(--chip-i, 0) * -1.1s);
+}
+
+@keyframes dfGapChipFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.bridge path {
+  animation: dfGapDashFlow 1.6s linear infinite;
+}
+
+@keyframes dfGapDashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sceneCard {
+    transform: none;
+    transition: none;
+  }
+
+  .signalChip,
+  .bridge path {
+    animation: none;
+  }
+}

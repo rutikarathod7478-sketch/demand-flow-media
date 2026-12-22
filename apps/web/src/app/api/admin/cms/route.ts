@@ -213,7 +213,7 @@ export async function POST(request: NextRequest) {
           companyName: String(p.companyName ?? '').trim() || '—',
           country: String(p.country ?? '').trim() || 'Global',
           serviceInterestedIn:
-            String(p.serviceInterestedIn ?? '').trim() || 'Account-Based Marketing',
+            String(p.serviceInterestedIn ?? '').trim() || 'Not sure yet',
           monthlyBudget: String(p.monthlyBudget ?? '').trim() || 'TBD',
           referralSource: String(p.referralSource ?? '').trim() || 'Direct',
           message: String(p.message ?? '').trim(),
